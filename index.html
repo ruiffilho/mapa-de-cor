@@ -252,7 +252,7 @@ function paint(now){
   c.fillStyle=col.viz;c.fill(viz);c.strokeStyle=col.sea;c.lineWidth=1.2/k;c.stroke(viz);
   c.fillStyle=col.land;if(scope)c.globalAlpha=.35;c.fill(land,'evenodd');c.globalAlpha=1;if(scope)c.fill(states[scope].path);
   pulses=pulses.filter(p=>now-p.t<1500);
-  const P=new Map(pulses.map(p=>[p.m,(now-p.t)/1500]));
+  const P=new Map(pulses.map(p=>[p.m,Math.max(0,(now-p.t)/1500)]));
   for(const m of M)if(has.has(m.id)&&(vis(m.b)||m.far)){c.globalAlpha=inn(m)?1:.22;c.fillStyle=col.paint;c.fill(m.path,'evenodd');c.globalAlpha=1;const f=P.get(m);if(f!==undefined){c.globalAlpha=1-f;c.fillStyle=col.flash;c.fill(m.path,'evenodd');c.globalAlpha=1}}
   c.strokeStyle=col.line;c.lineWidth=Math.min(1,.28+k/40)/k;
   for(const u in states)if(vis(states[u].b)){c.globalAlpha=scope&&u!==scope?.2:1;c.stroke(states[u].lines)}
@@ -261,7 +261,7 @@ function paint(now){
   c.setTransform(D,0,0,D,0,0);
   c.textAlign='center';c.textBaseline='middle';c.font='600 15px "Barlow Condensed","Arial Narrow",sans-serif';c.lineJoin='round';
   for(const m of M)if(has.has(m.id)&&inn(m)&&(m.b.x1-m.b.x0)*k>m.w+6&&(m.b.y1-m.b.y0)*k>18&&vis(m.b)){const x=m.b.cx*k+V.x,y=m.b.cy*k+V.y;c.lineWidth=4;c.strokeStyle=col.paint;c.strokeText(m.n,x,y);c.fillStyle=col.inv;c.fillText(m.n,x,y)}
-  for(const p of pulses){const f=(now-p.t)/1500;c.globalAlpha=1-f;c.strokeStyle=col.ink;c.lineWidth=3;c.beginPath();c.arc(p.m.b.cx*k+V.x,p.m.b.cy*k+V.y,8+44*(1-(1-f)**2),0,7);c.stroke();c.globalAlpha=1}
+  for(const p of pulses){const f=Math.max(0,(now-p.t)/1500);c.globalAlpha=1-f;c.strokeStyle=col.ink;c.lineWidth=3;c.beginPath();c.arc(p.m.b.cx*k+V.x,p.m.b.cy*k+V.y,8+44*(1-(1-f)**2),0,7);c.stroke();c.globalAlpha=1}
   if(anim||pulses.length)draw();
 }
 function size(){
