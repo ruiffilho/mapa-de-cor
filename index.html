@@ -139,7 +139,7 @@ const UF={AC:['Acre','N'],AM:['Amazonas','N'],AP:['Amapá','N'],PA:['Pará','N']
 // uma cor por região [matiz, saturação]; cada estado tem a sua luminosidade, diferente da dos vizinhos
 const HUE={N:[146,45],NE:[41,86],CO:[13,76],SE:[266,52],S:[334,70]};
 const LUM={AM:43,PA:60,RR:73,AP:41,TO:37,AC:70,RO:57,MA:50,PI:67,CE:47,RN:74,PB:60,PE:36,AL:70,SE:41,BA:54,MT:55,MS:69,GO:42,DF:76,MG:58,SP:73,RJ:44,ES:75,PR:75,SC:49,RS:63};
-const tint=u=>{const[h,q]=HUE[UF[u][1]];return`hsl(${h} ${q}% ${LUM[u]}%)`},onTint=u=>LUM[u]<(UF[u][1]==='NE'?40:52)?'#fff':'#111';
+const tint=u=>{const[h,q]=HUE[UF[u][1]];return`hsl(${h} ${q}% ${LUM[u]}%)`};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- nomes ---------- */
@@ -263,8 +263,6 @@ function paint(now){
   c.globalAlpha=scope?.35:1;
   c.strokeStyle=col.ink;c.lineWidth=Math.min(2,.8+k/30)/k;c.stroke(stateLines);c.globalAlpha=1;if(scope){c.lineWidth=2/k;c.stroke(states[scope].path)}
   c.setTransform(D,0,0,D,0,0);
-  c.textAlign='center';c.textBaseline='middle';c.font='600 15px "Barlow Condensed","Arial Narrow",sans-serif';c.lineJoin='round';
-  for(const m of M)if(has.has(m.id)&&inn(m)&&(m.b.x1-m.b.x0)*k>m.w+6&&(m.b.y1-m.b.y0)*k>18&&vis(m.b)){const x=m.b.cx*k+V.x,y=m.b.cy*k+V.y;c.lineWidth=4;c.strokeStyle=tint(m.u);c.strokeText(m.n,x,y);c.fillStyle=onTint(m.u);c.fillText(m.n,x,y)}
   for(const p of pulses){const f=Math.max(0,(now-p.t)/1500);c.globalAlpha=1-f;c.strokeStyle=col.ink;c.lineWidth=3;c.beginPath();c.arc(p.m.b.cx*k+V.x,p.m.b.cy*k+V.y,8+44*(1-(1-f)**2),0,7);c.stroke();c.globalAlpha=1}
   if(anim||pulses.length)draw();
 }
