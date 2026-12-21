@@ -78,10 +78,10 @@ aside{position:absolute;top:16px;right:16px;bottom:16px;width:358px;display:flex
 #body{flex:1;overflow-y:auto;padding:8px 10px}
 .row{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:7px 8px;min-height:44px;border-radius:8px}
 .row:hover{background:var(--rule)}
-.row i{width:12px;height:12px;border-radius:4px;border:2px solid var(--paint)}.row i.f{background:var(--paint)}
+.row i{width:12px;height:12px;border-radius:4px;border:2px solid var(--c)}.row i.f{background:var(--c)}
 .row span:last-child{color:var(--soft);font-variant-numeric:tabular-nums;font-size:15px}
 .row u{display:block;height:6px;border-radius:3px;background:var(--rule);margin-top:4px;overflow:hidden;text-decoration:none}
-.row u s{display:block;height:100%;background:var(--paint)}
+.row u s{display:block;height:100%;background:var(--c)}
 .note{color:var(--soft);padding:6px 8px;margin:0}
 .bar{display:flex;gap:8px;flex-wrap:wrap;padding:4px 8px 8px}
 .btn{border:2px solid var(--rule);background:none;border-radius:8px;min-height:44px;padding:0 14px;font-weight:600}
@@ -136,6 +136,10 @@ dialog[data-busy]{opacity:.6;pointer-events:none}
 {
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString('pt-BR'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const UF={AC:['Acre','N'],AM:['Amazonas','N'],AP:['Amapá','N'],PA:['Pará','N'],RO:['Rondônia','N'],RR:['Roraima','N'],TO:['Tocantins','N'],AL:['Alagoas','NE'],BA:['Bahia','NE'],CE:['Ceará','NE'],MA:['Maranhão','NE'],PB:['Paraíba','NE'],PE:['Pernambuco','NE'],PI:['Piauí','NE'],RN:['Rio Grande do Norte','NE'],SE:['Sergipe','NE'],DF:['Distrito Federal','CO'],GO:['Goiás','CO'],MS:['Mato Grosso do Sul','CO'],MT:['Mato Grosso','CO'],ES:['Espírito Santo','SE'],MG:['Minas Gerais','SE'],RJ:['Rio de Janeiro','SE'],SP:['São Paulo','SE'],PR:['Paraná','S'],RS:['Rio Grande do Sul','S'],SC:['Santa Catarina','S']};
+// uma cor por região [matiz, saturação]; cada estado tem a sua luminosidade, diferente da dos vizinhos
+const HUE={N:[146,45],NE:[41,86],CO:[13,76],SE:[266,52],S:[334,70]};
+const LUM={AM:43,PA:60,RR:73,AP:41,TO:37,AC:70,RO:57,MA:50,PI:67,CE:47,RN:74,PB:60,PE:36,AL:70,SE:41,BA:54,MT:55,MS:69,GO:42,DF:76,MG:58,SP:73,RJ:44,ES:75,PR:75,SC:49,RS:63};
+const tint=u=>{const[h,q]=HUE[UF[u][1]];return`hsl(${h} ${q}% ${LUM[u]}%)`},onTint=u=>LUM[u]<(UF[u][1]==='NE'?40:52)?'#fff':'#111';
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- nomes ---------- */
@@ -235,7 +239,7 @@ function colors(){const e=document.createElement('i');document.body.append(e);fo
 const BR={x0:0,x1:X(-34.6),y0:Y(5.4),y1:Y(-33.9)};
 const small=()=>innerWidth<=760,side=()=>small()?0:374;
 function target(b,pad){ // área livre entre os painéis
-  const t=$('top'),top=Math.min(t.offsetTop+t.offsetHeight,H*.35),foot=small()?H*.4+8:0,h=Math.max(80,H-top-foot-2*pad),w=W-side()-2*pad,k=Math.min(w/(b.x1-b.x0),h/(b.y1-b.y0),220);
+  const t=$('top'),top=Math.min(Math.max(t.offsetTop+t.offsetHeight,small()?0:226),H*.35),foot=small()?H*.4+8:0,h=Math.max(80,H-top-foot-2*pad),w=W-side()-2*pad,k=Math.min(w/(b.x1-b.x0),h/(b.y1-b.y0),220);
   return{k,x:pad+w/2-k*(b.x0+b.x1)/2,y:top+pad+h/2-k*(b.y0+b.y1)/2};
 }
 const home=()=>target(scope?states[scope].b:BR,scope?24:14);
@@ -253,14 +257,14 @@ function paint(now){
   c.fillStyle=col.land;if(scope)c.globalAlpha=.35;c.fill(land,'evenodd');c.globalAlpha=1;if(scope)c.fill(states[scope].path);
   pulses=pulses.filter(p=>now-p.t<1500);
   const P=new Map(pulses.map(p=>[p.m,Math.max(0,(now-p.t)/1500)]));
-  for(const m of M)if(has.has(m.id)&&(vis(m.b)||m.far)){c.globalAlpha=inn(m)?1:.22;c.fillStyle=col.paint;c.fill(m.path,'evenodd');c.globalAlpha=1;const f=P.get(m);if(f!==undefined){c.globalAlpha=1-f;c.fillStyle=col.flash;c.fill(m.path,'evenodd');c.globalAlpha=1}}
+  for(const m of M)if(has.has(m.id)&&(vis(m.b)||m.far)){c.globalAlpha=inn(m)?1:.22;c.fillStyle=tint(m.u);c.fill(m.path,'evenodd');c.globalAlpha=1;const f=P.get(m);if(f!==undefined){c.globalAlpha=1-f;c.fillStyle=col.ink;c.fill(m.path,'evenodd');c.globalAlpha=1}}
   c.strokeStyle=col.line;c.lineWidth=Math.min(1,.28+k/40)/k;
   for(const u in states)if(vis(states[u].b)){c.globalAlpha=scope&&u!==scope?.2:1;c.stroke(states[u].lines)}
   c.globalAlpha=scope?.35:1;
   c.strokeStyle=col.ink;c.lineWidth=Math.min(2,.8+k/30)/k;c.stroke(stateLines);c.globalAlpha=1;if(scope){c.lineWidth=2/k;c.stroke(states[scope].path)}
   c.setTransform(D,0,0,D,0,0);
   c.textAlign='center';c.textBaseline='middle';c.font='600 15px "Barlow Condensed","Arial Narrow",sans-serif';c.lineJoin='round';
-  for(const m of M)if(has.has(m.id)&&inn(m)&&(m.b.x1-m.b.x0)*k>m.w+6&&(m.b.y1-m.b.y0)*k>18&&vis(m.b)){const x=m.b.cx*k+V.x,y=m.b.cy*k+V.y;c.lineWidth=4;c.strokeStyle=col.paint;c.strokeText(m.n,x,y);c.fillStyle=col.inv;c.fillText(m.n,x,y)}
+  for(const m of M)if(has.has(m.id)&&inn(m)&&(m.b.x1-m.b.x0)*k>m.w+6&&(m.b.y1-m.b.y0)*k>18&&vis(m.b)){const x=m.b.cx*k+V.x,y=m.b.cy*k+V.y;c.lineWidth=4;c.strokeStyle=tint(m.u);c.strokeText(m.n,x,y);c.fillStyle=onTint(m.u);c.fillText(m.n,x,y)}
   for(const p of pulses){const f=Math.max(0,(now-p.t)/1500);c.globalAlpha=1-f;c.strokeStyle=col.ink;c.lineWidth=3;c.beginPath();c.arc(p.m.b.cx*k+V.x,p.m.b.cy*k+V.y,8+44*(1-(1-f)**2),0,7);c.stroke();c.globalAlpha=1}
   if(anim||pulses.length)draw();
 }
@@ -277,7 +281,7 @@ function at(x,y){const u=(x-V.x)/V.k,v=(y-V.y)/V.k;cx.setTransform(1,0,0,1,0,0);
 const hab=n=>n>=1e6?(n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi hab.':n>=1e4?fmt(Math.round(n/1e3))+' mil hab.':fmt(n)+' hab.';
 function tip(x,y){
   const m=land&&at(x,y),t=$('tip');if(!m){t.hidden=true;return}
-  const f=has.has(m.id);t.innerHTML=`<b>${f?esc(m.n):'Falta descobrir'}</b>${UF[m.u][0]}, ${hab(m.p)}`;t.hidden=false;
+  const f=has.has(m.id);t.innerHTML=f?`<b>${esc(m.n)}, ${m.u}</b>${hab(m.p)}`:`<b>Falta descobrir</b>${UF[m.u][0]}, ${hab(m.p)}`;t.hidden=false;
   t.style.left=Math.max(6,Math.min(W-t.offsetWidth-6,x+14))+'px';t.style.top=(y+t.offsetHeight+20>H?y-t.offsetHeight-10:y+16)+'px';
 }
 const pts=new Map();let moved=0,gap=0;
@@ -297,7 +301,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*(e.ct
 $('zin').onclick=()=>zoom(1.7);$('zout').onclick=()=>zoom(1/1.7);$('zfit').onclick=()=>fly(home());
 
 /* ---------- painel ---------- */
-const row=(id,f,a,b,x='')=>`<button class="row" data-go="${id}"><i class="${f?'f':''}"></i><span>${a}${x}</span><span>${b}</span></button>`;
+const row=(id,f,a,b,x='')=>`<button class="row" data-go="${id}" style="--c:${tint(UF[id]?id:byId.get(id).u)}"><i class="${f?'f':''}"></i><span>${a}${x}</span><span>${b}</span></button>`;
 const by=(a,b)=>b.p-a.p;
 let totP=1,totK=1;
 function ui(){
@@ -326,7 +330,7 @@ $('tabs').onclick=e=>{const b=e.target.closest('button');if(b&&M.length){tab=b.i
 $('body').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.id==='spoil'){spoil=!spoil;ui()}else if(b.dataset.sort){sort=b.dataset.sort;ui()}
-  else if(UF[b.dataset.go])setScope(b.dataset.go);else{const m=byId.get(+b.dataset.go);go(m);if(has.has(m.id)||spoil){say(`${m.n}, ${UF[m.u][0]}`);tell(m)}}
+  else if(UF[b.dataset.go])setScope(b.dataset.go);else{const m=byId.get(+b.dataset.go);go(m);if(has.has(m.id)||spoil){say(`${m.n}, ${m.u}`);tell(m)}}
 };
 
 const pick=$('scope');
@@ -411,12 +415,12 @@ function guess(q){
   const m=hit.m,left=hit.all.filter(x=>x!==m&&!has.has(x.id)).length;
   const more=left?left>1?` Faltam outros ${left} com esse nome: inclua o estado.`:' Falta outro com esse nome: inclua o estado.':'';
   pulses.push({m,t:performance.now()});
-  if(has.has(m.id))say(`${m.n}, ${UF[m.u][0]}, já está no mapa.${more}`);
-  else{has.add(m.id);G.ids.push(m.id);G.gone=G.gone.filter(i=>i!==m.id);save();ui();say(`${m.n}, ${UF[m.u][0]}.${more}`)}
+  if(has.has(m.id))say(`${m.n}, ${m.u} já está no mapa.${more}`);
+  else{has.add(m.id);G.ids.push(m.id);G.gone=G.gone.filter(i=>i!==m.id);save();ui();say(`${m.n}, ${m.u}${more&&'.'+more}`)}
   draw();return true;
 }
 $('form').onsubmit=e=>{e.preventDefault();if(!M.length)return;const i=$('guess');if(guess(i.value.trim()))i.value='';else i.select();i.focus({preventScroll:true})};
-$('undo').onclick=()=>{const at=G.ids.findLastIndex(i=>byId.has(i)&&inn(byId.get(i)));if(at<0)return;const i=G.ids.splice(at,1)[0];has.delete(i);G.gone.push(i);save();ui();draw();say(byId.get(i).n+' foi desfeito.')};
+$('undo').onclick=()=>{const at=G.ids.findLastIndex(i=>byId.has(i)&&inn(byId.get(i)));if(at<0)return;const i=G.ids.splice(at,1)[0];has.delete(i);G.gone.push(i);save();ui();draw();say(`${byId.get(i).n}, ${byId.get(i).u} foi desfeito.`)};
 const ask=v=>{$('sure').hidden=!v;$('acts').hidden=v};
 $('reset').onclick=()=>ask(true);$('no').onclick=()=>ask(false);
 $('yes').onclick=()=>{G={ids:[],epoch:G.epoch+1,gone:[],uid:G.uid};has.clear();save();ui();draw();ask(false);say('Mapa em branco de novo.')};
