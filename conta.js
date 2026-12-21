@@ -1,0 +1,38 @@
+// Login e progresso na nuvem (Firebase Authentication + Firestore)
+import config from './config.js';
+const $=i=>document.getElementById(i);
+const ERR={'auth/invalid-credential':'E-mail ou senha incorretos.','auth/wrong-password':'E-mail ou senha incorretos.','auth/user-not-found':'E-mail ou senha incorretos.','auth/email-already-in-use':'Esse e-mail já tem conta. Use “Entrar”.','auth/weak-password':'Use uma senha com pelo menos 6 caracteres.','auth/invalid-email':'Confira o e-mail digitado.','auth/popup-blocked':'O navegador bloqueou a janela do Google. Libere pop-ups e tente de novo.','auth/too-many-requests':'Muitas tentativas. Espere alguns minutos.','auth/network-request-failed':'Sem conexão. Tente de novo.','auth/unauthorized-domain':'Este endereço ainda não foi autorizado no Firebase.','auth/operation-not-allowed':'Esta forma de login ainda não foi ativada no Firebase.'};
+
+export async function iniciar(jogo){
+  if(!config.apiKey)return; // sem configuração, o jogo funciona só com o salvamento local
+  const F=await import('./firebase.js'),app=F.initializeApp(config),auth=F.getAuth(app),db=F.getFirestore(app);
+  if(config.emulador){F.connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});F.connectFirestoreEmulator(db,'127.0.0.1',8080)}
+  auth.languageCode='pt-BR';
+  const dlg=$('login'),err=t=>{$('l-err').textContent=t||''};
+  let novo=false;
+  const modo=v=>{novo=v;err();$('l-title').textContent=v?'Criar conta':'Entrar';$('l-go').textContent=v?'Criar conta':'Entrar';$('l-swap').textContent=v?'Já tenho conta':'Criar conta';$('l-pass').autocomplete=v?'new-password':'current-password';$('l-forgot').hidden=v};
+  const tenta=async f=>{err();dlg.toggleAttribute('data-busy',true);try{await f();return true}catch(e){if(!/popup-closed|cancelled-popup/.test(e.code))err(ERR[e.code]||'Não deu certo. Tente de novo.');return false}finally{dlg.removeAttribute('data-busy')}};
+  $('conta').hidden=false;
+  $('c-in').onclick=()=>{modo(false);dlg.showModal()};
+  $('l-close').onclick=()=>dlg.close();
+  $('l-swap').onclick=()=>modo(!novo);
+  $('l-google').onclick=()=>tenta(()=>F.signInWithPopup(auth,new F.GoogleAuthProvider()));
+  $('l-form').onsubmit=e=>{e.preventDefault();const m=$('l-mail').value.trim(),p=$('l-pass').value;tenta(()=>(novo?F.createUserWithEmailAndPassword:F.signInWithEmailAndPassword)(auth,m,p))};
+  $('l-forgot').onclick=async()=>{const m=$('l-mail').value.trim();if(!m)return err('Digite seu e-mail acima primeiro.');if(await tenta(()=>F.sendPasswordResetEmail(auth,m)))err('Se houver conta com esse e-mail, o link para trocar a senha chega em instantes.')};
+  $('c-out').onclick=async()=>{await jogo.descarrega();jogo.solta();await F.signOut(auth)};
+  $('c-del').onclick=()=>{$('d-err').textContent='';$('apaga').showModal()};
+  $('d-no').onclick=()=>$('apaga').close();
+  $('d-yes').onclick=async()=>{
+    const u=auth.currentUser;
+    if(Date.now()-new Date(u.metadata.lastSignInTime)>4*60e3){$('d-err').textContent='Por segurança, saia, entre de novo e repita.';return}
+    try{jogo.solta();await F.deleteDoc(F.doc(db,'progresso',u.uid));await F.deleteUser(u);$('apaga').close()}
+    catch{$('d-err').textContent='Não consegui excluir agora. Tente de novo.'}
+  };
+  F.onAuthStateChanged(auth,u=>{
+    $('c-in').hidden=!!u;$('c-user').hidden=!u;
+    if(!u){jogo.para();return}
+    $('c-mail').textContent=u.displayName||u.email;$('l-pass').value='';if(dlg.open)dlg.close();
+    const ref=F.doc(db,'progresso',u.uid);
+    jogo.liga(u.uid,{set:d=>F.setDoc(ref,d),onSnapshot:(f,e)=>F.onSnapshot(ref,f,e)});
+  });
+}

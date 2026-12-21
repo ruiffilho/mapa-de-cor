@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Municípios do Brasil</title>
+<meta name="description" content="Quantos municípios do Brasil você consegue nomear? Digite o nome e pinte o território inteiro no mapa.">
+<meta property="og:title" content="Municípios do Brasil">
+<meta property="og:description" content="Quantos dos 5.570 municípios você consegue nomear?">
+<meta property="og:locale" content="pt_BR">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#b9e2ee,#0c2c3a);--land:light-dark(#fffdf5,#254a58);--viz:light-dark(#dcecdf,#153a47);--ink:light-dark(#12303d,#eaf6f8);--soft:light-dark(#47626d,#a9c5cd);--line:light-dark(#9fb4b6,#4b7482);--panel:light-dark(#ffffff,#123543);--rule:light-dark(#dbe7ea,#24505f);--hot:light-dark(#d81e4a,#ff6f8e);
+--N:light-dark(#62b873,#4fae66);--NE:light-dark(#fbbd3a,#eeae2f);--CO:light-dark(#f08258,#e9744b);--SE:light-dark(#ab85d6,#a47bd6);--S:light-dark(#ee77a5,#e66698)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow:hidden}
+h1,h2,.num{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{height:100%;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr) 350px}
+#stage{position:relative;overflow:hidden}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#map:active{cursor:grabbing}
+#top{position:absolute;top:0;left:0;right:0;padding:16px;pointer-events:none;display:grid;gap:8px;max-width:560px}
+#top>*{pointer-events:auto}
+h1{font-size:34px;pointer-events:none}
+form{display:flex;background:var(--panel);border:3px solid var(--ink);border-radius:10px;overflow:hidden}
+#guess{flex:1;border:0;background:none;padding:10px 14px;font-size:20px;font-weight:500;outline:0;height:50px}
+form:focus-within{box-shadow:0 0 0 3px var(--hot)}
+form button{border:0;background:var(--ink);color:var(--panel);font-weight:600;padding:0 18px}
+#msg{justify-self:start;background:var(--ink);color:var(--panel);border-radius:8px;padding:6px 12px;font-weight:500}
+#msg.bad{background:var(--hot)}
+#zoom{position:absolute;right:12px;bottom:12px;display:grid;gap:6px}
+#zoom button{width:44px;height:44px;border:2px solid var(--ink);border-radius:8px;background:var(--panel);display:grid;place-items:center}
+#zoom svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--panel);border-radius:6px;padding:5px 10px;font-size:14px;line-height:1.3;max-width:230px}
+#tip b{display:block;font-size:16px}
+[hidden]{display:none!important}
+</style>
+<div id="app">
+<main id="stage">
+  <canvas id="map" role="img" aria-label="Mapa do Brasil dividido em municípios"></canvas>
+  <div id="top">
+    <h1>Municípios do Brasil</h1>
+    <form id="form" autocomplete="off"><input id="guess" type="text" placeholder="Digite um município" aria-label="Nome do município" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go"><button>Pintar</button></form>
+    <div id="msg" role="status">Carregando o mapa…</div>
+  </div>
+  <div id="zoom">
+    <button id="zin" aria-label="Aproximar"><svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></button>
+    <button id="zout" aria-label="Afastar"><svg viewBox="0 0 20 20"><path d="M3 10h14"/></svg></button>
+    <button id="zfit" aria-label="Ver o Brasil inteiro"><svg viewBox="0 0 20 20"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button>
+  </div>
+  <div id="tip" hidden></div>
+</main>
+<style>
+aside{background:var(--panel);display:flex;flex-direction:column;overflow:hidden}
+#score{padding:18px 18px 12px}
+#score .num{font-size:60px}#score .num small{font-size:24px;font-weight:600;color:var(--soft)}
+#score p{margin:4px 0 0;color:var(--soft)}#score p b{color:var(--ink)}
+#tabs{display:flex;border-bottom:2px solid var(--rule);padding:0 10px}
+#tabs button{flex:1;border:0;background:none;height:44px;font-weight:600;color:var(--soft);border-bottom:3px solid transparent;margin-bottom:-2px}
+#tabs [aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+#body{flex:1;overflow-y:auto;padding:8px 10px}
+.row{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:7px 8px;min-height:44px;border-radius:8px}
+.row:hover{background:var(--rule)}
+.row i{width:14px;height:14px;border-radius:3px;background:var(--c)}
+.row span:last-child{color:var(--soft);font-variant-numeric:tabular-nums;font-size:15px}
+.row u{display:block;height:6px;border-radius:3px;background:var(--rule);margin-top:4px;overflow:hidden;text-decoration:none}
+.row u s{display:block;height:100%;background:var(--c)}
+.note{color:var(--soft);padding:6px 8px;margin:0}
+.bar{display:flex;gap:8px;flex-wrap:wrap;padding:4px 8px 8px}
+.btn{border:2px solid var(--rule);background:none;border-radius:8px;min-height:44px;padding:0 14px;font-weight:600}
+.btn.on{border-color:var(--ink)}.btn.red{background:var(--hot);border-color:var(--hot);color:var(--panel)}
+footer{border-top:2px solid var(--rule);padding:10px 18px;font-size:13px;color:var(--soft)}
+footer .bar{padding:0 0 8px}footer .btn{flex:1;font-size:15px;color:var(--ink)}
+footer a{color:inherit}
+@media(max-width:760px){#app{grid-template:minmax(0,1fr) 40%/minmax(0,1fr)}#top{padding:10px 12px;gap:6px}h1{font-size:24px}
+aside{overflow-y:auto;display:block}#score{padding:10px 16px 6px}#score .num{font-size:38px}#body{overflow:visible}}
+</style>
+<aside>
+  <div id="score"><div class="num"><span id="cnt">0</span> <small id="tot">de 5.570</small></div><p id="pct"></p></div>
+  <div id="conta" hidden><button class="btn" id="c-in">Entrar para salvar na conta</button>
+  <div id="c-user" hidden><span id="c-mail"></span><button class="lk" id="c-out">Sair</button><button class="lk" id="c-del">Excluir conta</button></div></div>
+  <div id="tabs" role="tablist"><button role="tab" id="t-list" aria-selected="true">Pintados</button><button role="tab" id="t-uf" aria-selected="false">Estados</button><button role="tab" id="t-miss" aria-selected="false">Faltam</button></div>
+  <div id="body" role="tabpanel"></div>
+  <footer>
+    <div class="bar" id="acts"><button class="btn" id="undo">Desfazer</button><button class="btn" id="reset">Recomeçar</button></div>
+    <div id="sure" hidden><p style="margin:0 0 6px">Apagar todo o seu progresso?</p><div class="bar"><button class="btn" id="no">Cancelar</button><button class="btn red" id="yes">Apagar</button></div></div>
+    <div><span id="saved"></span> Limites do IBGE simplificados, população estimada de 2021. Inspirado em <a href="https://cityquiz.io">cityquiz.io</a>.</div>
+  </footer>
+</aside>
+<style>
+#conta{padding:0 18px 12px}#conta>.btn{width:100%;border-color:var(--ink)}
+#c-user{display:flex;gap:4px 14px;align-items:center;flex-wrap:wrap}#c-mail{flex:1 1 120px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lk{border:0;background:none;padding:0;min-height:44px;text-decoration:underline;color:var(--soft)}
+dialog{border:3px solid var(--ink);border-radius:14px;background:var(--panel);color:var(--ink);padding:22px;width:min(380px,calc(100vw - 32px))}
+dialog::backdrop{background:#06202bb0}
+dialog h2{font-size:32px;margin-bottom:14px}
+dialog form{display:grid;gap:10px;border:0;border-radius:0;background:none;overflow:visible;box-shadow:none!important}
+dialog label{display:grid;gap:4px;font-weight:600}
+dialog input{height:46px;border:2px solid var(--line);border-radius:8px;background:none;padding:0 12px;width:100%;font-weight:400}
+dialog form button,#l-google{height:48px;border:2px solid var(--ink);border-radius:8px;background:var(--ink);color:var(--panel);font-weight:600;width:100%}
+#l-google{background:none;color:var(--ink);margin-bottom:14px}
+dialog[data-busy]{opacity:.6;pointer-events:none}
+.err{color:var(--hot);font-weight:500;margin:0}.err:empty{display:none}
+.links{display:flex;flex-wrap:wrap;gap:0 18px}dialog small{color:var(--soft);font-size:13px;display:block}
+@media(max-width:760px){#conta{padding:0 16px 4px}}
+</style>
+<dialog id="login" aria-labelledby="l-title">
+  <h2 id="l-title">Entrar</h2>
+  <button id="l-google" type="button">Continuar com Google</button>
+  <form id="l-form"><label>E-mail<input id="l-mail" type="email" autocomplete="email" required></label><label>Senha<input id="l-pass" type="password" minlength="6" autocomplete="current-password" required></label><p class="err" id="l-err" role="alert"></p><button id="l-go">Entrar</button></form>
+  <div class="links"><button class="lk" id="l-swap" type="button">Criar conta</button><button class="lk" id="l-forgot" type="button">Esqueci a senha</button><button class="lk" id="l-close" type="button">Fechar</button></div>
+  <small>Guardamos só os dados do seu login (e-mail e, com o Google, nome e foto do perfil) e a lista de municípios pintados. Você pode excluir a conta quando quiser.</small>
+</dialog>
+<dialog id="apaga" aria-labelledby="d-t"><h2 id="d-t">Excluir conta?</h2><p>Sua conta e seu progresso serão apagados. Não dá para desfazer.</p><p class="err" id="d-err" role="alert"></p><div class="bar" style="padding:8px 0 0"><button class="btn" id="d-no">Cancelar</button><button class="btn red" id="d-yes">Excluir</button></div></dialog>
+</div>
+<script src="topojson.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString('pt-BR'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const UF={AC:['Acre','N'],AM:['Amazonas','N'],AP:['Amapá','N'],PA:['Pará','N'],RO:['Rondônia','N'],RR:['Roraima','N'],TO:['Tocantins','N'],AL:['Alagoas','NE'],BA:['Bahia','NE'],CE:['Ceará','NE'],MA:['Maranhão','NE'],PB:['Paraíba','NE'],PE:['Pernambuco','NE'],PI:['Piauí','NE'],RN:['Rio Grande do Norte','NE'],SE:['Sergipe','NE'],DF:['Distrito Federal','CO'],GO:['Goiás','CO'],MS:['Mato Grosso do Sul','CO'],MT:['Mato Grosso','CO'],ES:['Espírito Santo','SE'],MG:['Minas Gerais','SE'],RJ:['Rio de Janeiro','SE'],SP:['São Paulo','SE'],PR:['Paraná','S'],RS:['Rio Grande do Sul','S'],SC:['Santa Catarina','S']};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- nomes ---------- */
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'').replace(/dooeste/g,'doeste').replace(/daagua/g,'dagua');
+const ABBR={s:'sao',sta:'santa',sto:'santo',gov:'governador',pres:'presidente',cel:'coronel',mal:'marechal',eng:'engenheiro',sen:'senador',dep:'deputado',dr:'doutor',pe:'padre',cap:'capitao',gen:'general',n:'nossa',sra:'senhora'};
+const expand=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f.]/g,m=>m==='.'?' ':'').split(/\s+/).map(w=>ABBR[w]||w).join(' ');
+const EXTRA={parati:'paraty',mojimirim:'mogimirim',mojidascruzes:'mogidascruzes',mojiguacu:'mogiguacu'};
+let M=[],byId=new Map(),names=new Map(),states={};
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+// Monte Negro x Montenegro, Goianá x Goiana: grafia exata vale; sem acento, entram os dois
+const exact=(l,q)=>{const lo=s=>s.toLowerCase().normalize('NFC').trim(),a=l.filter(m=>fold(m.n)===fold(q)),b=lo(q)!==fold(q)?a.filter(m=>lo(m.n)===lo(q)):[];return b.length?b:a.length?a:l};
+const find=s=>{for(const x of [s,expand(s)]){const k=norm(x),l=names.get(k)||names.get(EXTRA[k]);if(l)return l}return null};
+// "Bom Jesus PI", "Bom Jesus-PI", "Bom Jesus, Piauí", "Bom Jesus (Piauí)"...
+const ENDS=Object.keys(UF).flatMap(u=>[u,UF[u][0]].map(t=>[u,new RegExp('^(.+?)[\\s,;/(\\u2010-\\u2015-]+'+fold(t).replace(/ /g,'\\s+')+'[\\s).]*$')]));
+function split(q){const f=fold(q);let best=null;for(const[u,r]of ENDS){const m=f.match(r);if(m&&(!best||m[1].length<best.name.length||!find(best.name))&&(find(m[1])||!best))best={name:m[1],u}}return best}
+// devolve {m: município, all: todos com o mesmo nome} ou {wrong: estado sem esse nome}
+function look(q){
+  const g=find(q),l=g&&exact(g,q),s=split(q);
+  const c=s&&find(s.name),m=c&&c.filter(x=>x.u===s.u).sort((a,b)=>b.p-a.p)[0];
+  if(l&&!m)return{m:[...l].sort((a,b)=>b.p-a.p)[0],all:l}; // com estado válido, ele manda: "Aracatu BA" não é Araçatuba
+  if(!c)return null;
+  return m?{m,all:c}:{wrong:s.u,name:c[0].n};
+}
+function near(k){ // uma letra de diferença
+  if(k.length<5)return false;
+  const one=(a,b)=>{if(a.length>b.length)[a,b]=[b,a];if(b.length-a.length>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(a.length===b.length?i+1:i)===b.slice(i+1)};
+  for(const n of names.keys())if(one(n,k))return true;
+  return false;
+}
+
+/* ---------- estado do jogo ---------- */
+const KEY='municipios-br-v1';
+let G={ids:[],epoch:0,gone:[]},has=new Set(),tab='list',sort='rec',spoil=false,store=null,synced=false,timer=0;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.ids))G={ids:s.ids,epoch:s.epoch|0,gone:s.gone||[],uid:s.uid}}catch{}
+has=new Set(G.ids);
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(G))}catch{}
+  if(store&&synced){clearTimeout(timer);timer=setTimeout(push,3000)}
+}
+const saved=t=>$('saved').textContent=t;
+let busy=null,off=null;
+async function push(){
+  clearTimeout(timer);timer=0;await busy;if(!store||!synced)return;
+  busy=store.set({ids:G.ids,epoch:G.epoch}).then(()=>saved('Progresso salvo na sua conta.'),()=>saved('Não consegui salvar na conta; o progresso está neste navegador.'));
+  await busy;
+}
+addEventListener('visibilitychange',()=>{if(document.hidden&&timer)push()});
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(G))}catch{}};
+const conta={
+  liga(uid,st){
+    conta.para();store=st;saved('Buscando seu progresso…');
+    off=st.onSnapshot(s=>{
+      if(store!==st||s.metadata.fromCache||s.metadata.hasPendingWrites)return;
+      const d=s.exists()?s.data():null,first=!synced;let changed=false;
+      if(first&&G.uid!==uid){ // primeiro login aqui: o que foi jogado sem conta entra nela; o de outra conta, não
+        if(G.uid){G={ids:[],epoch:0,gone:[]};changed=true}
+        G.uid=uid;G.epoch=d?d.epoch:0;G.gone=[];
+      }
+      if(d){
+        const ids=d.ids.filter(i=>byId.has(i));
+        if(d.epoch>G.epoch){G={ids,epoch:d.epoch,gone:[],uid};changed=true}
+        else if(d.epoch===G.epoch){const mine=new Set(G.ids),gone=new Set(G.gone),add=ids.filter(i=>!mine.has(i)&&!gone.has(i));if(add.length){G.ids=[...add,...G.ids];changed=true}}
+      }
+      has=new Set(G.ids);synced=true;local();
+      if(changed){ui();draw()}
+      if(first){if(!d||d.epoch!==G.epoch||d.ids.length!==G.ids.length)push();else saved('Progresso salvo na sua conta.')}
+    },()=>saved('Não consegui abrir sua conta; o progresso está neste navegador.'));
+  },
+  para(){off?.();off=null;store=null;synced=false;clearTimeout(timer);timer=0;saved('Progresso salvo neste navegador.')},
+  descarrega:()=>timer?Promise.race([push(),new Promise(r=>setTimeout(r,4000))]):busy,
+  solta(){conta.para();G={ids:[],epoch:0,gone:[]};has.clear();local();ui();draw()}
+};
+function connect(){saved('Progresso salvo neste navegador.');import('./conta.js').then(m=>m.iniciar(conta)).catch(()=>{})}
+
+/* ---------- mapa ---------- */
+const cv=$('map'),cx=cv.getContext('2d');
+let W=0,H=0,D=1,V={k:1,x:0,y:0},land,viz,stateLines,col={},anim=null,pulses=[],queued=false;
+const X=l=>(l+74)*10,Y=l=>-Math.log(Math.tan(Math.PI/4+l*Math.PI/360))*1800/Math.PI;
+function ring(p,r){r.forEach((c,i)=>i?p.lineTo(X(c[0]),Y(c[1])):p.moveTo(X(c[0]),Y(c[1])))}
+function poly(g){const p=new Path2D();(g.type==='Polygon'?[g.coordinates]:g.coordinates).forEach(a=>a.forEach(r=>{ring(p,r);p.closePath()}));return p}
+function lines(g){const p=new Path2D();g.coordinates.forEach(r=>ring(p,r));return p}
+function box(g){ // caixa e centro do maior polígono
+  let best=-1,o;
+  for(const a of g.type==='Polygon'?[g.coordinates]:g.coordinates){
+    let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,s=0,sx=0,sy=0;const r=a[0];
+    for(let i=0;i<r.length-1;i++){const x=X(r[i][0]),y=Y(r[i][1]),u=X(r[i+1][0]),v=Y(r[i+1][1]),c=x*v-u*y;s+=c;sx+=(x+u)*c;sy+=(y+v)*c;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+    if(Math.abs(s)>best){best=Math.abs(s);o={x0,y0,x1,y1,cx:s?sx/(3*s):(x0+x1)/2,cy:s?sy/(3*s):(y0+y1)/2}}
+  }
+  return o;
+}
+function colors(){const e=document.createElement('i');document.body.append(e);for(const k of ['sea','land','viz','ink','line','hot','N','NE','CO','SE','S','panel']){e.style.color='var(--'+k+')';col[k]=getComputedStyle(e).color}e.remove()}
+const BR={x0:0,x1:X(-34.6),y0:Y(5.4),y1:Y(-33.9)};
+function target(b,pad){
+  const top=Math.min(150,H*.3),h=H-top-pad,w=W-2*pad,k=Math.min(w/(b.x1-b.x0),h/(b.y1-b.y0),220);
+  return{k,x:W/2-k*(b.x0+b.x1)/2,y:top+h/2-k*(b.y0+b.y1)/2};
+}
+function fly(t){
+  if(calm){V=t;draw();return}
+  const a={...V},t0=performance.now();anim=n=>{const f=Math.min(1,(n-t0)/550),e=1-(1-f)**3,k=a.k*(t.k/a.k)**e,cxw=(W/2-a.x)/a.k,cyw=(H/2-a.y)/a.k,dx=(W/2-t.x)/t.k,dy=(H/2-t.y)/t.k,q=Math.abs(t.k-a.k)<1e-6?e:(1/a.k-1/k)/(1/a.k-1/t.k),wx=cxw+(dx-cxw)*q,wy=cyw+(dy-cyw)*q;V={k,x:W/2-k*wx,y:H/2-k*wy};if(f>=1){V=t;anim=null}};draw();
+}
+function draw(){if(!queued){queued=true;requestAnimationFrame(paint)}}
+function paint(now){
+  queued=false;if(!land)return;if(anim)anim(now);
+  const c=cx,k=V.k,vis=b=>b.x1*k+V.x>0&&b.x0*k+V.x<W&&b.y1*k+V.y>0&&b.y0*k+V.y<H;
+  c.setTransform(D,0,0,D,0,0);c.fillStyle=col.sea;c.fillRect(0,0,W,H);
+  c.setTransform(D*k,0,0,D*k,D*V.x,D*V.y);c.lineJoin='round';
+  c.fillStyle=col.viz;c.fill(viz);c.strokeStyle=col.sea;c.lineWidth=1.2/k;c.stroke(viz);
+  c.fillStyle=col.land;c.fill(land,'evenodd');
+  pulses=pulses.filter(p=>now-p.t<1500);
+  const P=new Map(pulses.map(p=>[p.m,(now-p.t)/1500]));
+  for(const m of M)if(has.has(m.id)&&(vis(m.b)||m.far)){c.fillStyle=col[UF[m.u][1]];c.fill(m.path,'evenodd');const f=P.get(m);if(f!==undefined){c.globalAlpha=1-f;c.fillStyle=col.hot;c.fill(m.path,'evenodd');c.globalAlpha=1}}
+  c.strokeStyle=col.line;c.lineWidth=Math.min(1,.28+k/40)/k;
+  for(const u in states)if(vis(states[u].b))c.stroke(states[u].lines);
+  c.strokeStyle=col.ink;c.lineWidth=Math.min(2,.8+k/30)/k;c.stroke(stateLines);
+  c.setTransform(D,0,0,D,0,0);
+  c.textAlign='center';c.textBaseline='middle';c.font='600 15px "Barlow Condensed","Arial Narrow",sans-serif';c.lineJoin='round';
+  for(const m of M)if(has.has(m.id)&&(m.b.x1-m.b.x0)*k>m.w+6&&(m.b.y1-m.b.y0)*k>18&&vis(m.b)){const x=m.b.cx*k+V.x,y=m.b.cy*k+V.y;c.fillStyle='#12242d';c.fillText(m.n,x,y)}
+  for(const p of pulses){const f=(now-p.t)/1500;c.globalAlpha=1-f;c.strokeStyle=col.hot;c.lineWidth=3;c.beginPath();c.arc(p.m.b.cx*k+V.x,p.m.b.cy*k+V.y,8+44*(1-(1-f)**2),0,7);c.stroke();c.globalAlpha=1}
+  if(anim||pulses.length)draw();
+}
+function size(){
+  const o=W&&{x:(W/2-V.x)/V.k,y:(H/2-V.y)/V.k,fit:V.k/target(BR,14).k};
+  W=cv.clientWidth;H=cv.clientHeight;D=Math.min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;
+  if(!o||o.fit<1.02)V=target(BR,14);else{V.x=W/2-V.k*o.x;V.y=H/2-V.k*o.y}
+  draw();
+}
+function zoom(f,x=W/2,y=H/2){anim=null;const k=Math.max(target(BR,14).k*.7,Math.min(400,V.k*f));f=k/V.k;V={k,x:x-(x-V.x)*f,y:y-(y-V.y)*f};$('tip').hidden=true;draw()}
+const go=m=>{const b=m.b,p=Math.max(1.5*Math.max(b.x1-b.x0,b.y1-b.y0),5);fly(target({x0:b.cx-p,x1:b.cx+p,y0:b.cy-p,y1:b.cy+p},14));pulses.push({m,t:performance.now()+300})};
+function at(x,y){const u=(x-V.x)/V.k,v=(y-V.y)/V.k;cx.setTransform(1,0,0,1,0,0);return M.find(m=>u>=m.b.x0&&u<=m.b.x1&&v>=m.b.y0&&v<=m.b.y1&&cx.isPointInPath(m.path,u,v,'evenodd'))}
+const hab=n=>n>=1e6?(n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi hab.':n>=1e4?fmt(Math.round(n/1e3))+' mil hab.':fmt(n)+' hab.';
+function tip(x,y){
+  const m=land&&at(x,y),t=$('tip');if(!m){t.hidden=true;return}
+  const f=has.has(m.id);t.innerHTML=`<b>${f?esc(m.n):'Falta descobrir'}</b>${UF[m.u][0]}, ${hab(m.p)}`;t.hidden=false;
+  t.style.left=Math.max(6,Math.min(W-t.offsetWidth-6,x+14))+'px';t.style.top=(y+t.offsetHeight+20>H?y-t.offsetHeight-10:y+16)+'px';
+}
+const pts=new Map();let moved=0,gap=0;
+const xy=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,xy(e));moved=pts.size>1?99:0;gap=0;anim=null});
+cv.addEventListener('pointermove',e=>{
+  const p=xy(e),o=pts.get(e.pointerId);
+  if(!o){if(e.pointerType==='mouse')tip(...p);return}
+  if(pts.size===1){moved+=Math.hypot(p[0]-o[0],p[1]-o[1]);V.x+=p[0]-o[0];V.y+=p[1]-o[1];if(moved>5)$('tip').hidden=true;draw()}
+  pts.set(e.pointerId,p);
+  if(pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)zoom(d/gap,(a[0]+b[0])/2,(a[1]+b[1])/2);gap=d}
+});
+const up=e=>{if(pts.delete(e.pointerId)&&moved<6&&e.type==='pointerup')tip(...xy(e));gap=0};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('pointerleave',()=>{if(!pts.size)$('tip').hidden=true});
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:e.deltaMode?.05:.0016)),...xy(e))},{passive:false});
+$('zin').onclick=()=>zoom(1.7);$('zout').onclick=()=>zoom(1/1.7);$('zfit').onclick=()=>fly(target(BR,14));
+
+/* ---------- painel ---------- */
+const row=(id,c,a,b,x='')=>`<button class="row" data-go="${id}" style="--c:var(--${c})"><i></i><span>${a}${x}</span><span>${b}</span></button>`;
+const by=(a,b)=>b.p-a.p;
+let totP=1,totK=1;
+function ui(){
+  const got=G.ids.map(i=>byId.get(i)).filter(Boolean),P=got.reduce((s,m)=>s+m.p,0),K=got.reduce((s,m)=>s+m.k,0),pc=(a,b)=>(100*a/b).toLocaleString('pt-BR',{maximumFractionDigits:a/b<.1?2:1})+'%';
+  $('cnt').textContent=fmt(got.length);$('tot').textContent='de '+fmt(M.length);
+  $('pct').innerHTML=`<b>${pc(P,totP)}</b> da população, <b>${pc(K,totK)}</b> do território`;
+  $('undo').disabled=!got.length;
+  for(const t of ['list','uf','miss'])$('t-'+t).setAttribute('aria-selected',t===tab);
+  let h='';
+  if(tab==='list'){
+    if(!got.length)h='<p class="note">Seu mapa está em branco. Comece pela cidade onde você nasceu.</p><p class="note">Acentos e hífens são opcionais. Se o nome se repete, vale o município mais populoso; para os outros, inclua o estado, como “Bom Jesus PI” ou “Bom Jesus, Piauí”.</p>';
+    else{
+      const l=sort==='rec'?[...got].reverse():sort==='pop'?[...got].sort(by):[...got].sort((a,b)=>a.n.localeCompare(b.n,'pt'));
+      h='<div class="bar">'+[['rec','Recentes'],['pop','População'],['az','A a Z']].map(([k,t])=>`<button class="btn ${sort===k?'on':''}" data-sort="${k}">${t}</button>`).join('')+'</div>'+l.slice(0,200).map(m=>row(m.id,UF[m.u][1],esc(m.n)+', '+m.u,hab(m.p))).join('')+(l.length>200?`<p class="note">Mostrando 200 de ${fmt(l.length)}.</p>`:'');
+    }
+  }else if(tab==='uf'){
+    const n={};got.forEach(m=>n[m.u]=(n[m.u]||0)+1);
+    h=Object.keys(UF).sort((a,b)=>(n[b]||0)/states[b].n-(n[a]||0)/states[a].n||UF[a][0].localeCompare(UF[b][0],'pt')).map(u=>row(u,UF[u][1],UF[u][0],`${n[u]||0} de ${states[u].n}`,`<u><s style="width:${100*(n[u]||0)/states[u].n}%"></s></u>`)).join('');
+  }else{
+    const l=M.filter(m=>!has.has(m.id)).sort(by).slice(0,40);
+    h=l.length?`<p class="note">Os maiores que ainda faltam, com a primeira letra.</p><div class="bar"><button class="btn ${spoil?'on':''}" id="spoil">${spoil?'Esconder nomes':'Mostrar nomes'}</button></div>`+l.map(m=>row(m.id,UF[m.u][1],(spoil?esc(m.n):esc(m.n[0])+'…')+', '+m.u,hab(m.p))).join(''):'<p class="note">Não falta nenhum. Você pintou o Brasil inteiro.</p>';
+  }
+  $('body').innerHTML=h;
+}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b&&M.length){tab=b.id.slice(2);spoil=false;ui();$('body').scrollTop=0}};
+$('body').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='spoil'){spoil=!spoil;ui()}else if(b.dataset.sort){sort=b.dataset.sort;ui()}
+  else if(UF[b.dataset.go])fly(target(states[b.dataset.go].b,30));else go(byId.get(+b.dataset.go));
+};
+
+/* ---------- palpites ---------- */
+function say(t,bad){const m=$('msg');m.textContent=t;m.className=bad?'bad':''}
+function guess(q){
+  const k=norm(q);if(!k)return false;
+  const hit=look(q);
+  if(!hit){const s=split(q);say(k==='boaesperancadonorte'?'Certo, mas esse município de MT é de 2025 e ainda não está neste mapa.':near(s?norm(s.name):k)?`Quase! Confira a grafia de “${q}”.`:`“${q}” não é um município.`,k!=='boaesperancadonorte');return k==='boaesperancadonorte'}
+  if(hit.wrong){say(`Não há ${hit.name} neste estado: ${UF[hit.wrong][0]}.`,true);return false}
+  const m=hit.m,left=hit.all.filter(x=>x!==m&&!has.has(x.id)).length;
+  const more=left?left>1?` Faltam outros ${left} com esse nome: inclua o estado.`:' Falta outro com esse nome: inclua o estado.':'';
+  pulses.push({m,t:performance.now()});
+  if(has.has(m.id))say(`${m.n}, ${UF[m.u][0]}, já está no mapa.${more}`);
+  else{has.add(m.id);G.ids.push(m.id);G.gone=G.gone.filter(i=>i!==m.id);save();ui();say(`${m.n}, ${UF[m.u][0]}.${more}`)}
+  draw();return true;
+}
+$('form').onsubmit=e=>{e.preventDefault();if(!M.length)return;const i=$('guess');if(guess(i.value.trim()))i.value='';else i.select();i.focus({preventScroll:true})};
+$('undo').onclick=()=>{const i=G.ids.pop();if(i===undefined)return;has.delete(i);G.gone.push(i);save();ui();draw();say(byId.get(i).n+' foi desfeito.')};
+const ask=v=>{$('sure').hidden=!v;$('acts').hidden=v};
+$('reset').onclick=()=>ask(true);$('no').onclick=()=>ask(false);
+$('yes').onclick=()=>{G={ids:[],epoch:G.epoch+1,gone:[],uid:G.uid};has.clear();save();ui();draw();ask(false);say('Mapa em branco de novo.')};
+
+/* ---------- carga ---------- */
+async function load(){
+  const r=await fetch('municipios.json');if(!r.ok)throw 0;
+  const rd=r.body.getReader(),ch=[];let n=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;say(`Carregando o mapa… ${(n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})} MB`)}
+  const t=JSON.parse(await new Blob(ch).text()),o=t.objects.m;
+  await document.fonts.load('600 15px "Barlow Condensed"').catch(()=>{});
+  cx.font='600 15px "Barlow Condensed","Arial Narrow",sans-serif';
+  const T=o.geometries.filter(g=>g.type);
+  M=T.map(g=>{const f=topojson.feature(t,g),p=g.properties;return{id:+g.id,n:p.n,u:p.u,p:p.p,k:p.k,a:p.a||[],path:poly(f.geometry),b:box(f.geometry),far:f.geometry.type==='MultiPolygon',w:cx.measureText(p.n).width}});
+  for(const m of M){byId.set(m.id,m);totP+=m.p;totK+=m.k;for(const s of [m.n,...m.a]){const k=norm(s),l=names.get(k)||[];if(!l.includes(m))l.push(m);names.set(k,l)}}
+  for(const u in UF){const gs=T.filter(g=>g.properties.u===u),l=M.filter(m=>m.u===u),b={x0:1e9,y0:1e9,x1:-1e9,y1:-1e9};for(const m of l){if(m.n==='Fernando de Noronha')continue;b.x0=Math.min(b.x0,m.b.x0);b.y0=Math.min(b.y0,m.b.y0);b.x1=Math.max(b.x1,m.b.x1);b.y1=Math.max(b.y1,m.b.y1)}states[u]={n:l.length,b,lines:lines(topojson.mesh(t,{type:'GeometryCollection',geometries:gs},(a,c)=>a!==c))}}
+  stateLines=lines(topojson.mesh(t,{type:'GeometryCollection',geometries:T},(a,c)=>a===c||a.properties.u!==c.properties.u));
+  viz=poly({type:'MultiPolygon',coordinates:topojson.feature(t,t.objects.viz).features.flatMap(f=>f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates)});
+  land=poly(topojson.merge(t,T));
+  G.ids=G.ids.filter(i=>byId.has(i));has=new Set(G.ids);
+  say(G.ids.length?'Bem-vindo de volta. Qual é o próximo?':'Qual é o primeiro?');ui();draw();connect();
+  if(matchMedia('(hover:hover)').matches)$('guess').focus({preventScroll:true});
+}
+const ro=new ResizeObserver(size);ro.observe(cv);colors();
+const re=()=>{colors();draw()};matchMedia('(prefers-color-scheme:dark)').addEventListener('change',re);
+const mo=new MutationObserver(re);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+load().catch(()=>say('Não consegui carregar o mapa. Recarregue a página.',true));
+}
+</script>
+</body>
+</html>
