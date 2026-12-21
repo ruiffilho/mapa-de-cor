@@ -10,57 +10,65 @@
 <meta property="og:locale" content="pt_BR">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--sea:light-dark(#b9e2ee,#0c2c3a);--land:light-dark(#fffdf5,#254a58);--viz:light-dark(#dcecdf,#153a47);--ink:light-dark(#12303d,#eaf6f8);--soft:light-dark(#47626d,#a9c5cd);--line:light-dark(#9fb4b6,#4b7482);--panel:light-dark(#ffffff,#123543);--rule:light-dark(#dbe7ea,#24505f);--hot:light-dark(#d81e4a,#ff6f8e);
---N:light-dark(#62b873,#4fae66);--NE:light-dark(#fbbd3a,#eeae2f);--CO:light-dark(#f08258,#e9744b);--SE:light-dark(#ab85d6,#a47bd6);--S:light-dark(#ee77a5,#e66698)}
+:root{color-scheme:light dark;--sea:light-dark(#d4d4d6,#0a0a0b);--sea2:light-dark(#efeff0,#1e1e21);--land:light-dark(#fff,#303034);--viz:light-dark(#c3c3c6,#19191b);--ink:light-dark(#111,#f6f6f6);--inv:light-dark(#fff,#111);--soft:light-dark(#4c4c50,#b6b6bb);--line:light-dark(#adadb1,#57575d);--paint:light-dark(#1b1b1d,#f3f3f3);--flash:light-dark(#8d8d92,#85858b);
+--glass:light-dark(rgb(255 255 255/.5),rgb(40 40 44/.5));--edge:light-dark(rgb(255 255 255/.9),rgb(255 255 255/.2));--rule:light-dark(rgb(0 0 0/.11),rgb(255 255 255/.13));--field:light-dark(rgb(255 255 255/.6),rgb(0 0 0/.32))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow:hidden}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(0) brightness(1.06);backdrop-filter:blur(22px) saturate(0) brightness(1.06);border:1px solid var(--edge);border-radius:22px;box-shadow:inset 0 1px 0 var(--edge),0 12px 36px rgb(0 0 0/.2)}
 h1,h2,.num{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-#app{height:100%;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr) 350px}
-#stage{position:relative;overflow:hidden}
+#app{height:100%;position:relative}
+#stage{position:absolute;inset:0;overflow:hidden}
 #map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 #map:active{cursor:grabbing}
-#top{position:absolute;top:0;left:0;right:0;padding:16px;pointer-events:none;display:grid;gap:8px;max-width:560px}
-#top>*{pointer-events:auto}
-h1{font-size:34px;pointer-events:none}
-form{display:flex;background:var(--panel);border:3px solid var(--ink);border-radius:10px;overflow:hidden}
-#guess{flex:1;border:0;background:none;padding:10px 14px;font-size:20px;font-weight:500;outline:0;height:50px}
-form:focus-within{box-shadow:0 0 0 3px var(--hot)}
-form button{border:0;background:var(--ink);color:var(--panel);font-weight:600;padding:0 18px}
-#msg{justify-self:start;background:var(--ink);color:var(--panel);border-radius:8px;padding:6px 12px;font-weight:500}
-#msg.bad{background:var(--hot)}
-#zoom{position:absolute;right:12px;bottom:12px;display:grid;gap:6px}
-#zoom button{width:44px;height:44px;border:2px solid var(--ink);border-radius:8px;background:var(--panel);display:grid;place-items:center}
-#zoom svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round}
-#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--panel);border-radius:6px;padding:5px 10px;font-size:14px;line-height:1.3;max-width:230px}
+#top{position:absolute;top:16px;left:16px;width:min(560px,calc(100% - 400px));padding:16px;display:grid;gap:10px}
+h1{font-size:32px}
+form{display:flex;align-items:center;background:var(--field);border:1px solid var(--rule);border-radius:14px;height:56px;padding:4px}
+form:focus-within{box-shadow:0 0 0 2px var(--ink)}
+#sc{position:relative;flex:none;width:204px}#sc::after{content:attr(data-s);display:none;position:absolute;left:12px;top:11px;font-weight:600;pointer-events:none}
+#scope{appearance:none;border:0;border-radius:10px;height:46px;width:100%;padding:0 30px 0 12px;font:600 16px Barlow,system-ui,sans-serif;color:var(--ink);text-overflow:ellipsis;cursor:pointer;background:linear-gradient(45deg,#0000 50%,currentColor 50%) calc(100% - 17px) 21px/5px 5px no-repeat,linear-gradient(-45deg,#0000 50%,currentColor 50%) calc(100% - 12px) 21px/5px 5px no-repeat,var(--rule)}
+#scope option{background:var(--inv);color:var(--ink)}
+#guess{flex:1;border:0;background:none;padding:0 12px;font-size:19px;font-weight:500;outline:0;height:46px}
+#guess::placeholder{color:var(--soft);opacity:1}
+form button{border:0;border-radius:10px;height:46px;background:var(--ink);color:var(--inv);font-weight:600;padding:0 18px}
+#msg{justify-self:start;font-weight:500;padding:2px 4px}
+#fact{margin:0;padding:10px 4px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.4}#fact a{color:var(--soft);white-space:nowrap}
+#msg.bad{background:var(--ink);color:var(--inv);border-radius:9px;padding:4px 10px;animation:no .3s}
+@keyframes no{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#zoom{position:absolute;right:390px;bottom:16px;display:grid;padding:4px;border-radius:16px}
+#zoom button{width:44px;height:44px;border:0;border-radius:12px;background:none;display:grid;place-items:center}
+#zoom button:hover{background:var(--rule)}
+#zoom svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round}
+#tip{position:absolute;pointer-events:none;border-radius:12px;padding:6px 12px;font-size:14px;line-height:1.3;max-width:230px}
 #tip b{display:block;font-size:16px}
 [hidden]{display:none!important}
 </style>
 <div id="app">
 <main id="stage">
   <canvas id="map" role="img" aria-label="Mapa do Brasil dividido em municípios"></canvas>
-  <div id="top">
+  <div id="top" class="glass">
     <h1>Municípios do Brasil</h1>
-    <form id="form" autocomplete="off"><input id="guess" type="text" placeholder="Digite um município" aria-label="Nome do município" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go"><button>Pintar</button></form>
+    <form id="form" autocomplete="off"><span id="sc" data-s="Brasil"><select id="scope" aria-label="Abrangência"><option value="">Brasil</option></select></span><input id="guess" type="text" placeholder="Digite um município" aria-label="Nome do município" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go"><button>Pintar</button></form>
     <div id="msg" role="status">Carregando o mapa…</div>
+    <p id="fact" aria-live="polite" hidden></p>
   </div>
-  <div id="zoom">
+  <div id="zoom" class="glass">
     <button id="zin" aria-label="Aproximar"><svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></button>
     <button id="zout" aria-label="Afastar"><svg viewBox="0 0 20 20"><path d="M3 10h14"/></svg></button>
     <button id="zfit" aria-label="Ver o Brasil inteiro"><svg viewBox="0 0 20 20"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button>
   </div>
-  <div id="tip" hidden></div>
+  <div id="tip" class="glass" hidden></div>
 </main>
 <style>
-aside{background:var(--panel);display:flex;flex-direction:column;overflow:hidden}
+aside{position:absolute;top:16px;right:16px;bottom:16px;width:358px;display:flex;flex-direction:column;overflow:hidden}
 #score{padding:18px 18px 12px}
 #score .num{font-size:60px}#score .num small{font-size:24px;font-weight:600;color:var(--soft)}
 #score p{margin:4px 0 0;color:var(--soft)}#score p b{color:var(--ink)}
@@ -70,21 +78,22 @@ aside{background:var(--panel);display:flex;flex-direction:column;overflow:hidden
 #body{flex:1;overflow-y:auto;padding:8px 10px}
 .row{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:7px 8px;min-height:44px;border-radius:8px}
 .row:hover{background:var(--rule)}
-.row i{width:14px;height:14px;border-radius:3px;background:var(--c)}
+.row i{width:12px;height:12px;border-radius:4px;border:2px solid var(--paint)}.row i.f{background:var(--paint)}
 .row span:last-child{color:var(--soft);font-variant-numeric:tabular-nums;font-size:15px}
 .row u{display:block;height:6px;border-radius:3px;background:var(--rule);margin-top:4px;overflow:hidden;text-decoration:none}
-.row u s{display:block;height:100%;background:var(--c)}
+.row u s{display:block;height:100%;background:var(--paint)}
 .note{color:var(--soft);padding:6px 8px;margin:0}
 .bar{display:flex;gap:8px;flex-wrap:wrap;padding:4px 8px 8px}
 .btn{border:2px solid var(--rule);background:none;border-radius:8px;min-height:44px;padding:0 14px;font-weight:600}
-.btn.on{border-color:var(--ink)}.btn.red{background:var(--hot);border-color:var(--hot);color:var(--panel)}
+.btn.on{border-color:var(--ink)}.btn.red{background:var(--ink);border-color:var(--ink);color:var(--inv)}
 footer{border-top:2px solid var(--rule);padding:10px 18px;font-size:13px;color:var(--soft)}
 footer .bar{padding:0 0 8px}footer .btn{flex:1;font-size:15px;color:var(--ink)}
 footer a{color:inherit}
-@media(max-width:760px){#app{grid-template:minmax(0,1fr) 40%/minmax(0,1fr)}#top{padding:10px 12px;gap:6px}h1{font-size:24px}
-aside{overflow-y:auto;display:block}#score{padding:10px 16px 6px}#score .num{font-size:38px}#body{overflow:visible}}
+@media(max-width:760px){#top{top:8px;left:8px;width:calc(100% - 16px);padding:10px;gap:6px;border-radius:18px}h1{font-size:22px;padding-left:4px}
+#sc{width:86px}#sc[data-s]::after{display:block}#sc[data-s] #scope{color:transparent;background-image:none;background-color:var(--rule)}#guess{padding:0 8px;font-size:17px}form button{padding:0 12px}
+aside{top:auto;left:8px;right:8px;bottom:8px;width:auto;height:40%;overflow-y:auto;display:block}#zoom{right:8px;bottom:calc(40% + 16px)}#score{padding:10px 16px 6px}#score .num{font-size:38px}#body{overflow:visible}}
 </style>
-<aside>
+<aside class="glass">
   <div id="score"><div class="num"><span id="cnt">0</span> <small id="tot">de 5.570</small></div><p id="pct"></p></div>
   <div id="conta" hidden><button class="btn" id="c-in">Entrar para salvar na conta</button>
   <div id="c-user" hidden><span id="c-mail"></span><button class="lk" id="c-out">Sair</button><button class="lk" id="c-del">Excluir conta</button></div></div>
@@ -92,24 +101,24 @@ aside{overflow-y:auto;display:block}#score{padding:10px 16px 6px}#score .num{fon
   <div id="body" role="tabpanel"></div>
   <footer>
     <div class="bar" id="acts"><button class="btn" id="undo">Desfazer</button><button class="btn" id="reset">Recomeçar</button></div>
-    <div id="sure" hidden><p style="margin:0 0 6px">Apagar todo o seu progresso?</p><div class="bar"><button class="btn" id="no">Cancelar</button><button class="btn red" id="yes">Apagar</button></div></div>
-    <div><span id="saved"></span> Limites do IBGE simplificados, população estimada de 2021. Inspirado em <a href="https://cityquiz.io">cityquiz.io</a>.</div>
+    <div id="sure" hidden><p style="margin:0 0 6px">Apagar todo o seu progresso, em todos os estados?</p><div class="bar"><button class="btn" id="no">Cancelar</button><button class="btn red" id="yes">Apagar</button></div></div>
+    <div><span id="saved"></span> Limites do IBGE simplificados, população do Censo 2022. Inspirado em <a href="https://cityquiz.io">cityquiz.io</a>.</div>
   </footer>
 </aside>
 <style>
 #conta{padding:0 18px 12px}#conta>.btn{width:100%;border-color:var(--ink)}
 #c-user{display:flex;gap:4px 14px;align-items:center;flex-wrap:wrap}#c-mail{flex:1 1 120px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lk{border:0;background:none;padding:0;min-height:44px;text-decoration:underline;color:var(--soft)}
-dialog{border:3px solid var(--ink);border-radius:14px;background:var(--panel);color:var(--ink);padding:22px;width:min(380px,calc(100vw - 32px))}
-dialog::backdrop{background:#06202bb0}
+dialog{border:1px solid var(--edge);border-radius:22px;background:var(--glass);-webkit-backdrop-filter:blur(30px) saturate(0);backdrop-filter:blur(30px) saturate(0);box-shadow:inset 0 1px 0 var(--edge),0 20px 60px #0006;color:var(--ink);padding:22px;width:min(380px,calc(100vw - 32px))}
+dialog::backdrop{background:#0006}
 dialog h2{font-size:32px;margin-bottom:14px}
-dialog form{display:grid;gap:10px;border:0;border-radius:0;background:none;overflow:visible;box-shadow:none!important}
+dialog form{display:grid;height:auto;padding:0;gap:10px;border:0;border-radius:0;background:none;overflow:visible;box-shadow:none!important}
 dialog label{display:grid;gap:4px;font-weight:600}
-dialog input{height:46px;border:2px solid var(--line);border-radius:8px;background:none;padding:0 12px;width:100%;font-weight:400}
-dialog form button,#l-google{height:48px;border:2px solid var(--ink);border-radius:8px;background:var(--ink);color:var(--panel);font-weight:600;width:100%}
+dialog input{height:46px;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:0 12px;width:100%;font-weight:400}
+dialog form button,#l-google{height:48px;border:2px solid var(--ink);border-radius:10px;background:var(--ink);color:var(--inv);font-weight:600;width:100%}
 #l-google{background:none;color:var(--ink);margin-bottom:14px}
 dialog[data-busy]{opacity:.6;pointer-events:none}
-.err{color:var(--hot);font-weight:500;margin:0}.err:empty{display:none}
+.err{border-left:3px solid var(--ink);padding-left:8px;font-weight:600;margin:0}.err:empty{display:none}
 .links{display:flex;flex-wrap:wrap;gap:0 18px}dialog small{color:var(--soft);font-size:13px;display:block}
 @media(max-width:760px){#conta{padding:0 16px 4px}}
 </style>
@@ -144,21 +153,26 @@ const ENDS=Object.keys(UF).flatMap(u=>[u,UF[u][0]].map(t=>[u,new RegExp('^(.+?)[
 function split(q){const f=fold(q);let best=null;for(const[u,r]of ENDS){const m=f.match(r);if(m&&(!best||m[1].length<best.name.length||!find(best.name))&&(find(m[1])||!best))best={name:m[1],u}}return best}
 // devolve {m: município, all: todos com o mesmo nome} ou {wrong: estado sem esse nome}
 function look(q){
-  const g=find(q),l=g&&exact(g,q),s=split(q);
+  const g=find(q),a=g&&scope?g.filter(m=>m.u===scope):g,l=a&&a.length?exact(a,q):null,s=split(q);
   const c=s&&find(s.name),m=c&&c.filter(x=>x.u===s.u).sort((a,b)=>b.p-a.p)[0];
+  if(scope&&m&&m.u!==scope)return{out:m};
   if(l&&!m)return{m:[...l].sort((a,b)=>b.p-a.p)[0],all:l}; // com estado válido, ele manda: "Aracatu BA" não é Araçatuba
+  if(scope&&!m&&(g||c))return{wrong:scope,name:exact(g||c,g?q:s.name)[0].n};
   if(!c)return null;
-  return m?{m,all:c}:{wrong:s.u,name:c[0].n};
+  return m?{m,all:scope?[m]:c}:{wrong:s.u,name:c[0].n};
 }
 function near(k){ // uma letra de diferença
   if(k.length<5)return false;
   const one=(a,b)=>{if(a.length>b.length)[a,b]=[b,a];if(b.length-a.length>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(a.length===b.length?i+1:i)===b.slice(i+1)};
-  for(const n of names.keys())if(one(n,k))return true;
+  for(const [n,l] of names)if(one(n,k)&&(!scope||l.some(m=>m.u===scope)))return true;
   return false;
 }
 
 /* ---------- estado do jogo ---------- */
 const KEY='municipios-br-v1';
+let scope='';
+try{const u=localStorage.getItem(KEY+'-estado');if(UF[u])scope=u}catch{}
+const inn=m=>!scope||m.u===scope;
 let G={ids:[],epoch:0,gone:[]},has=new Set(),tab='list',sort='rec',spoil=false,store=null,synced=false,timer=0;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.ids))G={ids:s.ids,epoch:s.epoch|0,gone:s.gone||[],uid:s.uid}}catch{}
 has=new Set(G.ids);
@@ -217,12 +231,14 @@ function box(g){ // caixa e centro do maior polígono
   }
   return o;
 }
-function colors(){const e=document.createElement('i');document.body.append(e);for(const k of ['sea','land','viz','ink','line','hot','N','NE','CO','SE','S','panel']){e.style.color='var(--'+k+')';col[k]=getComputedStyle(e).color}e.remove()}
+function colors(){const e=document.createElement('i');document.body.append(e);for(const k of ['sea','sea2','land','viz','ink','inv','line','paint','flash']){e.style.color='var(--'+k+')';col[k]=getComputedStyle(e).color}e.remove()}
 const BR={x0:0,x1:X(-34.6),y0:Y(5.4),y1:Y(-33.9)};
-function target(b,pad){
-  const top=Math.min(150,H*.3),h=H-top-pad,w=W-2*pad,k=Math.min(w/(b.x1-b.x0),h/(b.y1-b.y0),220);
-  return{k,x:W/2-k*(b.x0+b.x1)/2,y:top+h/2-k*(b.y0+b.y1)/2};
+const small=()=>innerWidth<=760,side=()=>small()?0:374;
+function target(b,pad){ // área livre entre os painéis
+  const t=$('top'),top=Math.min(t.offsetTop+t.offsetHeight,H*.35),foot=small()?H*.4+8:0,h=Math.max(80,H-top-foot-2*pad),w=W-side()-2*pad,k=Math.min(w/(b.x1-b.x0),h/(b.y1-b.y0),220);
+  return{k,x:pad+w/2-k*(b.x0+b.x1)/2,y:top+pad+h/2-k*(b.y0+b.y1)/2};
 }
+const home=()=>target(scope?states[scope].b:BR,scope?24:14);
 function fly(t){
   if(calm){V=t;draw();return}
   const a={...V},t0=performance.now();anim=n=>{const f=Math.min(1,(n-t0)/550),e=1-(1-f)**3,k=a.k*(t.k/a.k)**e,cxw=(W/2-a.x)/a.k,cyw=(H/2-a.y)/a.k,dx=(W/2-t.x)/t.k,dy=(H/2-t.y)/t.k,q=Math.abs(t.k-a.k)<1e-6?e:(1/a.k-1/k)/(1/a.k-1/t.k),wx=cxw+(dx-cxw)*q,wy=cyw+(dy-cyw)*q;V={k,x:W/2-k*wx,y:H/2-k*wy};if(f>=1){V=t;anim=null}};draw();
@@ -231,31 +247,33 @@ function draw(){if(!queued){queued=true;requestAnimationFrame(paint)}}
 function paint(now){
   queued=false;if(!land)return;if(anim)anim(now);
   const c=cx,k=V.k,vis=b=>b.x1*k+V.x>0&&b.x0*k+V.x<W&&b.y1*k+V.y>0&&b.y0*k+V.y<H;
-  c.setTransform(D,0,0,D,0,0);c.fillStyle=col.sea;c.fillRect(0,0,W,H);
+  c.setTransform(D,0,0,D,0,0);const G0=c.createRadialGradient(W*.75,H*.2,0,W*.75,H*.2,Math.hypot(W,H)*.8);G0.addColorStop(0,col.sea2);G0.addColorStop(1,col.sea);c.fillStyle=G0;c.fillRect(0,0,W,H);
   c.setTransform(D*k,0,0,D*k,D*V.x,D*V.y);c.lineJoin='round';
   c.fillStyle=col.viz;c.fill(viz);c.strokeStyle=col.sea;c.lineWidth=1.2/k;c.stroke(viz);
-  c.fillStyle=col.land;c.fill(land,'evenodd');
+  c.fillStyle=col.land;if(scope)c.globalAlpha=.35;c.fill(land,'evenodd');c.globalAlpha=1;if(scope)c.fill(states[scope].path);
   pulses=pulses.filter(p=>now-p.t<1500);
   const P=new Map(pulses.map(p=>[p.m,(now-p.t)/1500]));
-  for(const m of M)if(has.has(m.id)&&(vis(m.b)||m.far)){c.fillStyle=col[UF[m.u][1]];c.fill(m.path,'evenodd');const f=P.get(m);if(f!==undefined){c.globalAlpha=1-f;c.fillStyle=col.hot;c.fill(m.path,'evenodd');c.globalAlpha=1}}
+  for(const m of M)if(has.has(m.id)&&(vis(m.b)||m.far)){c.globalAlpha=inn(m)?1:.22;c.fillStyle=col.paint;c.fill(m.path,'evenodd');c.globalAlpha=1;const f=P.get(m);if(f!==undefined){c.globalAlpha=1-f;c.fillStyle=col.flash;c.fill(m.path,'evenodd');c.globalAlpha=1}}
   c.strokeStyle=col.line;c.lineWidth=Math.min(1,.28+k/40)/k;
-  for(const u in states)if(vis(states[u].b))c.stroke(states[u].lines);
-  c.strokeStyle=col.ink;c.lineWidth=Math.min(2,.8+k/30)/k;c.stroke(stateLines);
+  for(const u in states)if(vis(states[u].b)){c.globalAlpha=scope&&u!==scope?.2:1;c.stroke(states[u].lines)}
+  c.globalAlpha=scope?.35:1;
+  c.strokeStyle=col.ink;c.lineWidth=Math.min(2,.8+k/30)/k;c.stroke(stateLines);c.globalAlpha=1;if(scope){c.lineWidth=2/k;c.stroke(states[scope].path)}
   c.setTransform(D,0,0,D,0,0);
   c.textAlign='center';c.textBaseline='middle';c.font='600 15px "Barlow Condensed","Arial Narrow",sans-serif';c.lineJoin='round';
-  for(const m of M)if(has.has(m.id)&&(m.b.x1-m.b.x0)*k>m.w+6&&(m.b.y1-m.b.y0)*k>18&&vis(m.b)){const x=m.b.cx*k+V.x,y=m.b.cy*k+V.y;c.fillStyle='#12242d';c.fillText(m.n,x,y)}
-  for(const p of pulses){const f=(now-p.t)/1500;c.globalAlpha=1-f;c.strokeStyle=col.hot;c.lineWidth=3;c.beginPath();c.arc(p.m.b.cx*k+V.x,p.m.b.cy*k+V.y,8+44*(1-(1-f)**2),0,7);c.stroke();c.globalAlpha=1}
+  for(const m of M)if(has.has(m.id)&&inn(m)&&(m.b.x1-m.b.x0)*k>m.w+6&&(m.b.y1-m.b.y0)*k>18&&vis(m.b)){const x=m.b.cx*k+V.x,y=m.b.cy*k+V.y;c.lineWidth=4;c.strokeStyle=col.paint;c.strokeText(m.n,x,y);c.fillStyle=col.inv;c.fillText(m.n,x,y)}
+  for(const p of pulses){const f=(now-p.t)/1500;c.globalAlpha=1-f;c.strokeStyle=col.ink;c.lineWidth=3;c.beginPath();c.arc(p.m.b.cx*k+V.x,p.m.b.cy*k+V.y,8+44*(1-(1-f)**2),0,7);c.stroke();c.globalAlpha=1}
   if(anim||pulses.length)draw();
 }
 function size(){
-  const o=W&&{x:(W/2-V.x)/V.k,y:(H/2-V.y)/V.k,fit:V.k/target(BR,14).k};
+  if(scope&&!states[scope])return void(W=0);
+  const o=W&&{x:(W/2-V.x)/V.k,y:(H/2-V.y)/V.k,fit:V.k/home().k};
   W=cv.clientWidth;H=cv.clientHeight;D=Math.min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;
-  if(!o||o.fit<1.02)V=target(BR,14);else{V.x=W/2-V.k*o.x;V.y=H/2-V.k*o.y}
+  if(!o||o.fit<1.02)V=home();else{V.x=W/2-V.k*o.x;V.y=H/2-V.k*o.y}
   draw();
 }
-function zoom(f,x=W/2,y=H/2){anim=null;const k=Math.max(target(BR,14).k*.7,Math.min(400,V.k*f));f=k/V.k;V={k,x:x-(x-V.x)*f,y:y-(y-V.y)*f};$('tip').hidden=true;draw()}
+function zoom(f,x=(W-side())/2,y=H/2){anim=null;const k=Math.max(target(BR,14).k*.7,Math.min(400,V.k*f));f=k/V.k;V={k,x:x-(x-V.x)*f,y:y-(y-V.y)*f};$('tip').hidden=true;draw()}
 const go=m=>{const b=m.b,p=Math.max(1.5*Math.max(b.x1-b.x0,b.y1-b.y0),5);fly(target({x0:b.cx-p,x1:b.cx+p,y0:b.cy-p,y1:b.cy+p},14));pulses.push({m,t:performance.now()+300})};
-function at(x,y){const u=(x-V.x)/V.k,v=(y-V.y)/V.k;cx.setTransform(1,0,0,1,0,0);return M.find(m=>u>=m.b.x0&&u<=m.b.x1&&v>=m.b.y0&&v<=m.b.y1&&cx.isPointInPath(m.path,u,v,'evenodd'))}
+function at(x,y){const u=(x-V.x)/V.k,v=(y-V.y)/V.k;cx.setTransform(1,0,0,1,0,0);return M.find(m=>inn(m)&&u>=m.b.x0&&u<=m.b.x1&&v>=m.b.y0&&v<=m.b.y1&&cx.isPointInPath(m.path,u,v,'evenodd'))}
 const hab=n=>n>=1e6?(n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi hab.':n>=1e4?fmt(Math.round(n/1e3))+' mil hab.':fmt(n)+' hab.';
 function tip(x,y){
   const m=land&&at(x,y),t=$('tip');if(!m){t.hidden=true;return}
@@ -276,31 +294,31 @@ const up=e=>{if(pts.delete(e.pointerId)&&moved<6&&e.type==='pointerup')tip(...xy
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('pointerleave',()=>{if(!pts.size)$('tip').hidden=true});
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:e.deltaMode?.05:.0016)),...xy(e))},{passive:false});
-$('zin').onclick=()=>zoom(1.7);$('zout').onclick=()=>zoom(1/1.7);$('zfit').onclick=()=>fly(target(BR,14));
+$('zin').onclick=()=>zoom(1.7);$('zout').onclick=()=>zoom(1/1.7);$('zfit').onclick=()=>fly(home());
 
 /* ---------- painel ---------- */
-const row=(id,c,a,b,x='')=>`<button class="row" data-go="${id}" style="--c:var(--${c})"><i></i><span>${a}${x}</span><span>${b}</span></button>`;
+const row=(id,f,a,b,x='')=>`<button class="row" data-go="${id}"><i class="${f?'f':''}"></i><span>${a}${x}</span><span>${b}</span></button>`;
 const by=(a,b)=>b.p-a.p;
 let totP=1,totK=1;
 function ui(){
-  const got=G.ids.map(i=>byId.get(i)).filter(Boolean),P=got.reduce((s,m)=>s+m.p,0),K=got.reduce((s,m)=>s+m.k,0),pc=(a,b)=>(100*a/b).toLocaleString('pt-BR',{maximumFractionDigits:a/b<.1?2:1})+'%';
-  $('cnt').textContent=fmt(got.length);$('tot').textContent='de '+fmt(M.length);
+  const all=G.ids.map(i=>byId.get(i)).filter(Boolean),got=all.filter(inn),pool=M.filter(inn),totP=pool.reduce((s,m)=>s+m.p,1),totK=pool.reduce((s,m)=>s+m.k,1),P=got.reduce((s,m)=>s+m.p,0),K=got.reduce((s,m)=>s+m.k,0),pc=(a,b)=>(100*a/b).toLocaleString('pt-BR',{maximumFractionDigits:a/b<.1?2:1})+'%';
+  $('cnt').textContent=fmt(got.length);$('tot').textContent='de '+fmt(pool.length)+(scope?' em '+scope:'');
   $('pct').innerHTML=`<b>${pc(P,totP)}</b> da população, <b>${pc(K,totK)}</b> do território`;
   $('undo').disabled=!got.length;
   for(const t of ['list','uf','miss'])$('t-'+t).setAttribute('aria-selected',t===tab);
   let h='';
   if(tab==='list'){
-    if(!got.length)h='<p class="note">Seu mapa está em branco. Comece pela cidade onde você nasceu.</p><p class="note">Acentos e hífens são opcionais. Se o nome se repete, vale o município mais populoso; para os outros, inclua o estado, como “Bom Jesus PI” ou “Bom Jesus, Piauí”.</p>';
+    if(!got.length)h=`<p class="note">${scope?UF[scope][0]+' está em branco. Qual você conhece por lá?':'Seu mapa está em branco. Comece pela cidade onde você nasceu.'}</p>`+'<p class="note">Acentos e hífens são opcionais. Se o nome se repete, vale o município mais populoso; para os outros, inclua o estado, como “Bom Jesus PI” ou “Bom Jesus, Piauí”.</p>';
     else{
       const l=sort==='rec'?[...got].reverse():sort==='pop'?[...got].sort(by):[...got].sort((a,b)=>a.n.localeCompare(b.n,'pt'));
-      h='<div class="bar">'+[['rec','Recentes'],['pop','População'],['az','A a Z']].map(([k,t])=>`<button class="btn ${sort===k?'on':''}" data-sort="${k}">${t}</button>`).join('')+'</div>'+l.slice(0,200).map(m=>row(m.id,UF[m.u][1],esc(m.n)+', '+m.u,hab(m.p))).join('')+(l.length>200?`<p class="note">Mostrando 200 de ${fmt(l.length)}.</p>`:'');
+      h='<div class="bar">'+[['rec','Recentes'],['pop','População'],['az','A a Z']].map(([k,t])=>`<button class="btn ${sort===k?'on':''}" data-sort="${k}">${t}</button>`).join('')+'</div>'+l.slice(0,200).map(m=>row(m.id,1,esc(m.n)+', '+m.u,hab(m.p))).join('')+(l.length>200?`<p class="note">Mostrando 200 de ${fmt(l.length)}.</p>`:'');
     }
   }else if(tab==='uf'){
-    const n={};got.forEach(m=>n[m.u]=(n[m.u]||0)+1);
-    h=Object.keys(UF).sort((a,b)=>(n[b]||0)/states[b].n-(n[a]||0)/states[a].n||UF[a][0].localeCompare(UF[b][0],'pt')).map(u=>row(u,UF[u][1],UF[u][0],`${n[u]||0} de ${states[u].n}`,`<u><s style="width:${100*(n[u]||0)/states[u].n}%"></s></u>`)).join('');
+    const n={};all.forEach(m=>n[m.u]=(n[m.u]||0)+1);
+    h=Object.keys(UF).sort((a,b)=>(n[b]||0)/states[b].n-(n[a]||0)/states[a].n||UF[a][0].localeCompare(UF[b][0],'pt')).map(u=>row(u,n[u]===states[u].n,UF[u][0],`${n[u]||0} de ${states[u].n}`,`<u><s style="width:${100*(n[u]||0)/states[u].n}%"></s></u>`)).join('');
   }else{
-    const l=M.filter(m=>!has.has(m.id)).sort(by).slice(0,40);
-    h=l.length?`<p class="note">Os maiores que ainda faltam, com a primeira letra.</p><div class="bar"><button class="btn ${spoil?'on':''}" id="spoil">${spoil?'Esconder nomes':'Mostrar nomes'}</button></div>`+l.map(m=>row(m.id,UF[m.u][1],(spoil?esc(m.n):esc(m.n[0])+'…')+', '+m.u,hab(m.p))).join(''):'<p class="note">Não falta nenhum. Você pintou o Brasil inteiro.</p>';
+    const l=pool.filter(m=>!has.has(m.id)).sort(by).slice(0,40);
+    h=l.length?`<p class="note">Os maiores que ainda faltam, com a primeira letra.</p><div class="bar"><button class="btn ${spoil?'on':''}" id="spoil">${spoil?'Esconder nomes':'Mostrar nomes'}</button></div>`+l.map(m=>row(m.id,0,(spoil?esc(m.n):esc(m.n[0])+'…')+', '+m.u,hab(m.p))).join(''):'<p class="note">Não falta nenhum. Você completou o mapa.</p>';
   }
   $('body').innerHTML=h;
 }
@@ -308,16 +326,88 @@ $('tabs').onclick=e=>{const b=e.target.closest('button');if(b&&M.length){tab=b.i
 $('body').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.id==='spoil'){spoil=!spoil;ui()}else if(b.dataset.sort){sort=b.dataset.sort;ui()}
-  else if(UF[b.dataset.go])fly(target(states[b.dataset.go].b,30));else go(byId.get(+b.dataset.go));
+  else if(UF[b.dataset.go])setScope(b.dataset.go);else{const m=byId.get(+b.dataset.go);go(m);if(has.has(m.id)||spoil){say(`${m.n}, ${UF[m.u][0]}`);tell(m)}}
 };
+
+const pick=$('scope');
+pick.insertAdjacentHTML('beforeend',Object.keys(UF).sort((a,b)=>UF[a][0].localeCompare(UF[b][0],'pt')).map(u=>`<option value="${u}">${UF[u][0]}</option>`).join(''));
+const hint=()=>{pick.value=scope;$('sc').dataset.s=scope||'Brasil';$('guess').placeholder=scope?'Município de '+scope:'Digite um município'};hint();
+function setScope(u){
+  scope=u;try{localStorage.setItem(KEY+'-estado',u)}catch{}
+  hint();if(!M.length)return;
+  $('tip').hidden=$('fact').hidden=true;spoil=false;if(u&&tab==='uf')tab='list';
+  ui();fly(home());say(u?`Só ${UF[u][0]}: ${fmt(states[u].n)} ${states[u].n>1?'municípios':'município'}.`:'Brasil inteiro.');
+}
+pick.onchange=()=>{setScope(pick.value);$('guess').focus({preventScroll:true})};
+
+/* ---------- curiosidades ---------- */
+let known={},turn=new Map();
+const CAP={AC:'Rio Branco',AL:'Maceió',AM:'Manaus',AP:'Macapá',BA:'Salvador',CE:'Fortaleza',DF:'Brasília',ES:'Vitória',GO:'Goiânia',MA:'São Luís',MG:'Belo Horizonte',MS:'Campo Grande',MT:'Cuiabá',PA:'Belém',PB:'João Pessoa',PE:'Recife',PI:'Teresina',PR:'Curitiba',RJ:'Rio de Janeiro',RN:'Natal',RO:'Porto Velho',RR:'Boa Vista',RS:'Porto Alegre',SC:'Florianópolis',SE:'Aracaju',SP:'São Paulo',TO:'Palmas'};
+const LANDS=[['Portugal',92200],['a Irlanda',70300],['a Holanda',41900],['a Bélgica',30700],['o estado de Alagoas',27800],['o estado de Sergipe',21900],['o Líbano',10450]];
+const geo=m=>[m.b.cx/10-74,(2*Math.atan(Math.exp(-m.b.cy*Math.PI/1800))-Math.PI/2)*180/Math.PI];
+function km(a,b){const[x,y]=geo(a),[u,v]=geo(b),r=Math.PI/180,h=Math.sin((v-y)*r/2)**2+Math.cos(y*r)*Math.cos(v*r)*Math.sin((u-x)*r/2)**2;return 12742*Math.asin(Math.sqrt(h))}
+let caps,byP;
+function prepFacts(T){ // posições calculadas uma vez, com os dados do Censo e do mapa
+  topojson.neighbors(T).forEach((l,i)=>M[i].nb=l.map(j=>M[j]));
+  byP=[...M].sort(by);byP.forEach((m,i)=>m.rp=i+1);
+  [...M].sort((a,b)=>b.k-a.k).forEach((m,i)=>m.rk=i+1);
+  for(const u in UF){const l=byP.filter(m=>m.u===u);l.forEach((m,i)=>m.sp=i+1);[...l].sort((a,b)=>b.k-a.k).forEach((m,i)=>m.sk=i+1);
+    if(l.length>10)for(const[d,k,g]of[['ao norte','y0',-1],['ao sul','y1',1],['a oeste','x0',-1],['a leste','x1',1]]){const o=[...l].filter(m=>!m.far).sort((a,b)=>g*(b.b[k]-a.b[k]));if(Math.abs(o[0].b[k]-o[1].b[k])>.6&&!l.some(m=>m.far&&g*(m.b[k]-o[0].b[k])>-.6))o[0].dir=d}}
+  caps=Object.keys(CAP).map(u=>M.find(m=>m.u===u&&m.n===CAP[u]));
+}
+const ord=(n,t)=>n===1?`o ${t}`:`o ${n}º ${t}`;
+function facts(m){
+  const o=[],U=UF[m.u][0],S=states[m.u].n,N=M.length,den=m.p/m.k,k=norm(m.n),out=[...new Set(m.nb.map(x=>x.u))].filter(u=>u!==m.u);
+  if(known[m.id])o.push(known[m.id]);
+  if(m.rp<=20)o.push(`É ${ord(m.rp,'município mais populoso')} do Brasil.`);
+  if(N-m.rp<20)o.push(`É ${ord(N-m.rp+1,'município menos populoso')} do Brasil: ${fmt(m.p)} moradores no Censo 2022.`);
+  if(m.rk<=20)o.push(`É ${ord(m.rk,'maior município')} do Brasil em área.`);
+  if(N-m.rk<10)o.push('É um dos dez menores municípios do Brasil em área.');
+  const L=LANDS.find(l=>m.k>l[1]*1.05);if(L)o.push(`Em área, é maior que ${L[0]}.`);
+  if(S>10){
+    if(m.sp===2||m.sp===3)o.push(`É ${ord(m.sp,'município mais populoso')} do estado.`);
+    if(m.sp===S)o.push(`É o município menos populoso do estado, com ${fmt(m.p)} moradores.`);
+    if(m.sk===1)o.push('É o maior município do estado em área.');
+    if(m.dir)o.push(`É o município mais ${m.dir} do estado.`);
+  }
+  if(k.length>4&&k===[...k].reverse().join(''))o.push('O nome é um palíndromo: dá para ler de trás para a frente.');
+  if(k.length<=3)o.push(`Tem um dos nomes mais curtos do país, com ${k.length} letras.`);
+  if(m.n.length>=28)o.push(`Tem um dos nomes mais compridos do país, com ${m.n.replace(/[^\p{L}]/gu,'').length} letras.`);
+  if(m.nb.length===1)o.push(`Só faz divisa com um município: ${m.nb[0].n}.`);
+  if(m.nb.length>=14)o.push(`Faz divisa com ${m.nb.length} municípios, bem mais que a média.`);
+  const own=caps.find(c=>c.u===m.u),d=km(m,own),n1=caps.filter(c=>c.u!==m.u).map(c=>[km(m,c),c]).sort((a,b)=>a[0]-b[0])[0];
+  if(own!==m&&n1[0]<d*.85)o.push(`Em linha reta, fica mais perto de ${n1[1].n} (${n1[1].u}) do que da própria capital, ${own.n}.`);
+  if(den>3000)o.push(`É dos mais apertados do país: ${fmt(Math.round(den))} habitantes por km².`);
+  if(den<1)o.push(`Tem menos de um habitante por km²: ${den.toLocaleString('pt-BR',{maximumFractionDigits:2})}.`);
+  const more=[];
+  if(out.length>1)more.push(`Fica na divisa com ${out.length} outros estados: ${out.map(u=>UF[u][0]).join(' e ')}.`.replace(/ e (?=.* e )/g,', '));
+  else if(out.length)more.push(`Fica na divisa com outro estado: ${UF[out[0]][0]}.`);
+  const tw=[byP[m.rp-2],byP[m.rp]].filter(Boolean).sort((a,b)=>Math.abs(a.p-m.p)-Math.abs(b.p-m.p))[0],df=Math.abs(tw.p-m.p);
+  if(!df)o.push(`Tem exatamente a mesma população de ${tw.n} (${tw.u}): ${fmt(m.p)} pessoas no Censo 2022.`);
+  else if(df<=10)more.push(`Quase empata em população com ${tw.n} (${tw.u}): ${df===1?'uma pessoa':df+' pessoas'} de diferença no Censo 2022.`);
+  const h=names.get(k).filter(x=>x.n===m.n).length;if(h>1)more.push(`O Brasil tem ${h} municípios com esse nome.`);
+  const fim=[];
+  if(own!==m&&d>30)fim.push(`Fica a uns ${fmt(Math.round(d/10)*10)} km de ${own.n}, em linha reta.`);
+  if(m.p<60000)fim.push(m.p<39000?`Todos os moradores caberiam em menos da metade do Maracanã.`:'Todos os moradores caberiam no Maracanã.');
+  if(m.id%2)fim.reverse();more.push(...fim);
+  if(!more.length)more.push(`Tem ${fmt(Math.round(den))} habitantes por km².`);
+  return[...o,...more];
+}
+function tell(m){
+  const l=facts(m),i=turn.get(m.id)||0;turn.set(m.id,i+1);
+  const e=$('fact'),a=document.createElement('a');a.href='https://pt.wikipedia.org/w/index.php?search='+encodeURIComponent(m.n+' '+UF[m.u][0]);a.target='_blank';a.rel='noopener';a.textContent='Wikipédia';
+  e.replaceChildren(l[i%l.length]+' ',a);e.hidden=false;
+}
 
 /* ---------- palpites ---------- */
 function say(t,bad){const m=$('msg');m.textContent=t;m.className=bad?'bad':''}
 function guess(q){
   const k=norm(q);if(!k)return false;
-  const hit=look(q);
-  if(!hit){const s=split(q);say(k==='boaesperancadonorte'?'Certo, mas esse município de MT é de 2025 e ainda não está neste mapa.':near(s?norm(s.name):k)?`Quase! Confira a grafia de “${q}”.`:`“${q}” não é um município.`,k!=='boaesperancadonorte');return k==='boaesperancadonorte'}
-  if(hit.wrong){say(`Não há ${hit.name} neste estado: ${UF[hit.wrong][0]}.`,true);return false}
+  const hit=look(q);$('fact').hidden=true;
+  if(!hit){const s=split(q);say(k==='boaesperancadonorte'?'Certo, mas esse município de MT é de 2025 e ainda não está neste mapa.':near(s?norm(s.name):k)?`Quase! Confira a grafia de “${q}”.`:`“${q}” não é um município${scope?' deste estado':''}.`,k!=='boaesperancadonorte');return k==='boaesperancadonorte'}
+  if(hit.out){say(`${hit.out.n} fica em outro estado. Você está jogando só ${UF[scope][0]}.`,true);return false}
+  if(hit.wrong){say(scope?`${hit.name} não vale: você está jogando só ${UF[scope][0]}.`:`Não há ${hit.name} neste estado: ${UF[hit.wrong][0]}.`,true);return false}
+  tell(hit.m);
   const m=hit.m,left=hit.all.filter(x=>x!==m&&!has.has(x.id)).length;
   const more=left?left>1?` Faltam outros ${left} com esse nome: inclua o estado.`:' Falta outro com esse nome: inclua o estado.':'';
   pulses.push({m,t:performance.now()});
@@ -326,14 +416,14 @@ function guess(q){
   draw();return true;
 }
 $('form').onsubmit=e=>{e.preventDefault();if(!M.length)return;const i=$('guess');if(guess(i.value.trim()))i.value='';else i.select();i.focus({preventScroll:true})};
-$('undo').onclick=()=>{const i=G.ids.pop();if(i===undefined)return;has.delete(i);G.gone.push(i);save();ui();draw();say(byId.get(i).n+' foi desfeito.')};
+$('undo').onclick=()=>{const at=G.ids.findLastIndex(i=>byId.has(i)&&inn(byId.get(i)));if(at<0)return;const i=G.ids.splice(at,1)[0];has.delete(i);G.gone.push(i);save();ui();draw();say(byId.get(i).n+' foi desfeito.')};
 const ask=v=>{$('sure').hidden=!v;$('acts').hidden=v};
 $('reset').onclick=()=>ask(true);$('no').onclick=()=>ask(false);
 $('yes').onclick=()=>{G={ids:[],epoch:G.epoch+1,gone:[],uid:G.uid};has.clear();save();ui();draw();ask(false);say('Mapa em branco de novo.')};
 
 /* ---------- carga ---------- */
 async function load(){
-  const r=await fetch('municipios.json');if(!r.ok)throw 0;
+  const r=await fetch('municipios.json?v=3');if(!r.ok)throw 0;
   const rd=r.body.getReader(),ch=[];let n=0;
   for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;say(`Carregando o mapa… ${(n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})} MB`)}
   const t=JSON.parse(await new Blob(ch).text()),o=t.objects.m;
@@ -342,12 +432,13 @@ async function load(){
   const T=o.geometries.filter(g=>g.type);
   M=T.map(g=>{const f=topojson.feature(t,g),p=g.properties;return{id:+g.id,n:p.n,u:p.u,p:p.p,k:p.k,a:p.a||[],path:poly(f.geometry),b:box(f.geometry),far:f.geometry.type==='MultiPolygon',w:cx.measureText(p.n).width}});
   for(const m of M){byId.set(m.id,m);totP+=m.p;totK+=m.k;for(const s of [m.n,...m.a]){const k=norm(s),l=names.get(k)||[];if(!l.includes(m))l.push(m);names.set(k,l)}}
-  for(const u in UF){const gs=T.filter(g=>g.properties.u===u),l=M.filter(m=>m.u===u),b={x0:1e9,y0:1e9,x1:-1e9,y1:-1e9};for(const m of l){if(m.n==='Fernando de Noronha')continue;b.x0=Math.min(b.x0,m.b.x0);b.y0=Math.min(b.y0,m.b.y0);b.x1=Math.max(b.x1,m.b.x1);b.y1=Math.max(b.y1,m.b.y1)}states[u]={n:l.length,b,lines:lines(topojson.mesh(t,{type:'GeometryCollection',geometries:gs},(a,c)=>a!==c))}}
+  for(const u in UF){const gs=T.filter(g=>g.properties.u===u),l=M.filter(m=>m.u===u),b={x0:1e9,y0:1e9,x1:-1e9,y1:-1e9};for(const m of l){if(m.n==='Fernando de Noronha')continue;b.x0=Math.min(b.x0,m.b.x0);b.y0=Math.min(b.y0,m.b.y0);b.x1=Math.max(b.x1,m.b.x1);b.y1=Math.max(b.y1,m.b.y1)}states[u]={n:l.length,b,path:poly(topojson.merge(t,gs)),lines:lines(topojson.mesh(t,{type:'GeometryCollection',geometries:gs},(a,c)=>a!==c))}}
   stateLines=lines(topojson.mesh(t,{type:'GeometryCollection',geometries:T},(a,c)=>a===c||a.properties.u!==c.properties.u));
   viz=poly({type:'MultiPolygon',coordinates:topojson.feature(t,t.objects.viz).features.flatMap(f=>f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates)});
   land=poly(topojson.merge(t,T));
+  prepFacts(T);fetch('curiosidades.json?v=3').then(r=>r.json()).then(j=>known=j).catch(()=>{});
   G.ids=G.ids.filter(i=>byId.has(i));has=new Set(G.ids);
-  say(G.ids.length?'Bem-vindo de volta. Qual é o próximo?':'Qual é o primeiro?');ui();draw();connect();
+  say(G.ids.length?'Bem-vindo de volta. Qual é o próximo?':'Qual é o primeiro?');ui();size();draw();connect();
   if(matchMedia('(hover:hover)').matches)$('guess').focus({preventScroll:true});
 }
 const ro=new ResizeObserver(size);ro.observe(cv);colors();

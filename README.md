@@ -19,7 +19,8 @@ Com `config.js` vazio, o jogo funciona sem login e salva só no navegador.
 - `conta.js`: login e sincronização
 - `config.js`: dados do projeto Firebase (públicos por natureza; a proteção vem das regras)
 - `firestore.rules`: cada pessoa só acessa o próprio progresso
-- `municipios.json`: limites municipais simplificados e população de 2021
+- `municipios.json`: limites municipais simplificados e população do Censo 2022
+- `curiosidades.json`: curiosidades escritas à mão, por código do IBGE; as demais são calculadas em `index.html`
 - `firebase.js`, `topojson.js`: bibliotecas (Firebase 13.5.0, topojson-client 3.1.0)
 
-Fontes: malha do IBGE via luizpedone/municipal-brazilian-geodata, população via mapaslivres/municipios-br, países vizinhos do Natural Earth (world-atlas). Inspirado em cityquiz.io, de Ian Fisher.
+Fontes: malha do IBGE via luizpedone/municipal-brazilian-geodata, população do Censo Demográfico 2022 (IBGE, tabela SIDRA 9514, conferida com a 4709), países vizinhos do Natural Earth (world-atlas). Inspirado em cityquiz.io, de Ian Fisher.
