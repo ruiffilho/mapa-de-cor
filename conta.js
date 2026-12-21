@@ -1,5 +1,5 @@
 // Login e progresso na nuvem (Firebase Authentication + Firestore)
-import config from './config.js';
+import config from './config.js?v=2';
 const $=i=>document.getElementById(i);
 const ERR={'auth/invalid-credential':'E-mail ou senha incorretos.','auth/wrong-password':'E-mail ou senha incorretos.','auth/user-not-found':'E-mail ou senha incorretos.','auth/email-already-in-use':'Esse e-mail já tem conta. Use “Entrar”.','auth/weak-password':'Use uma senha com pelo menos 6 caracteres.','auth/invalid-email':'Confira o e-mail digitado.','auth/popup-blocked':'O navegador bloqueou a janela do Google. Libere pop-ups e tente de novo.','auth/too-many-requests':'Muitas tentativas. Espere alguns minutos.','auth/network-request-failed':'Sem conexão. Tente de novo.','auth/unauthorized-domain':'Este endereço ainda não foi autorizado no Firebase.','auth/operation-not-allowed':'Esta forma de login ainda não foi ativada no Firebase.'};
 
