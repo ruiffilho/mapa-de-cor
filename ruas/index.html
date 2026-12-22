@@ -380,23 +380,8 @@ function setScope(u){
 pick.onchange=()=>{setScope(pick.value===''?'':+pick.value);$('guess').focus({preventScroll:true})};
 
 /* ---------- curiosidades ---------- */
-let turn=new Map();
-const TEMA=[[/^Rua Ilhas? /,'de ilha'],[/^Rua Rio (?!Grande|de Janeiro)/,'de rio'],[/^Rua Mar /,'de mar']];
-function facts(m){
-  const o=[];if(m.f)o.push(m.f);
-  if(m.rk<=15)o.push(m.rk===1?'É a mais comprida do município, entre as vias com nome.':`É a ${m.rk}ª via mais comprida do município.`);
-  else if(m.sk<=3)o.push(m.sk===1?'É a mais comprida da região.':`É a ${m.sk}ª mais comprida da região.`);
-  for(const[r,t]of TEMA)if(r.test(m.n)){const n=M.filter(x=>r.test(x.n)).length;o.push(`É uma das ${n} ruas da cidade com nome ${t}.`)}
-  const more=[];
-  if(m.x>=8)more.push(`Encontra ou cruza ${m.x} outras ruas com nome.`);
-  if(m.p>=2900)more.push(`É mais comprida que a Avenida Paulista, em São Paulo${m.p>=5600?`: cabem ${Math.floor(m.p/2800)} nela`:''}.`);
-  const min=Math.round(m.p/80);more.push(min>120?`A pé, levaria umas ${Math.round(min/60)} horas de ponta a ponta.`:min<2?'A pé, dá para percorrer em um ou dois minutos.':`A pé, leva uns ${min} minutos de ponta a ponta.`);
-  if(m.p>=230&&m.p<4000)more.push(m.p<540?`Tem mais ou menos o comprimento de ${m.p<400?'um Titanic':'dois Titanics em fila'}.`:`Caberiam ${Math.floor(m.p/269)} Titanics em fila.`);
-  if(m.p>=105&&m.p<3000)more.push(m.p<210?'É mais comprida que um campo de futebol.':`Caberiam ${Math.floor(m.p/105)} campos de futebol em fila.`);
-  if(m.p<105)more.push('É mais curta que um campo de futebol.');
-  const i=m.id%more.length;return[...o,...more.slice(i),...more.slice(0,i)];
-}
-function tell(m){const l=facts(m),i=turn.get(m.id)||0;turn.set(m.id,i+1);$('fact').textContent=l[i%l.length];$('fact').hidden=false}
+// só o que se sabe sobre quem ou o que dá nome à rua; sem isso, não mostra nada
+function tell(m){$('fact').textContent=m.f||'';$('fact').hidden=!m.f}
 
 /* ---------- palpites ---------- */
 function say(t,bad){const m=$('msg');m.textContent=t;m.className=bad?'bad':''}
@@ -421,7 +406,7 @@ $('reset').onclick=()=>ask(true);$('no').onclick=()=>ask(false);
 $('yes').onclick=()=>{G={ids:[],epoch:G.epoch+1,gone:[],uid:G.uid};has.clear();save();ui();draw();ask(false);say('Cidade apagada de novo.')};
 
 /* ---------- card para compartilhar ---------- */
-const LINK='ruiffilho.github.io/municipios-brasil/ruas';
+const LINK='ruiffilho.github.io/mapa-de-cor/ruas';
 let shot=null,shotUrl='',shotN=0,saver=null;
 async function makeCard(u,hgt){
   await Promise.all(['700 80px "Barlow Condensed"','600 40px "Barlow Condensed"','500 30px Barlow','600 30px Barlow'].map(f=>document.fonts.load(f,'ãç0').catch(()=>{})));
@@ -481,7 +466,7 @@ $('k-copy').onclick=async()=>{if(!shot)return;try{await navigator.clipboard.writ
 
 /* ---------- carga ---------- */
 async function load(){
-  const r=await fetch('ruas.json?v=1');if(!r.ok)throw 0;
+  const r=await fetch('ruas.json?v=2');if(!r.ok)throw 0;
   const t=await r.json();
   M=t.ruas.map(s=>{const l=s.g.map(dec),path=new Path2D();l.forEach(a=>trace(path,a));return{id:s.i,n:s.n,u:s.r,p:s.m,c:s.c,x:s.x,f:s.f,l,path,b:box(l),t:miolo(words(semTipo(s.n)))}});
   [...M].sort(by).forEach((m,i)=>m.rk=i+1);

@@ -1,4 +1,4 @@
-# Digite e pinte
+# Mapa de cor
 
 Jogos de mapa: digite o nome de um município do Brasil ou de uma rua de Rio Grande (RS) e veja o lugar ganhar cor. Site estático, com login opcional pelo Firebase.
 
