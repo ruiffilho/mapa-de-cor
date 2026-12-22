@@ -19,5 +19,14 @@ service cloud.firestore {
         && request.resource.data.ids.size() <= 5600
         && request.resource.data.epoch is int;
     }
+    // O mesmo para o jogo dos distritos de São Paulo.
+    match /progresso-sp/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['ids', 'epoch'])
+        && request.resource.data.ids is list
+        && request.resource.data.ids.size() <= 200
+        && request.resource.data.epoch is int;
+    }
   }
 }

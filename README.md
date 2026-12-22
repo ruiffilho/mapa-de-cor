@@ -2,7 +2,7 @@
 
 Site: https://ruiffilho.github.io/mapa-de-cor/
 
-Jogos de mapa: digite o nome de um município do Brasil ou de uma rua de Rio Grande (RS) e veja o lugar ganhar cor. Site estático, com login opcional pelo Firebase.
+Jogos de mapa: digite o nome de um município do Brasil, de um distrito de São Paulo ou de uma rua de Rio Grande (RS) e veja o lugar ganhar cor. Site estático, com login opcional pelo Firebase.
 
 ## Ligar o login (plano gratuito Spark)
 
@@ -17,10 +17,11 @@ Com `config.js` vazio, o jogo funciona sem login e salva só no navegador.
 
 ## Arquivos
 
-- `index.html`: menu, com `brasil.svg` e `ruas.svg`
+- `index.html`: menu, com `brasil.svg`, `sp.svg` e `ruas.svg`
 - `municipios/`: jogo dos municípios (`municipios.json`, `curiosidades.json`)
+- `sao-paulo/`: jogo dos 96 distritos da capital paulista (`distritos.json`)
 - `ruas/`: jogo das ruas de Rio Grande (`ruas.json`)
-- `conta.js`, `config.js`, `firebase.js`: login e progresso, usados pelos dois jogos
+- `conta.js`, `config.js`, `firebase.js`: login e progresso, usados pelos três jogos
 - `firestore.rules`: cada pessoa só acessa o próprio progresso
 - `topojson.js`: topojson-client 3.1.0
 - `municipios.json` e `curiosidades.json` na raiz são cópias da versão antiga e não são mais usados
@@ -29,6 +30,7 @@ Com `config.js` vazio, o jogo funciona sem login e salva só no navegador.
 
 - Municípios: malha do IBGE via luizpedone/municipal-brazilian-geodata; população do Censo Demográfico 2022 (IBGE); países vizinhos do Natural Earth (world-atlas).
 - Curiosidades: títulos de Capital Nacional das leis federais (Planalto, 2007 a 2026); estádios e países da Wikipédia, com números aproximados. Não devem citar outros municípios, para não dar dica.
+- Distritos de São Paulo: limites e subprefeituras do GeoSampa (Prefeitura de São Paulo), simplificados, dezembro de 2026; população do Censo 2022 (IBGE), em tabela da Prefeitura. Curiosidades escritas de conhecimento geral.
 - Ruas: © colaboradores do OpenStreetMap, sob a licença ODbL, extraídas em dezembro de 2026. Vias só com número ou letra não entram na conta; as regiões foram definidas à mão.
 
 Inspirado em cityquiz.io, de Ian Fisher.

@@ -132,7 +132,7 @@ dialog[data-busy]{opacity:.6;pointer-events:none}
   <div class="links"><button class="lk" id="l-swap" type="button">Criar conta</button><button class="lk" id="l-forgot" type="button">Esqueci a senha</button><button class="lk" id="l-close" type="button">Fechar</button></div>
   <small>Guardamos só os dados do seu login (e-mail e, com o Google, nome e foto do perfil) e os seus acertos nos jogos. Você pode excluir a conta quando quiser.</small>
 </dialog>
-<dialog id="apaga" aria-labelledby="d-t"><h2 id="d-t">Excluir conta?</h2><p>Sua conta e seu progresso nos dois jogos serão apagados. Não dá para desfazer.</p><p class="err" id="d-err" role="alert"></p><div class="bar" style="padding:8px 0 0"><button class="btn" id="d-no">Cancelar</button><button class="btn red" id="d-yes">Excluir</button></div></dialog>
+<dialog id="apaga" aria-labelledby="d-t"><h2 id="d-t">Excluir conta?</h2><p>Sua conta e seu progresso nos três jogos serão apagados. Não dá para desfazer.</p><p class="err" id="d-err" role="alert"></p><div class="bar" style="padding:8px 0 0"><button class="btn" id="d-no">Cancelar</button><button class="btn red" id="d-yes">Excluir</button></div></dialog>
 <style>
 #share{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;margin-top:12px;border:0;border-radius:10px;background:var(--ink);color:var(--inv);font-weight:600}
 #share svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -243,7 +243,7 @@ const conta={
   descarrega:()=>timer?Promise.race([push(),new Promise(r=>setTimeout(r,4000))]):busy,
   solta(){conta.para();G={ids:[],epoch:0,gone:[]};has.clear();local();ui();draw()}
 };
-function connect(){saved('Progresso salvo neste navegador.');import('../conta.js?v=3').then(m=>m.iniciar(conta)).catch(()=>{})}
+function connect(){saved('Progresso salvo neste navegador.');import('../conta.js?v=4').then(m=>m.iniciar(conta)).catch(()=>{})}
 
 /* ---------- mapa ---------- */
 const cv=$('map'),cx=cv.getContext('2d');
