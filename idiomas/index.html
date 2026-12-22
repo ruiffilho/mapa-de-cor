@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.svg">
 <title>Idiomas do mundo</title>
 <meta name="description" content="Digite um idioma e pinte todos os países onde ele é oficial.">
-<meta property="og:title" content="Idiomas do mundo | Mapa de cor">
+<meta property="og:title" content="Idiomas do mundo | Namedrop">
 <meta property="og:description" content="Digite um idioma e pinte todos os países onde ele é oficial.">
 <meta property="og:locale" content="pt_BR">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -457,7 +458,7 @@ $('reset').onclick=()=>ask(true);$('no').onclick=()=>ask(false);
 $('yes').onclick=()=>{G={ids:[],epoch:G.epoch+1,gone:[],uid:G.uid};has.clear();save();ui();draw();ask(false);say('Mapa em branco de novo.')};
 
 /* ---------- card para compartilhar ---------- */
-const LINK='ruiffilho.github.io/mapa-de-cor/idiomas';
+const LINK='ruiffilho.github.io/namedrop/idiomas';
 let shot=null,shotUrl='',shotN=0,saver=null;
 async function makeCard(u,hgt){
   await Promise.all(['700 80px "Barlow Condensed"','600 40px "Barlow Condensed"','500 30px Barlow','600 30px Barlow'].map(f=>document.fonts.load(f,'ãç0').catch(()=>{})));

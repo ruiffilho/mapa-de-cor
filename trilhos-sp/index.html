@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.svg">
 <title>Trilhos de São Paulo</title>
 <meta name="description" content="As 15 linhas e as 186 estações de metrô e trem da Grande São Paulo: quantas você sabe de cor? Digite o nome e veja a linha inteira ganhar a sua cor.">
-<meta property="og:title" content="Trilhos de São Paulo | Mapa de cor">
+<meta property="og:title" content="Trilhos de São Paulo | Namedrop">
 <meta property="og:description" content="Quantas linhas e estações de metrô e trem você sabe de cor?">
 <meta property="og:locale" content="pt_BR">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -452,7 +453,7 @@ $('reset').onclick=()=>ask(true);$('no').onclick=()=>ask(false);
 $('yes').onclick=()=>{G={ids:[],epoch:G.epoch+1,gone:[],uid:G.uid};has.clear();save();ui();draw();opcoes();ask(false);say('Rede sem cor de novo.')};
 
 /* ---------- card para compartilhar ---------- */
-const LINK='ruiffilho.github.io/mapa-de-cor/trilhos-sp';
+const LINK='ruiffilho.github.io/namedrop/trilhos-sp';
 let shot=null,shotUrl='',shotN=0,saver=null;
 async function makeCard(u,hgt){
   await Promise.all(['700 80px "Barlow Condensed"','600 40px "Barlow Condensed"','500 30px Barlow','600 30px Barlow'].map(f=>document.fonts.load(f,'ãç0').catch(()=>{})));

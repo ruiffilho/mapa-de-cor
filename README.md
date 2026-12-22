@@ -1,8 +1,8 @@
-# Mapa de cor
+# Namedrop
 
-Site: https://ruiffilho.github.io/mapa-de-cor/
+Site: https://ruiffilho.github.io/namedrop/
 
-Jogos de mapa: digite o nome de um município do Brasil, de um distrito de São Paulo, de uma linha ou estação de trem e metrô ou de uma rua de Rio Grande (RS) e veja o lugar ganhar cor. Site estático, com login opcional pelo Firebase.
+Jogos de mapa: digite o nome de um país, idioma, moeda ou religião, de um município do Brasil, de um distrito de São Paulo, de uma linha ou estação de trem e metrô ou de uma rua de Rio Grande (RS) e veja o lugar ganhar cor. Site estático, com login opcional pelo Firebase.
 
 ## Ligar o login (plano gratuito Spark)
 

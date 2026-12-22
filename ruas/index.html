@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.svg">
 <title>Ruas de Rio Grande</title>
 <meta name="description" content="Quantas ruas de Rio Grande (RS) você consegue nomear? Digite o nome e a rua inteira acende no mapa.">
 <meta property="og:title" content="Ruas de Rio Grande">
@@ -435,7 +436,7 @@ $('reset').onclick=()=>ask(true);$('no').onclick=()=>ask(false);
 $('yes').onclick=()=>{G={ids:[],epoch:G.epoch+1,gone:[],uid:G.uid};has.clear();save();ui();draw();ask(false);say('Cidade apagada de novo.')};
 
 /* ---------- card para compartilhar ---------- */
-const LINK='ruiffilho.github.io/mapa-de-cor/ruas';
+const LINK='ruiffilho.github.io/namedrop/ruas';
 let shot=null,shotUrl='',shotN=0,saver=null;
 async function makeCard(u,hgt){
   await Promise.all(['700 80px "Barlow Condensed"','600 40px "Barlow Condensed"','500 30px Barlow','600 30px Barlow'].map(f=>document.fonts.load(f,'ãç0').catch(()=>{})));
