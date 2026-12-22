@@ -78,7 +78,8 @@ aside{position:absolute;top:16px;right:16px;bottom:16px;width:358px;display:flex
 #tabs [aria-selected=true]{color:var(--ink);border-color:var(--ink)}
 #body{flex:1;overflow-y:auto;padding:8px 10px}
 .row{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:7px 8px;min-height:44px;border-radius:8px}
-#body .row{content-visibility:auto;contain-intrinsic-size:auto 44px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:center}.tira{width:40px;height:44px;border:0;border-radius:8px;background:none;color:var(--soft);display:grid;place-items:center;cursor:pointer}.tira:hover{background:var(--rule);color:var(--ink)}.tira svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#body .item,#body>.row{content-visibility:auto;contain-intrinsic-size:auto 44px}
 .row:hover{background:var(--rule)}
 .row i{width:12px;height:12px;border-radius:4px;border:2px solid var(--c)}.row i.f{background:var(--c)}
 .row span:last-child{color:var(--soft);font-variant-numeric:tabular-nums;font-size:15px}
@@ -209,7 +210,7 @@ let scope='';
 try{const u=localStorage.getItem(KEY+'-area');if(u)scope=/^\d+$/.test(u)?+u:u}catch{}
 const inn=m=>scope===''||(m.t?scope===m.id||scope===m.g:scope==='metro'||scope==='trem'?m.l.some(n=>LN.get(n).g===scope):m.l.includes(scope));
 let G={ids:[],epoch:0,gone:[]},has=new Set(),tab='list',sort='rec',spoil=false,store=null,synced=false,timer=0;
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.ids))G={ids:s.ids,epoch:s.epoch|0,gone:s.gone||[],uid:s.uid}}catch{}
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.ids))G={ids:s.ids,epoch:s.epoch|0,gone:s.gone||[],uid:s.uid,base:s.base}}catch{}
 has=new Set(G.ids);
 function save(){
   try{localStorage.setItem(KEY,JSON.stringify(G))}catch{}
@@ -233,16 +234,20 @@ const conta={
       const d=s.exists()?s.data():null,first=!synced;let changed=false;
       if(first&&G.uid!==uid){ // primeiro login aqui: o que foi jogado sem conta entra nela; o de outra conta, não
         if(G.uid){G={ids:[],epoch:0,gone:[]};changed=true}
-        G.uid=uid;G.epoch=d?d.epoch:0;G.gone=[];
+        G.uid=uid;G.epoch=d?d.epoch:0;G.gone=[];G.base=[];
       }
       if(d){
         const ids=d.ids.filter(i=>byId.has(i));
-        if(d.epoch>G.epoch){G={ids,epoch:d.epoch,gone:[],uid};changed=true}
-        else if(d.epoch===G.epoch){const mine=new Set(G.ids),gone=new Set(G.gone),add=ids.filter(i=>!mine.has(i)&&!gone.has(i));if(add.length){G.ids=[...add,...G.ids];changed=true}}
+        if(d.epoch>G.epoch){G={ids,epoch:d.epoch,gone:[],uid,base:ids};changed=true}
+        else if(d.epoch===G.epoch){ // base: o que a conta tinha da última vez; se sumiu de lá, foi removido em outro aparelho
+          const la=new Set(ids),mine=new Set(G.ids),gone=new Set(G.gone),fora=new Set((G.base||[]).filter(i=>!la.has(i))),add=ids.filter(i=>!mine.has(i)&&!gone.has(i)),fica=G.ids.filter(i=>!fora.has(i));
+          if(add.length||fica.length<G.ids.length){G.ids=[...add,...fica];changed=true}
+          G.gone=G.gone.filter(i=>la.has(i));G.base=ids;
+        }
       }
       has=new Set(G.ids);synced=true;local();
       if(changed){ui();draw()}
-      if(first){if(!d||d.epoch!==G.epoch||d.ids.length!==G.ids.length)push();else saved('Progresso salvo na sua conta.')}
+      if(first){if(!d||d.epoch!==G.epoch||[...d.ids].sort().join()!==[...G.ids].sort().join())push();else saved('Progresso salvo na sua conta.')}
     },()=>saved('Não consegui abrir sua conta; o progresso está neste navegador.'));
   },
   para(){off?.();off=null;store=null;synced=false;clearTimeout(timer);timer=0;saved('Progresso salvo neste navegador.')},
@@ -389,11 +394,11 @@ function ui(){
     const l=pool.filter(m=>!has.has(m.id)).sort(ord);
     h=l.length?`<p class="note">O que ainda falta, linha por linha, com a primeira letra.</p><div class="bar"><button class="btn ${spoil?'on':''}" id="spoil">${spoil?'Esconder nomes':'Mostrar nomes'}</button></div>`+l.map(m=>row(m.id,0,m.t?`<b>Linha ${m.id}-${spoil?m.n:m.n[0]+'…'}</b>`:spoil?esc(m.n):esc(m.n.replace(/^((?:Vila|Jardim|Cidade|São|Santo|Santa|Alto d[ao]|Engenheiro|Prefeito|Presidente|General|Parque|Campo) )?(.).*/,'$1$2…')),curto(m),'','var(--soft)')).join(''):'<p class="note">Não falta nada. Você completou a rede.</p>';
   }
-  $('body').innerHTML=h;
+  $('body').innerHTML=tab==='list'?comX(h):h;
 }
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b&&M.length){tab=b.id.slice(2);spoil=false;ui();$('body').scrollTop=0}};
 $('body').onclick=e=>{
-  const b=e.target.closest('button');if(!b)return;
+  const b=e.target.closest('button');if(!b)return;if(b.dataset.tira)return tira(+b.dataset.tira);
   if(b.id==='spoil'){spoil=!spoil;ui()}else if(b.dataset.sort){sort=b.dataset.sort;ui()}
   else if(b.dataset.go[0]==='l')setScope(+b.dataset.go.slice(1));else{const m=byId.get(+b.dataset.go);go(m);if(has.has(m.id)||spoil){say(m.t?`Linha ${m.id}-${m.n}`:m.n);tell(m)}}
 };
@@ -431,6 +436,16 @@ function guess(q){
   draw();return true;
 }
 $('form').onsubmit=e=>{e.preventDefault();if(!M.length)return;const i=$('guess');if(guess(i.value.trim()))i.value='';else i.select();i.focus({preventScroll:true})};
+// remover um acerto pela lista
+const rotulo=m=>m.t?'Linha '+m.id+'-'+m.n:m.n;
+function comX(h){return h.replace(/<button class="row" data-go="(\d+)"[^]*?<\/button>/g,(t,i)=>`<div class="item">${t}<button class="tira" data-tira="${i}" title="Remover" aria-label="Remover ${esc(rotulo(byId.get(+i)))}"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="m3 3 8 8M11 3l-8 8"/></svg></button></div>`)}
+function tira(i){
+  const m=byId.get(i),n=[...$('body').querySelectorAll('.tira')].findIndex(b=>+b.dataset.tira===i),t=rotulo(m);
+  if(!has.has(i))return;
+  G.ids=G.ids.filter(x=>x!==i);has.delete(i);G.gone.push(i);pulses=pulses.filter(p=>p.m!==m);$('fact').hidden=true;
+  save();opcoes();ui();draw();say(`${t} saiu do mapa.`);
+  const l=$('body').querySelectorAll('.tira');l[Math.min(n,l.length-1)]?.focus({preventScroll:true});
+}
 $('undo').onclick=()=>{const at=G.ids.findLastIndex(i=>byId.has(i)&&inn(byId.get(i)));if(at<0)return;const i=G.ids.splice(at,1)[0];has.delete(i);G.gone.push(i);save();opcoes();ui();draw();say((byId.get(i).t?'Linha '+i+'-':'')+byId.get(i).n+' foi desfeita.')};
 const ask=v=>{$('sure').hidden=!v;$('acts').hidden=v};
 $('reset').onclick=()=>ask(true);$('no').onclick=()=>ask(false);
