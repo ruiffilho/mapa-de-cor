@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Namedrop</title>
 <link rel="icon" href="favicon.svg">
-<meta name="description" content="Jogos de mapa: digite o nome e veja o lugar ganhar cor. Países, idiomas, moedas e religiões do mundo, municípios do Brasil, distritos e trilhos de São Paulo e ruas de Rio Grande.">
+<meta name="description" content="Jogos de mapa: digite o nome e veja o lugar ganhar cor. Países, capitais, rios, idiomas e moedas do mundo, impérios de outras épocas, municípios, DDDs e universidades do Brasil e bairros das cidades.">
 <meta property="og:title" content="Namedrop: jogos de mapa">
-<meta property="og:description" content="Quantos países do mundo e municípios do Brasil você sabe de cor? E idiomas, moedas, estações e ruas?">
+<meta property="og:description" content="Quantos países, capitais, rios e municípios você sabe de cor? E impérios de outras épocas?">
 <meta property="og:locale" content="pt_BR">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -29,10 +29,10 @@ nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 a.j{display:grid;grid-template-rows:auto 1fr auto;gap:12px;padding:18px;border-radius:26px;text-decoration:none;color:inherit;background:var(--glass);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--edge),0 14px 40px rgb(0 0 0/.18);transition:transform .2s,border-color .2s}
 a.j:hover{transform:translateY(-4px);border-color:hsl(var(--c))}a.j:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 a.j img{display:block;width:100%;height:clamp(180px,28vh,260px);object-fit:contain}
-h2{font-size:34px;margin:0 0 12px}nav+h2{margin-top:32px}h3{font-size:27px}.w{grid-template-columns:repeat(5,minmax(0,1fr))}.w img{height:auto!important;aspect-ratio:2.2}a.j p{margin:4px 0 0;color:var(--soft)}
+h2{font-size:34px;margin:0 0 12px}nav+h2{margin-top:32px}h3{font-size:27px}.k{grid-template-columns:repeat(5,minmax(0,1fr))}.w img{height:auto!important;aspect-ratio:2.04}a.j p{margin:4px 0 0;color:var(--soft)}
 .b{height:8px;border-radius:4px;background:var(--rule);overflow:hidden}.b i{display:block;height:100%;background:hsl(var(--c));border-radius:4px}
 .n{display:flex;justify-content:space-between;margin-bottom:7px;font-weight:600}
-@media(max-width:1180px){.w{grid-template-columns:repeat(3,minmax(0,1fr))}nav:not(.w){grid-template-columns:repeat(2,minmax(0,1fr))}a.j img{height:220px}}@media(max-width:640px){nav,nav.w,nav:not(.w){grid-template-columns:minmax(0,1fr)}a.j{padding:16px}a.j img{height:200px}}
+@media(max-width:1180px){nav,nav.k{grid-template-columns:repeat(2,minmax(0,1fr))}a.j img{height:220px}}@media(max-width:640px){nav,nav.k{grid-template-columns:minmax(0,1fr);gap:10px}body{align-content:start}a.j{grid-template:auto auto/104px minmax(0,1fr);gap:8px 14px;padding:14px;border-radius:20px;align-items:center}a.j img,.w img{grid-row:1/3;width:104px;height:92px!important;aspect-ratio:auto!important}h3{font-size:23px}a.j p{font-size:15px;line-height:1.3;margin-top:2px}.n{margin-bottom:5px;font-size:15px}h2{font-size:29px}nav+h2{margin-top:24px}}
 @media(prefers-reduced-motion:reduce){a.j{transition:none}#luz i,h1 svg{animation:none}}
 </style>
 </head>
@@ -42,22 +42,40 @@ h2{font-size:34px;margin:0 0 12px}nav+h2{margin-top:32px}h3{font-size:27px}.w{gr
 <header><h1 aria-label="Namedrop"><span aria-hidden="true">Namedr</span><svg viewBox="0 0 28 38" aria-hidden="true"><path fill="hsl(13 82% 57%)" d="M14 0C6.3 0 0 6.2 0 13.9 0 24 14 38 14 38s14-14 14-24.1C28 6.2 21.7 0 14 0Z"/><circle cx="14" cy="13.8" r="5.6" fill="var(--sea)"/></svg><span aria-hidden="true">p</span></h1><p>Solte um nome e veja o lugar ganhar cor no mapa.</p></header>
 <h2>Mundo</h2>
 <nav class="w">
-<a class="j" href="paises/" style="--c:334 72% 56%"><img src="m-paises.svg" alt=""><div><h3>Países</h3><p>Os 197, por continente ou todos de uma vez.</p></div><div id="p"></div></a>
-<a class="j" href="paises-e-territorios/" style="--c:178 52% 46%"><img src="m-tudo.svg" alt=""><div><h3>Países e territórios</h3><p>Os países e mais 46 territórios.</p></div><div id="q"></div></a>
-<a class="j" href="idiomas/" style="--c:4 72% 58%"><img src="m-idiomas.svg" alt=""><div><h3>Idiomas</h3><p>Cada um pinta onde é oficial.</p></div><div id="l"></div></a>
-<a class="j" href="moedas/" style="--c:100 46% 48%"><img src="m-moedas.svg" alt=""><div><h3>Moedas</h3><p>Cada uma pinta onde circula.</p></div><div id="c"></div></a>
-<a class="j" href="religioes/" style="--c:266 58% 66%"><img src="m-religioes.svg" alt=""><div><h3>Religiões</h3><p>A maior de cada lugar.</p></div><div id="g"></div></a>
+<a class="j" href="paises/" style="--c:334 72% 56%"><img src="m-paises.svg" alt="" loading="lazy"><div><h3>Países</h3><p>Os 197, por continente ou todos de uma vez.</p></div><div id="p"></div></a>
+<a class="j" href="capitais/" style="--c:13 78% 57%"><img src="a-capitais.svg" alt="" loading="lazy"><div><h3>Capitais</h3><p>Cada uma pinta o seu país.</p></div><div id="cap"></div></a>
+<a class="j" href="paises-e-territorios/" style="--c:178 52% 46%"><img src="m-tudo.svg" alt="" loading="lazy"><div><h3>Países e territórios</h3><p>Os países e mais 46 territórios.</p></div><div id="q"></div></a>
+<a class="j" href="natureza/" style="--c:205 74% 56%"><img src="a-natureza.svg" alt="" loading="lazy"><div><h3>Rios, mares e desertos</h3><p>E os grandes lagos também.</p></div><div id="nat"></div></a>
+<a class="j" href="biomas-do-mundo/" style="--c:146 50% 44%"><img src="a-biomas.svg" alt="" loading="lazy"><div><h3>Biomas</h3><p>Da taiga ao manguezal, são 14.</p></div><div id="bm"></div></a>
+<a class="j" href="idiomas/" style="--c:4 72% 58%"><img src="m-idiomas.svg" alt="" loading="lazy"><div><h3>Idiomas</h3><p>Cada um pinta onde é oficial.</p></div><div id="l"></div></a>
+<a class="j" href="moedas/" style="--c:100 46% 48%"><img src="m-moedas.svg" alt="" loading="lazy"><div><h3>Moedas</h3><p>Cada uma pinta onde circula.</p></div><div id="c"></div></a>
+<a class="j" href="religioes/" style="--c:266 58% 66%"><img src="m-religioes.svg" alt="" loading="lazy"><div><h3>Religiões</h3><p>A maior de cada lugar.</p></div><div id="g"></div></a>
+</nav>
+<h2>Outras épocas</h2>
+<nav class="w">
+<a class="j" href="antiguidade/" style="--c:41 86% 54%"><img src="a-antiguidade.svg" alt="" loading="lazy"><div><h3>Antiguidade</h3><p>500 a.C., 323 a.C. e 100 d.C.</p></div><div id="ant"></div></a>
+<a class="j" href="idade-media/" style="--c:334 66% 58%"><img src="a-idade-media.svg" alt="" loading="lazy"><div><h3>Idade Média</h3><p>Os anos 800 e 1279.</p></div><div id="med"></div></a>
+<a class="j" href="tempo-dos-imperios/" style="--c:24 80% 56%"><img src="a-imperios.svg" alt="" loading="lazy"><div><h3>Tempo dos impérios</h3><p>1492, 1700 e 1815.</p></div><div id="imp"></div></a>
+<a class="j" href="seculo-20/" style="--c:205 55% 54%"><img src="a-seculo-20.svg" alt="" loading="lazy"><div><h3>Século 20</h3><p>1914, 1938 e 1960.</p></div><div id="sec"></div></a>
 </nav>
 <h2>Brasil</h2>
 <nav>
-<a class="j" href="municipios/" style="--c:146 50% 46%"><img src="brasil.svg" alt=""><div><h3>Municípios do Brasil</h3><p>O país inteiro ou um estado de cada vez.</p></div><div id="m"></div></a>
-<a class="j" href="sao-paulo/" style="--c:41 90% 54%"><img src="sp.svg" alt=""><div><h3>Distritos de São Paulo</h3><p>Os 96 da capital, por zona ou subprefeitura.</p></div><div id="s"></div></a>
-<a class="j" href="trilhos-sp/" style="--c:13 82% 57%"><img src="trilhos.svg" alt=""><div><h3>Trilhos de São Paulo</h3><p>As linhas e as estações de metrô e trem.</p></div><div id="t"></div></a>
-<a class="j" href="ruas/" style="--c:334 72% 62%"><img src="ruas.svg" alt=""><div><h3>Ruas de Rio Grande</h3><p>A cidade toda, do Centro ao Cassino, ou uma região.</p></div><div id="r"></div></a>
+<a class="j" href="municipios/" style="--c:146 50% 46%"><img src="brasil.svg" alt="" loading="lazy"><div><h3>Municípios</h3><p>O país inteiro ou um estado de cada vez.</p></div><div id="m"></div></a>
+<a class="j" href="ddds/" style="--c:300 42% 60%"><img src="b-ddds.svg" alt="" loading="lazy"><div><h3>DDDs</h3><p>O mapa mostra a cidade, você diz o código.</p></div><div id="ddd"></div></a>
+<a class="j" href="biomas-do-brasil/" style="--c:178 50% 44%"><img src="b-biomas.svg" alt="" loading="lazy"><div><h3>Biomas e parques</h3><p>Os 6 biomas e os 77 parques nacionais.</p></div><div id="bb"></div></a>
+<a class="j" href="universidades/" style="--c:266 56% 64%"><img src="b-unis.svg" alt="" loading="lazy"><div><h3>Universidades públicas</h3><p>As federais e as estaduais.</p></div><div id="uni"></div></a>
+</nav>
+<h2>Cidades</h2>
+<nav class="k">
+<a class="j" href="sao-paulo/" style="--c:41 90% 54%"><img src="sp.svg" alt="" loading="lazy"><div><h3>Distritos de São Paulo</h3><p>Os 96, por zona ou subprefeitura.</p></div><div id="s"></div></a>
+<a class="j" href="trilhos-sp/" style="--c:13 82% 57%"><img src="trilhos.svg" alt="" loading="lazy"><div><h3>Trilhos de São Paulo</h3><p>As linhas e as estações de metrô e trem.</p></div><div id="t"></div></a>
+<a class="j" href="rio-de-janeiro/" style="--c:146 45% 46%"><img src="c-rio.svg" alt="" loading="lazy"><div><h3>Bairros do Rio</h3><p>Da Urca a Santa Cruz, por zona.</p></div><div id="rio"></div></a>
+<a class="j" href="porto-alegre/" style="--c:334 68% 58%"><img src="c-poa.svg" alt="" loading="lazy"><div><h3>Bairros de Porto Alegre</h3><p>Os 94, do Centro ao Extremo Sul.</p></div><div id="poa"></div></a>
+<a class="j" href="ruas/" style="--c:334 72% 62%"><img src="ruas.svg" alt="" loading="lazy"><div><h3>Ruas de Rio Grande</h3><p>A cidade toda, do Centro ao Cassino.</p></div><div id="r"></div></a>
 </nav>
 </main>
 <script>
-for(const [id,key,total,un] of [['p','mundo-paises-v1',197,'países'],['q','mundo-tudo-v1',243,'lugares'],['l','mundo-idiomas-v1',135,'idiomas'],['c','mundo-moedas-v1',153,'moedas'],['g','mundo-religioes-v1',13,'religiões'],['m','municipios-br-v1',5570,'municípios'],['s','distritos-sp-v1',96,'distritos'],['t','trilhos-sp-v1',201,'nomes'],['r','ruas-rio-grande-v1',882,'ruas']]){
+for(const [id,key,total,un] of [['p','mundo-paises-v1',197,'países'],['q','mundo-tudo-v1',243,'lugares'],['l','mundo-idiomas-v1',135,'idiomas'],['c','mundo-moedas-v1',153,'moedas'],['g','mundo-religioes-v1',13,'religiões'],['m','municipios-br-v1',5570,'municípios'],['s','distritos-sp-v1',96,'distritos'],['t','trilhos-sp-v1',201,'nomes'],['r','ruas-rio-grande-v1',882,'ruas'],['cap','capitais-v1',197,'capitais'],['nat','natureza-v1',243,'nomes'],['bm','biomas-do-mundo-v1',14,'biomas'],['ant','antiguidade-v1',105,'nomes'],['med','idade-media-v1',151,'nomes'],['imp','tempo-dos-imperios-v1',241,'nomes'],['sec','seculo-20-v1',242,'nomes'],['ddd','ddds-v1',67,'DDDs'],['bb','biomas-do-brasil-v1',83,'nomes'],['uni','universidades-v1',112,'universidades'],['rio','rio-de-janeiro-v1',162,'bairros'],['poa','porto-alegre-v1',94,'bairros']]){
   let n=0;try{n=JSON.parse(localStorage.getItem(key)).ids.length}catch{}
   document.getElementById(id).innerHTML=`<div class="n"><span>${n>=total?'Completo':n?'Continuar':'Começar'}</span><span>${n.toLocaleString('pt-BR')} de ${total.toLocaleString('pt-BR')} ${un}</span></div><div class="b"><i style="width:${100*n/total}%"></i></div>`;
 }

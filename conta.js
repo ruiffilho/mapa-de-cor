@@ -25,7 +25,7 @@ export async function iniciar(jogo){
   $('d-yes').onclick=async()=>{
     const u=auth.currentUser;
     if(Date.now()-new Date(u.metadata.lastSignInTime)>4*60e3){$('d-err').textContent='Por segurança, saia, entre de novo e repita.';return}
-    try{jogo.solta();for(const n of ['progresso','progresso-ruas','progresso-sp',...['trilhos-sp','paises','paises-e-territorios','idiomas','moedas','religioes'].map(j=>'jogos/'+j+'/pessoas')])await F.deleteDoc(F.doc(db,n,u.uid));await F.deleteUser(u);$('apaga').close()}
+    try{jogo.solta();for(const n of ['progresso','progresso-ruas','progresso-sp',...['trilhos-sp','paises','paises-e-territorios','idiomas','moedas','religioes','capitais','natureza','biomas-do-mundo','antiguidade','idade-media','tempo-dos-imperios','seculo-20','biomas-do-brasil','universidades','ddds','porto-alegre','rio-de-janeiro'].map(j=>'jogos/'+j+'/pessoas')])await F.deleteDoc(F.doc(db,n,u.uid));await F.deleteUser(u);$('apaga').close()}
     catch{$('d-err').textContent='Não consegui excluir agora. Tente de novo.'}
   };
   F.onAuthStateChanged(auth,u=>{
