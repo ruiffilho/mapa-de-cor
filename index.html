@@ -11,7 +11,7 @@
 <meta property="og:locale" content="pt_BR">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--sea:light-dark(#e9e8e6,#0c0c0d);--ink:light-dark(#111,#f6f6f6);--soft:light-dark(#4c4c50,#b6b6bb);--glass:light-dark(rgb(255 255 255/.58),rgb(24 24 27/.56));--edge:light-dark(rgb(255 255 255/.9),rgb(255 255 255/.2));--rule:light-dark(rgb(0 0 0/.11),rgb(255 255 255/.13))}
+:root{color-scheme:light dark;--sea:light-dark(#dddcda,#0d0d0e);--ink:light-dark(#111,#f6f6f6);--soft:light-dark(#4c4c50,#b6b6bb);--glass:light-dark(rgb(255 255 255/.58),rgb(34 34 37/.55));--edge:light-dark(rgb(255 255 255/.9),rgb(255 255 255/.2));--rule:light-dark(rgb(0 0 0/.11),rgb(255 255 255/.13))}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100dvh;background:var(--sea);color:var(--ink);font:17px/1.45 Barlow,system-ui,sans-serif;display:grid;align-content:center;justify-items:center;padding:28px 16px}
 main{width:100%;max-width:1440px}
@@ -22,7 +22,7 @@ header p{margin:8px 0 26px;font-size:19px;color:var(--soft)}
 /* manchas com as cores dos mapas; já nascem suaves, sem filtro de desfoque */
 #luz{position:fixed;inset:0;z-index:-1;overflow:hidden}
 #luz i{position:absolute;width:78vmax;height:78vmax;border-radius:50%;margin:-39vmax 0 0 -39vmax;background:radial-gradient(closest-side,hsl(var(--h)/var(--a)),hsl(var(--h)/calc(var(--a)*.55)) 38%,hsl(var(--h)/calc(var(--a)*.15)) 70%,hsl(var(--h)/0));animation:vaga var(--t) ease-in-out infinite alternate}
-#luz{--a:.42}@media(prefers-color-scheme:light){#luz{--a:.5}}
+#luz{--l1:16 70% 52%;--l2:30 4% 62%}#luz i{--a:.2}#luz i:first-child{--a:.24}@media(prefers-color-scheme:light){#luz{--l1:18 90% 66%;--l2:0 0% 100%}#luz i{--a:.9}#luz i:first-child{--a:.34}}
 #luz::after{content:"";position:absolute;inset:0;opacity:.16;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
 @keyframes vaga{to{transform:translate(var(--x),var(--y)) scale(1.15)}}
 nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -37,7 +37,7 @@ h2{font-size:34px;margin:0 0 12px}nav+h2{margin-top:32px}h3{font-size:27px}.w{gr
 </style>
 </head>
 <body>
-<div id="luz" aria-hidden="true"><i style="--h:334 72% 52%;left:8%;top:4%;--x:14vw;--y:16vh;--t:34s"></i><i style="--h:41 92% 54%;left:88%;top:12%;--x:-16vw;--y:18vh;--t:41s"></i><i style="--h:266 58% 58%;left:46%;top:48%;--x:-12vw;--y:-18vh;--t:47s"></i><i style="--h:146 52% 44%;left:12%;top:98%;--x:18vw;--y:-14vh;--t:38s"></i><i style="--h:13 82% 54%;left:92%;top:96%;--x:-14vw;--y:-10vh;--t:44s"></i></div>
+<div id="luz" aria-hidden="true"><i style="--h:var(--l1);left:14%;top:-6%;--x:10vw;--y:8vh;--t:48s"></i><i style="--h:var(--l2);left:84%;top:26%;--x:-12vw;--y:12vh;--t:56s"></i><i style="--h:var(--l2);left:30%;top:104%;--x:14vw;--y:-10vh;--t:52s"></i></div>
 <main>
 <header><h1 aria-label="Namedrop"><span aria-hidden="true">Namedr</span><svg viewBox="0 0 28 38" aria-hidden="true"><path fill="hsl(13 82% 57%)" d="M14 0C6.3 0 0 6.2 0 13.9 0 24 14 38 14 38s14-14 14-24.1C28 6.2 21.7 0 14 0Z"/><circle cx="14" cy="13.8" r="5.6" fill="var(--sea)"/></svg><span aria-hidden="true">p</span></h1><p>Solte um nome e veja o lugar ganhar cor no mapa.</p></header>
 <h2>Mundo</h2>
