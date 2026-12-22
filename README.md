@@ -19,6 +19,7 @@ Com `config.js` vazio, o jogo funciona sem login e salva só no navegador.
 
 - `index.html`: menu, com `brasil.svg`, `sp.svg`, `trilhos.svg` e `ruas.svg`
 - `municipios/`: jogo dos municípios (`municipios.json`, `curiosidades.json`)
+- `paises/`, `paises-e-territorios/`, `idiomas/`, `moedas/`, `religioes/`: jogos do mundo, todos com os dados de `mundo/mundo.json`
 - `sao-paulo/`: jogo dos 96 distritos da capital paulista (`distritos.json`)
 - `trilhos-sp/`: jogo das linhas e estações de metrô e trem da Grande São Paulo (`trilhos.json`)
 - `ruas/`: jogo das ruas de Rio Grande (`ruas.json`)
@@ -31,6 +32,7 @@ Com `config.js` vazio, o jogo funciona sem login e salva só no navegador.
 
 - Municípios: malha do IBGE via luizpedone/municipal-brazilian-geodata; população do Censo Demográfico 2022 (IBGE); países vizinhos do Natural Earth (world-atlas).
 - Curiosidades: títulos de Capital Nacional das leis federais (Planalto, 2007 a 2026); estádios e países da Wikipédia, com números aproximados. Não devem citar outros municípios, para não dar dica.
+- Mundo: contornos do Natural Earth (domínio público), simplificados, em projeção Equal Earth; população, moedas e nomes do Unicode CLDR e do projeto world-countries (ODbL); idiomas oficiais revistos à mão; religião com mais seguidores a partir do CIA World Factbook, com ajustes manuais (Panamá, República Dominicana e casos sem divisão por ramo). Crimeia aparece na Ucrânia, Golã na Síria, Somalilândia na Somália e o norte de Chipre em Chipre. Curiosidades de conhecimento geral.
 - Distritos de São Paulo: limites e subprefeituras do GeoSampa (Prefeitura de São Paulo), simplificados, dezembro de 2026; população do Censo 2022 (IBGE), em tabela da Prefeitura. Curiosidades escritas de conhecimento geral.
 - Trilhos de São Paulo: traçado e estações do projeto metro-3d (GTFS da SPTrans e trilhos do OpenStreetMap, ODbL); Ambuitá do OpenStreetMap; nomes conferidos nas listas públicas da rede em dezembro de 2026. Só entram estações abertas. Curiosidades de conhecimento geral.
 - Ruas: © colaboradores do OpenStreetMap, sob a licença ODbL, extraídas em dezembro de 2026. Vias só com número ou letra não entram na conta; as regiões foram definidas à mão.
