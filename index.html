@@ -94,7 +94,8 @@ footer a{color:inherit}
 aside{top:auto;left:8px;right:8px;bottom:8px;width:auto;height:40%;overflow-y:auto;display:block}#zoom{right:8px;bottom:calc(40% + 16px)}#score{padding:10px 16px 6px}#score .num{font-size:38px}#body{overflow:visible}}
 </style>
 <aside class="glass">
-  <div id="score"><div class="num"><span id="cnt">0</span> <small id="tot">de 5.570</small></div><p id="pct"></p></div>
+  <div id="score"><div class="num"><span id="cnt">0</span> <small id="tot">de 5.570</small></div><p id="pct"></p>
+  <button id="share"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3M6 6.5 10 2.5l4 4M4 11v6h12v-6"/></svg>Compartilhar meu mapa</button></div>
   <div id="conta" hidden><button class="btn" id="c-in">Entrar para salvar na conta</button>
   <div id="c-user" hidden><span id="c-mail"></span><button class="lk" id="c-out">Sair</button><button class="lk" id="c-del">Excluir conta</button></div></div>
   <div id="tabs" role="tablist"><button role="tab" id="t-list" aria-selected="true">Pintados</button><button role="tab" id="t-uf" aria-selected="false">Estados</button><button role="tab" id="t-miss" aria-selected="false">Faltam</button></div>
@@ -130,6 +131,28 @@ dialog[data-busy]{opacity:.6;pointer-events:none}
   <small>Guardamos só os dados do seu login (e-mail e, com o Google, nome e foto do perfil) e a lista de municípios pintados. Você pode excluir a conta quando quiser.</small>
 </dialog>
 <dialog id="apaga" aria-labelledby="d-t"><h2 id="d-t">Excluir conta?</h2><p>Sua conta e seu progresso serão apagados. Não dá para desfazer.</p><p class="err" id="d-err" role="alert"></p><div class="bar" style="padding:8px 0 0"><button class="btn" id="d-no">Cancelar</button><button class="btn red" id="d-yes">Excluir</button></div></dialog>
+<style>
+#share{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;margin-top:12px;border:0;border-radius:10px;background:var(--ink);color:var(--inv);font-weight:600}
+#share svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#card{border:1px solid var(--edge);border-radius:22px;background:var(--glass);-webkit-backdrop-filter:blur(30px) saturate(0);backdrop-filter:blur(30px) saturate(0);box-shadow:inset 0 1px 0 var(--edge),0 20px 60px #0006;color:var(--ink);padding:18px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+#card::backdrop{background:#0008}
+#card[open]{display:grid;gap:12px}
+#card header{display:flex;justify-content:space-between;align-items:center}#card h2{font-size:28px;margin:0}
+#k-x{width:44px;height:44px;margin:-6px -8px -6px 0;border:0;background:none;font-size:26px;line-height:1}
+#k-opts{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px}
+#k-opts select{height:46px;border:1px solid var(--rule);border-radius:10px;background:var(--field);color:var(--ink);padding:0 10px;font:600 16px Barlow,system-ui,sans-serif;width:100%}
+#k-opts option{background:var(--inv);color:var(--ink)}
+#k-img{display:block;width:auto;max-width:100%;max-height:min(56dvh,520px);margin:auto;border-radius:14px;box-shadow:0 8px 28px #0005}
+#k-act{display:flex;gap:8px;flex-wrap:wrap}#k-act .btn{flex:1 1 110px;border-color:var(--ink);padding:0 10px}#k-act .main{background:var(--ink);color:var(--inv)}
+#k-msg{margin:0;font-weight:500;min-height:1.45em;text-align:center}
+</style>
+<dialog id="card" aria-labelledby="k-t">
+  <header><h2 id="k-t">Compartilhar mapa</h2><button id="k-x" aria-label="Fechar">×</button></header>
+  <div id="k-opts"><select id="k-uf" aria-label="Mapa do card"></select><select id="k-fmt" aria-label="Formato"><option value="1350">Post 4:5</option><option value="1920">Story 9:16</option></select></div>
+  <img id="k-img" alt="Prévia do card">
+  <div id="k-act"><button class="btn main" id="k-send" hidden>Compartilhar</button><button class="btn" id="k-down">Baixar</button><button class="btn" id="k-copy" hidden>Copiar imagem</button></div>
+  <p id="k-msg" role="status"></p>
+</dialog>
 </div>
 <script src="topojson.js"></script>
 <script>
@@ -235,7 +258,7 @@ function box(g){ // caixa e centro do maior polígono
   }
   return o;
 }
-function colors(){const e=document.createElement('i');document.body.append(e);for(const k of ['sea','sea2','land','viz','ink','inv','line','paint','flash']){e.style.color='var(--'+k+')';col[k]=getComputedStyle(e).color}e.remove()}
+function colors(){const e=document.createElement('i');document.body.append(e);for(const k of ['sea','sea2','land','viz','ink','inv','line','paint','flash','soft','glass','edge','rule']){e.style.color='var(--'+k+')';col[k]=getComputedStyle(e).color}e.remove()}
 const BR={x0:0,x1:X(-34.6),y0:Y(5.4),y1:Y(-33.9)};
 const small=()=>innerWidth<=760,side=()=>small()?0:374;
 function target(b,pad){ // área livre entre os painéis
@@ -456,6 +479,66 @@ $('undo').onclick=()=>{const at=G.ids.findLastIndex(i=>byId.has(i)&&inn(byId.get
 const ask=v=>{$('sure').hidden=!v;$('acts').hidden=v};
 $('reset').onclick=()=>ask(true);$('no').onclick=()=>ask(false);
 $('yes').onclick=()=>{G={ids:[],epoch:G.epoch+1,gone:[],uid:G.uid};has.clear();save();ui();draw();ask(false);say('Mapa em branco de novo.')};
+
+/* ---------- card para compartilhar ---------- */
+const LINK='ruiffilho.github.io/municipios-brasil';
+let shot=null,shotUrl='',shotN=0,saver=null;
+async function makeCard(u,hgt){
+  await Promise.all(['700 80px "Barlow Condensed"','600 40px "Barlow Condensed"','500 30px Barlow','600 30px Barlow'].map(f=>document.fonts.load(f,'ãç0').catch(()=>{})));
+  const w=1080,q=70,e=document.createElement('canvas'),c=e.getContext('2d');e.width=w;e.height=hgt;
+  const pool=M.filter(m=>!u||m.u===u),got=pool.filter(m=>has.has(m.id)),sum=(l,k)=>l.reduce((t,m)=>t+m[k],0);
+  const pc=k=>{const x=sum(got,k)/sum(pool,k);return(100*x).toLocaleString('pt-BR',{maximumFractionDigits:got.length===pool.length?0:x<.1?2:1})+'%'},part=k=>sum(got,k)/sum(pool,k);
+  const cond=(z,b=700)=>`${b} ${z}px "Barlow Condensed","Arial Narrow",sans-serif`,body=(z,b=500)=>`${b} ${z}px Barlow,system-ui,sans-serif`;
+  const say=(t,x,y,f,k='ink',al='left')=>{c.font=f;c.fillStyle=col[k];c.textAlign=al;c.fillText(t,x,y);return c.measureText(t).width};
+  // fundo
+  const g=c.createRadialGradient(w*.8,hgt*.15,0,w*.8,hgt*.15,hgt);g.addColorStop(0,col.sea2);g.addColorStop(1,col.sea);c.fillStyle=g;c.fillRect(0,0,w,hgt);
+  const story=hgt>1500,top=story?230:112;
+  c.textBaseline='alphabetic';
+  say('Municípios do Brasil',q,top,body(34,600),'soft');
+  const name=u?UF[u][0]:'Brasil';let z=96;c.font=cond(z);while(c.measureText(name).width>w-2*q)c.font=cond(--z);
+  say(name,q,top+98,cond(z));
+  const n=fmt(got.length),wn=say(n,q,top+254,cond(172));
+  say('de '+fmt(pool.length),q+wn+22,top+196,cond(60,600),'soft');say(pool.length>1?'municípios':'município',q+wn+22,top+250,cond(60,600),'soft');
+  // mapa
+  const by=hgt-(story?250:96),sy=by-206,y0=top+290,y1=sy-34,b=u?states[u].b:BR,k=Math.min((w-2*q)/(b.x1-b.x0),(y1-y0)/(b.y1-b.y0)),tx=w/2-k*(b.x0+b.x1)/2,ty=(y0+y1)/2-k*(b.y0+b.y1)/2;
+  c.save();c.beginPath();c.rect(q-20,y0-12,w-2*q+40,y1-y0+24);c.clip();
+  c.transform(k,0,0,k,tx,ty);c.lineJoin='round';
+  c.fillStyle=col.land;c.fill(u?states[u].path:land,'evenodd');
+  for(const m of got){c.fillStyle=tint(m.u);c.fill(m.path,'evenodd')}
+  c.strokeStyle=col.line;c.lineWidth=(u?1.1:.45)/k;for(const x in states)if(!u||x===u)c.stroke(states[x].lines);
+  c.strokeStyle=col.ink;c.lineWidth=(u?3:1.6)/k;c.stroke(u?states[u].path:stateLines);
+  c.restore();
+  // números em vidro
+  const bw=(w-2*q-24)/2;
+  [['p','da população'],['k','do território']].forEach(([key,t],i)=>{
+    const x=q+i*(bw+24);c.beginPath();c.roundRect(x,sy,bw,172,28);c.fillStyle=col.glass;c.fill();c.strokeStyle=col.edge;c.lineWidth=2;c.stroke();
+    say(pc(key),x+30,sy+76,cond(80));say(t,x+30,sy+116,body(30,600),'soft');
+    c.beginPath();c.roundRect(x+30,sy+136,bw-60,18,9);c.fillStyle=col.rule;c.fill();
+    const v=part(key);if(v>0){c.save();c.clip();c.fillStyle=u?tint(u):col.ink;c.fillRect(x+30,sy+136,Math.max(6,(bw-60)*v),18);c.restore()}
+  });
+  say(LINK,w/2,by+22,body(31,600),'soft','center');
+  return new Promise((ok,no)=>e.toBlob(x=>x?ok(x):no(Error('imagem')),'image/png'));
+}
+const kSay=t=>$('k-msg').textContent=t,kName=()=>`municipios-${($('k-uf').value||'brasil').toLowerCase()}.png`;
+const kFile=()=>new File([shot],kName(),{type:'image/png'});
+async function preview(){
+  const n=++shotN;kSay('');shot=null;
+  try{const b=await makeCard($('k-uf').value,+$('k-fmt').value);if(n!==shotN)return;shot=b}catch{kSay('Não consegui gerar a imagem.');return}
+  URL.revokeObjectURL(shotUrl);$('k-img').src=shotUrl=URL.createObjectURL(shot);
+  let can=false;try{can=!!navigator.canShare?.({files:[kFile()]})}catch{}
+  $('k-send').hidden=!can;$('k-copy').hidden=!(window.ClipboardItem&&navigator.clipboard?.write);
+}
+$('share').onclick=()=>{if(!M.length)return;$('k-uf').innerHTML=pick.innerHTML;$('k-uf').value=scope;$('card').showModal();preview()};
+$('k-uf').onchange=$('k-fmt').onchange=preview;
+$('k-x').onclick=()=>$('card').close();
+$('card').onclick=e=>{if(e.target===$('card')){const r=$('card').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('card').close()}};
+$('k-send').onclick=async()=>{if(!shot)return;try{await navigator.share({files:[kFile()],title:'Municípios do Brasil',text:'Quantos municípios você consegue nomear? https://'+LINK})}catch(e){if(e.name!=='AbortError')kSay('Não consegui compartilhar por aqui. Use Baixar.')}};
+$('k-down').onclick=async()=>{
+  if(!shot)return;
+  if(saver){try{await saver.save({filename:kName(),data:shot});kSay('Imagem salva.')}catch{kSay('A imagem não foi salva.')}return}
+  const a=document.createElement('a');a.href=shotUrl;a.download=kName();document.body.append(a);a.click();a.remove();kSay('Imagem baixada.');
+};
+$('k-copy').onclick=async()=>{if(!shot)return;try{await navigator.clipboard.write([new ClipboardItem({'image/png':shot})]);kSay('Imagem copiada. É só colar.')}catch{kSay('O navegador não deixou copiar. Use Baixar.')}};
 
 /* ---------- carga ---------- */
 async function load(){
