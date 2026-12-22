@@ -1,6 +1,6 @@
-# Municípios do Brasil
+# Digite e pinte
 
-Quiz: digite o nome de um município e o território inteiro é pintado no mapa. Site estático, com login opcional pelo Firebase.
+Jogos de mapa: digite o nome de um município do Brasil ou de uma rua de Rio Grande (RS) e veja o lugar ganhar cor. Site estático, com login opcional pelo Firebase.
 
 ## Ligar o login (plano gratuito Spark)
 
@@ -15,14 +15,18 @@ Com `config.js` vazio, o jogo funciona sem login e salva só no navegador.
 
 ## Arquivos
 
-- `index.html`: o jogo
-- `conta.js`: login e sincronização
-- `config.js`: dados do projeto Firebase (públicos por natureza; a proteção vem das regras)
+- `index.html`: menu, com `brasil.svg` e `ruas.svg`
+- `municipios/`: jogo dos municípios (`municipios.json`, `curiosidades.json`)
+- `ruas/`: jogo das ruas de Rio Grande (`ruas.json`)
+- `conta.js`, `config.js`, `firebase.js`: login e progresso, usados pelos dois jogos
 - `firestore.rules`: cada pessoa só acessa o próprio progresso
-- `municipios.json`: limites municipais simplificados e população do Censo 2022
-- `curiosidades.json`: curiosidades escritas à mão, por código do IBGE; as demais são calculadas em `index.html`
-- `firebase.js`, `topojson.js`: bibliotecas (Firebase 13.5.0, topojson-client 3.1.0)
+- `topojson.js`: topojson-client 3.1.0
+- `municipios.json` e `curiosidades.json` na raiz são cópias da versão antiga e não são mais usados
 
-Fontes: malha do IBGE via luizpedone/municipal-brazilian-geodata, população do Censo Demográfico 2022 (IBGE, tabela SIDRA 9514, conferida com a 4709), países vizinhos do Natural Earth (world-atlas). Inspirado em cityquiz.io, de Ian Fisher.
+## Fontes
 
-Curiosidades: títulos de Capital Nacional conferidos nas leis federais do Planalto (2007 a 2026); capacidades de estádios e população de países, da Wikipédia; todos aproximados. As curiosidades não devem citar outros municípios, para não dar dica.
+- Municípios: malha do IBGE via luizpedone/municipal-brazilian-geodata; população do Censo Demográfico 2022 (IBGE); países vizinhos do Natural Earth (world-atlas).
+- Curiosidades: títulos de Capital Nacional das leis federais (Planalto, 2007 a 2026); estádios e países da Wikipédia, com números aproximados. Não devem citar outros municípios, para não dar dica.
+- Ruas: © colaboradores do OpenStreetMap, sob a licença ODbL, extraídas em dezembro de 2026. Vias só com número ou letra não entram na conta; as regiões foram definidas à mão.
+
+Inspirado em cityquiz.io, de Ian Fisher.
