@@ -77,6 +77,7 @@ aside{position:absolute;top:16px;right:16px;bottom:16px;width:358px;display:flex
 #tabs [aria-selected=true]{color:var(--ink);border-color:var(--ink)}
 #body{flex:1;overflow-y:auto;padding:8px 10px}
 .row{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:7px 8px;min-height:44px;border-radius:8px}
+#body .row{content-visibility:auto;contain-intrinsic-size:auto 44px}
 .row:hover{background:var(--rule)}
 .row i{width:12px;height:12px;border-radius:4px;border:2px solid var(--c)}.row i.f{background:var(--c)}
 .row span:last-child{color:var(--soft);font-variant-numeric:tabular-nums;font-size:15px}
@@ -336,7 +337,7 @@ function ui(){
     if(!got.length)h=`<p class="note">${scope?UF[scope][0]+' está em branco. Qual você conhece por lá?':'Seu mapa está em branco. Comece pela cidade onde você nasceu.'}</p>`+'<p class="note">Acentos e hífens são opcionais. Se o nome se repete, vale o município mais populoso; para os outros, inclua o estado, como “Bom Jesus PI” ou “Bom Jesus, Piauí”.</p>';
     else{
       const l=sort==='rec'?[...got].reverse():sort==='pop'?[...got].sort(by):[...got].sort((a,b)=>a.n.localeCompare(b.n,'pt'));
-      h='<div class="bar">'+[['rec','Recentes'],['pop','População'],['az','A a Z']].map(([k,t])=>`<button class="btn ${sort===k?'on':''}" data-sort="${k}">${t}</button>`).join('')+'</div>'+l.slice(0,200).map(m=>row(m.id,1,esc(m.n)+', '+m.u,hab(m.p))).join('')+(l.length>200?`<p class="note">Mostrando 200 de ${fmt(l.length)}.</p>`:'');
+      h='<div class="bar">'+[['rec','Recentes'],['pop','População'],['az','A a Z']].map(([k,t])=>`<button class="btn ${sort===k?'on':''}" data-sort="${k}">${t}</button>`).join('')+'</div>'+l.map(m=>row(m.id,1,esc(m.n)+', '+m.u,hab(m.p))).join('');
     }
   }else if(tab==='uf'){
     const n={};all.forEach(m=>n[m.u]=(n[m.u]||0)+1);
