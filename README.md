@@ -24,3 +24,5 @@ Com `config.js` vazio, o jogo funciona sem login e salva só no navegador.
 - `firebase.js`, `topojson.js`: bibliotecas (Firebase 13.5.0, topojson-client 3.1.0)
 
 Fontes: malha do IBGE via luizpedone/municipal-brazilian-geodata, população do Censo Demográfico 2022 (IBGE, tabela SIDRA 9514, conferida com a 4709), países vizinhos do Natural Earth (world-atlas). Inspirado em cityquiz.io, de Ian Fisher.
+
+Curiosidades: títulos de Capital Nacional conferidos nas leis federais do Planalto (2007 a 2026); capacidades de estádios e população de países, da Wikipédia; todos aproximados. As curiosidades não devem citar outros municípios, para não dar dica.

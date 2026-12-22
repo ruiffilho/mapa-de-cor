@@ -345,7 +345,45 @@ pick.onchange=()=>{setScope(pick.value);$('guess').focus({preventScroll:true})};
 /* ---------- curiosidades ---------- */
 let known={},turn=new Map();
 const CAP={AC:'Rio Branco',AL:'Maceió',AM:'Manaus',AP:'Macapá',BA:'Salvador',CE:'Fortaleza',DF:'Brasília',ES:'Vitória',GO:'Goiânia',MA:'São Luís',MG:'Belo Horizonte',MS:'Campo Grande',MT:'Cuiabá',PA:'Belém',PB:'João Pessoa',PE:'Recife',PI:'Teresina',PR:'Curitiba',RJ:'Rio de Janeiro',RN:'Natal',RO:'Porto Velho',RR:'Boa Vista',RS:'Porto Alegre',SC:'Florianópolis',SE:'Aracaju',SP:'São Paulo',TO:'Palmas'};
-const LANDS=[['Portugal',92200],['a Irlanda',70300],['a Holanda',41900],['a Bélgica',30700],['o estado de Alagoas',27800],['o estado de Sergipe',21900],['o Líbano',10450]];
+const LANDS=[['Portugal',92200],['a Irlanda',70300],['a Holanda',41900],['a Bélgica',30700],['o estado de Alagoas',27800],['o estado de Sergipe',21900]];
+// população de países e territórios (Wikipédia, 2026)
+const NATIONS=[['Luxemburgo',690959],['Suriname',616500],['as Maldivas',515132],['Belize',418982],['as Bahamas',398165],['a Islândia',396500],['Vanuatu',321409],['a Polinésia Francesa',279500],['Barbados',261692],['Samoa',205557],['Curaçao',158006],['Seicheles',123565],['Aruba',110625],['Granada, no Caribe',109021],['Tonga',100179],['Andorra',90105],['as Ilhas Cayman',88833],['Dominica',65431],['as Bermudas',64055],['a Groenlândia',56945],['as Ilhas Faroé',55726],['as Ilhas Marshall',42418],['Liechtenstein',41228],['Mônaco',38857],['Gibraltar',38196],['San Marino',34167],['Palau',16733],['Nauru',11680],['Tuvalu',10643],['as Ilhas Malvinas',3662],['o Vaticano',882]];
+// área de cidades famosas, em km²
+const CITIES=[['Manhattan',59],['Paris',105],['Lisboa',100],['Berlim',891],['Madri',604],['Nova York',780],['Londres',1572]];
+// estádios por estado, capacidade aproximada
+const ARENAS={AC:[['a Arena da Floresta',20000]],AL:[['o Rei Pelé',17100]],AM:[['a Arena da Amazônia',42900]],AP:[['o Zerão',13700]],BA:[['a Fonte Nova',50000],['o Barradão',35000]],CE:[['a Arena Castelão',58000]],ES:[['o Kleber Andrade',21000]],MA:[['o Castelão',40000]],MG:[['a Arena MRV',44900]],MS:[['o Morenão',29700]],MT:[['a Arena Pantanal',42800]],PA:[['o Mangueirão',53600],['a Curuzu',16200]],PB:[['o Almeidão',19000]],PE:[['o Arruda',60000],['a Ilha do Retiro',33000]],PI:[['o Albertão',44200]],PR:[['a Arena da Baixada',42300],['o Couto Pereira',40500]],RJ:[['o Nilton Santos',45000],['São Januário',24500]],RN:[['a Arena das Dunas',32000]],RS:[['a Arena do Grêmio',55500],['o Beira-Rio',50000]],SC:[['o Heriberto Hülse',19900],['o Orlando Scarpelli',19500]],SE:[['o Batistão',15600]],SP:[['o Morumbi',66000],['a Neo Química Arena',47000]]};
+const about=n=>fmt(n>=1e4?Math.round(n/1e3):n)+(n>=1e4?' mil':'');
+function arena(m){
+  const l=ARENAS[m.u];if(!l)return;
+  const[n,c]=l.reduce((a,b)=>Math.abs(Math.log(m.p/b[1]))<Math.abs(Math.log(m.p/a[1]))?b:a),r=m.p/c,em=n.replace(/^o /,'no ').replace(/^a /,'na ').replace(/^S/,'em S');
+  if(r>12||r<.15)return;
+  if(r>=1.6)return`Os moradores lotariam ${n} ${Math.floor(r)===1?'uma vez e meia':fmt(Math.floor(r))+' vezes'}.`;
+  if(r>=1.02)return`Os moradores lotariam ${n}, e ainda ficaria gente do lado de fora.`;
+  if(r>=.85)return`A cidade inteira quase lotaria ${n}, onde cabem cerca de ${about(c)} pessoas.`;
+  const w=r>=.7?'três quartos':r>=.58?'pouco mais da metade':r>=.41?'cerca de metade':r>=.29?'cerca de um terço':r>=.22?'cerca de um quarto':'só '+Math.max(1,Math.round(r*100))+'%';
+  return`Com todos os moradores ${em}, ${w} dos lugares ${/quartos/.test(w)||/%/.test(w)&&!/ 1%/.test(w)?'estariam ocupados':'estaria ocupada'}.`.replace(/(metade|terço|quarto|1%) dos lugares estaria ocupada/,'$1 dos lugares estariam ocupados');
+}
+function ship(m){
+  if(m.p<=3300)return'Todos os moradores caberiam no Titanic, que levava cerca de 3,3 mil pessoas, com a tripulação.';
+  if(m.p<=7600)return'Todos os moradores caberiam no Icon of the Seas, maior navio de cruzeiro do mundo, que leva até 7.600 passageiros.';
+  const n=Math.ceil(m.p/7600);if(n<=12)return`Para um cruzeiro com todos os moradores, seriam precisos ${n} navios do tamanho do Icon of the Seas, o maior do mundo.`;
+}
+function plane(m){
+  const n=Math.ceil(m.p/853);
+  if(n===1)return'Todos os moradores caberiam em um único Airbus A380, o maior avião de passageiros do mundo.';
+  if(n<=60)return`Para levar todos de avião, seriam precisos ${n} voos lotados do Airbus A380, o maior avião de passageiros do mundo.`;
+}
+function nation(m){
+  const t=NATIONS.map(x=>[x[0],m.p/x[1]]),c=t.reduce((a,b)=>Math.abs(Math.log(b[1]))<Math.abs(Math.log(a[1]))?b:a);
+  if(Math.abs(c[1]-1)<.05)return`Tem quase a mesma população que ${c[0]}.`;
+  if(m.p<3000)return m.p<882*1.5?undefined:`Tem ${(m.p/882).toLocaleString('pt-BR',{maximumFractionDigits:0})} vezes a população do Vaticano.`;
+  const lo=t.filter(x=>x[1]>1).sort((a,b)=>a[1]-b[1])[0];if(lo&&lo[1]<1.7)return`Tem mais moradores que ${lo[0]}.`;
+}
+function city(m){
+  const l=CITIES.filter(c=>m.k/c[1]>=.9&&m.k/c[1]<=20);if(!l.length)return;
+  const[n,a]=l[m.id%l.length],r=m.k/a;
+  return r<1.15?`Tem quase o mesmo tamanho de ${n} em área.`:r<1.75?`Em área, é maior que ${n}.`:`No território caberiam ${Math.floor(r)===1?'quase 2':Math.floor(r)} cidades do tamanho de ${n}.`.replace('cidades do tamanho de Manhattan','ilhas do tamanho de Manhattan');
+}
 const geo=m=>[m.b.cx/10-74,(2*Math.atan(Math.exp(-m.b.cy*Math.PI/1800))-Math.PI/2)*180/Math.PI];
 function km(a,b){const[x,y]=geo(a),[u,v]=geo(b),r=Math.PI/180,h=Math.sin((v-y)*r/2)**2+Math.cos(y*r)*Math.cos(v*r)*Math.sin((u-x)*r/2)**2;return 12742*Math.asin(Math.sqrt(h))}
 let caps,byP;
@@ -360,7 +398,7 @@ function prepFacts(T){ // posições calculadas uma vez, com os dados do Censo e
 const ord=(n,t)=>n===1?`o ${t}`:`o ${n}º ${t}`;
 function facts(m){
   const o=[],U=UF[m.u][0],S=states[m.u].n,N=M.length,den=m.p/m.k,k=norm(m.n),out=[...new Set(m.nb.map(x=>x.u))].filter(u=>u!==m.u);
-  if(known[m.id])o.push(known[m.id]);
+  if(known[m.id])o.push(...known[m.id]);
   if(m.rp<=20)o.push(`É ${ord(m.rp,'município mais populoso')} do Brasil.`);
   if(N-m.rp<20)o.push(`É ${ord(N-m.rp+1,'município menos populoso')} do Brasil: ${fmt(m.p)} moradores no Censo 2022.`);
   if(m.rk<=20)o.push(`É ${ord(m.rk,'maior município')} do Brasil em área.`);
@@ -375,25 +413,21 @@ function facts(m){
   if(k.length>4&&k===[...k].reverse().join(''))o.push('O nome é um palíndromo: dá para ler de trás para a frente.');
   if(k.length<=3)o.push(`Tem um dos nomes mais curtos do país, com ${k.length} letras.`);
   if(m.n.length>=28)o.push(`Tem um dos nomes mais compridos do país, com ${m.n.replace(/[^\p{L}]/gu,'').length} letras.`);
-  if(m.nb.length===1)o.push(`Só faz divisa com um município: ${m.nb[0].n}.`);
+  if(m.nb.length===1)o.push('Faz divisa com um único município.');
   if(m.nb.length>=14)o.push(`Faz divisa com ${m.nb.length} municípios, bem mais que a média.`);
+  const more=[];
   const own=caps.find(c=>c.u===m.u),d=km(m,own),n1=caps.filter(c=>c.u!==m.u).map(c=>[km(m,c),c]).sort((a,b)=>a[0]-b[0])[0];
-  if(own!==m&&n1[0]<d*.85)o.push(`Em linha reta, fica mais perto de ${n1[1].n} (${n1[1].u}) do que da própria capital, ${own.n}.`);
+  if(own!==m&&n1[0]<d*.85)more.push(`A capital mais próxima, em linha reta, é a de outro estado (${n1[1].u}).`);
   if(den>3000)o.push(`É dos mais apertados do país: ${fmt(Math.round(den))} habitantes por km².`);
   if(den<1)o.push(`Tem menos de um habitante por km²: ${den.toLocaleString('pt-BR',{maximumFractionDigits:2})}.`);
-  const more=[];
   if(out.length>1)more.push(`Fica na divisa com ${out.length} outros estados: ${out.map(u=>UF[u][0]).join(' e ')}.`.replace(/ e (?=.* e )/g,', '));
   else if(out.length)more.push(`Fica na divisa com outro estado: ${UF[out[0]][0]}.`);
-  const tw=[byP[m.rp-2],byP[m.rp]].filter(Boolean).sort((a,b)=>Math.abs(a.p-m.p)-Math.abs(b.p-m.p))[0],df=Math.abs(tw.p-m.p);
-  if(!df)o.push(`Tem exatamente a mesma população de ${tw.n} (${tw.u}): ${fmt(m.p)} pessoas no Censo 2022.`);
-  else if(df<=10)more.push(`Quase empata em população com ${tw.n} (${tw.u}): ${df===1?'uma pessoa':df+' pessoas'} de diferença no Censo 2022.`);
   const h=names.get(k).filter(x=>x.n===m.n).length;if(h>1)more.push(`O Brasil tem ${h} municípios com esse nome.`);
-  const fim=[];
-  if(own!==m&&d>30)fim.push(`Fica a uns ${fmt(Math.round(d/10)*10)} km de ${own.n}, em linha reta.`);
-  if(m.p<60000)fim.push(m.p<39000?`Todos os moradores caberiam em menos da metade do Maracanã.`:'Todos os moradores caberiam no Maracanã.');
-  if(m.id%2)fim.reverse();more.push(...fim);
-  if(!more.length)more.push(`Tem ${fmt(Math.round(den))} habitantes por km².`);
-  return[...o,...more];
+  for(const f of [nation,arena,ship,plane,city]){const x=f(m);if(x)more.push(x)}
+  const i=(m.id/10|0)%Math.max(1,more.length),fim=[]; // cada município começa por um tipo diferente
+  if(own!==m&&d>30)fim.push(`Fica a uns ${fmt(Math.round(d/10)*10)} km da capital do estado, em linha reta.`);
+  fim.push(`Tem ${den<10?den.toLocaleString('pt-BR',{maximumFractionDigits:1}):fmt(Math.round(den))} habitante${den<2?'':'s'} por km².`);
+  return[...o,...more.slice(i),...more.slice(0,i),...fim];
 }
 function tell(m){
   const l=facts(m),i=turn.get(m.id)||0;turn.set(m.id,i+1);
@@ -438,7 +472,7 @@ async function load(){
   stateLines=lines(topojson.mesh(t,{type:'GeometryCollection',geometries:T},(a,c)=>a===c||a.properties.u!==c.properties.u));
   viz=poly({type:'MultiPolygon',coordinates:topojson.feature(t,t.objects.viz).features.flatMap(f=>f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates)});
   land=poly(topojson.merge(t,T));
-  prepFacts(T);fetch('curiosidades.json?v=3').then(r=>r.json()).then(j=>known=j).catch(()=>{});
+  prepFacts(T);fetch('curiosidades.json?v=4').then(r=>r.json()).then(j=>known=j).catch(()=>{});
   G.ids=G.ids.filter(i=>byId.has(i));has=new Set(G.ids);
   say(G.ids.length?'Bem-vindo de volta. Qual é o próximo?':'Qual é o primeiro?');ui();size();draw();connect();
   if(matchMedia('(hover:hover)').matches)$('guess').focus({preventScroll:true});
