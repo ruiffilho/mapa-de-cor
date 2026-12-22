@@ -36,7 +36,7 @@ h2{font-size:32px}a.j p{margin:4px 0 0;color:var(--soft)}
 </nav>
 </main>
 <script>
-for(const [id,key,total,un] of [['m','municipios-br-v1',5570,'municípios'],['r','ruas-rio-grande-v1',883,'ruas']]){
+for(const [id,key,total,un] of [['m','municipios-br-v1',5570,'municípios'],['r','ruas-rio-grande-v1',882,'ruas']]){
   let n=0;try{n=JSON.parse(localStorage.getItem(key)).ids.length}catch{}
   document.getElementById(id).innerHTML=`<div class="n"><span>${n?'Continuar':'Começar'}</span><span>${n.toLocaleString('pt-BR')} de ${total.toLocaleString('pt-BR')} ${un}</span></div><div class="b"><i style="width:${100*n/total}%"></i></div>`;
 }

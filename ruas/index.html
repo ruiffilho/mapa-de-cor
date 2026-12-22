@@ -161,7 +161,7 @@ dialog[data-busy]{opacity:.6;pointer-events:none}
 {
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString('pt-BR'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // regiões da cidade: [nome, cor, nome curto, outros jeitos de escrever]
-const R=[['Centro','hsl(41 90% 56%)','Centro'],['Junção e Buchholz','hsl(266 60% 66%)','Junção','juncao','buchholz','cidade nova'],['Santa Rosa e Carlos Santos','hsl(146 50% 52%)','Santa Rosa','carlos santos'],['Parque Marinha e São Pedro','hsl(180 55% 48%)','Marinha','parque marinha','parque sao pedro','sao pedro'],['Cassino','hsl(334 78% 63%)','Cassino'],['Quinta','hsl(16 84% 60%)','Quinta','vila da quinta'],['Interior, Barra e ilhas','hsl(82 50% 52%)','Interior','barra','ilhas','povo novo']];
+const R=[['Centro e arredores','hsl(41 90% 56%)','Centro','centro','juncao','buchholz','cidade nova','santa rosa','carlos santos'],['Parque Marinha e São Pedro','hsl(180 55% 48%)','Marinha','parque marinha','marinha','parque sao pedro','sao pedro'],['Cassino','hsl(334 78% 63%)','Cassino'],['Quinta','hsl(16 84% 60%)','Quinta','vila da quinta'],['Interior, Barra e ilhas','hsl(82 50% 52%)','Interior','barra','ilhas','povo novo']];
 const tint=u=>R[u][1];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -177,6 +177,8 @@ const words=s=>fold(s).replace(/vinte e quatro/g,'24').replace(/[^a-z0-9]+/g,' '
 const semTipo=s=>fold(s).replace(TIPO,'');
 const TITS=new Set([...TIT].map(som)),miolo=l=>{const r=l.filter(w=>!TITS.has(w));return r.length?r:l};
 const chaves=s=>{const a=words(s).join(''),b=words(semTipo(s)),c=miolo(b);return[a,b.join(''),c.join('')]};
+let alias={};
+const fix=l=>[...new Set(l.map(i=>alias[i]||i))].filter(i=>byId.has(i)); // códigos de regiões antigas
 let M=[],byId=new Map(),K=[new Map(),new Map(),new Map()],states={};
 const add=(k,v,m)=>{const l=k.get(v)||[];if(!l.includes(m))l.push(m);k.set(v,l)};
 function find(q){ // do mais exato para o mais solto
@@ -185,7 +187,8 @@ function find(q){ // do mais exato para o mais solto
   return null;
 }
 function part(q){ // pedaço do nome: "Carlos Pinto", "Bacelar"
-  const w=miolo(words(semTipo(q)));if(!w.join(''))return[];
+  const w=miolo(words(semTipo(q))),W=words(semTipo(q));if(!w.join(''))return[];
+  if(W.length>1){const l=M.filter(m=>inn(m)&&m.w.some((_,i)=>W.every((x,j)=>x===m.w[i+j])));if(l.length)return l} // "Marechal Floriano"
   const l=M.filter(inn).filter(m=>{const t=m.t;for(let i=0;i+w.length<=t.length;i++)if(w.every((x,j)=>x===t[i+j]))return true;return false});
   if(w.length===1)return w[0].length<5?[]:l.filter(m=>m.t[m.t.length-1]===w[0]||l.length>1);
   return l;
@@ -197,7 +200,7 @@ function look(q){
   const s=split(q);
   if(s&&(scope===''||scope===s.u))return{m:big(s.l.filter(x=>x.u===s.u))[0],all:s.l};
   const g=find(q),l=g&&g.filter(inn);
-  if(l&&l.length){const e=l.filter(m=>fold(m.n)===fold(q));return{m:big(e.length?e:l)[0],all:l}}
+  if(l&&l.length){const e=l.filter(m=>fold(m.n)===fold(q));return{m:big(e.length?e:l)[0],all:[...new Set([...l,...(words(semTipo(q)).length>1?part(q):[])])]}}
   const p=part(q),n=new Set(p.map(m=>m.n));
   if(n.size===1)return{m:big(p)[0],all:p};
   if(n.size>1)return{many:n.size};
@@ -213,7 +216,7 @@ function near(q){ // uma letra de diferença
 /* ---------- estado do jogo ---------- */
 const KEY='ruas-rio-grande-v1';
 let scope='';
-try{const u=localStorage.getItem(KEY+'-regiao');if(u&&R[+u])scope=+u}catch{}
+try{const u=localStorage.getItem(KEY+'-area');if(u&&R[+u])scope=+u}catch{}
 const inn=m=>scope===''||m.u===scope;
 let G={ids:[],epoch:0,gone:[]},has=new Set(),tab='list',sort='rec',spoil=false,store=null,synced=false,timer=0;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.ids))G={ids:s.ids,epoch:s.epoch|0,gone:s.gone||[],uid:s.uid}}catch{}
@@ -243,7 +246,7 @@ const conta={
         G.uid=uid;G.epoch=d?d.epoch:0;G.gone=[];
       }
       if(d){
-        const ids=d.ids.filter(i=>byId.has(i));
+        const ids=fix(d.ids);
         if(d.epoch>G.epoch){G={ids,epoch:d.epoch,gone:[],uid};changed=true}
         else if(d.epoch===G.epoch){const mine=new Set(G.ids),gone=new Set(G.gone),add=ids.filter(i=>!mine.has(i)&&!gone.has(i));if(add.length){G.ids=[...add,...G.ids];changed=true}}
       }
@@ -372,7 +375,7 @@ const pick=$('scope');
 pick.insertAdjacentHTML('beforeend',R.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join(''));
 const hint=()=>{pick.value=scope;$('sc').dataset.s=scope===''?'Tudo':R[scope][2];$('guess').placeholder='Digite uma rua'};hint();
 function setScope(u){
-  scope=u;try{localStorage.setItem(KEY+'-regiao',u)}catch{}
+  scope=u;try{localStorage.setItem(KEY+'-area',u)}catch{}
   hint();if(!M.length)return;
   $('tip').hidden=$('fact').hidden=true;spoil=false;if(u!==''&&tab==='uf')tab='list';
   ui();fly(home());say(u===''?'Cidade toda.':`Só ${R[u][0]}: ${fmt(states[u].n)} ruas.`);
@@ -466,15 +469,15 @@ $('k-copy').onclick=async()=>{if(!shot)return;try{await navigator.clipboard.writ
 
 /* ---------- carga ---------- */
 async function load(){
-  const r=await fetch('ruas.json?v=2');if(!r.ok)throw 0;
+  const r=await fetch('ruas.json?v=3');if(!r.ok)throw 0;
   const t=await r.json();
-  M=t.ruas.map(s=>{const l=s.g.map(dec),path=new Path2D();l.forEach(a=>trace(path,a));return{id:s.i,n:s.n,u:s.r,p:s.m,c:s.c,x:s.x,f:s.f,l,path,b:box(l),t:miolo(words(semTipo(s.n)))}});
+  M=t.ruas.map(s=>{const l=s.g.map(dec),path=new Path2D();l.forEach(a=>trace(path,a));return{id:s.i,n:s.n,u:s.r,p:s.m,c:s.c,x:s.x,f:s.f,l,path,b:box(l),t:miolo(words(semTipo(s.n))),w:words(semTipo(s.n))}});
   [...M].sort(by).forEach((m,i)=>m.rk=i+1);
   for(const m of M){byId.set(m.id,m);chaves(m.n).forEach((k,i)=>add(K[i],k,m))}
   R.forEach((_,u)=>{const l=M.filter(m=>m.u===u).sort(by),lines=new Path2D(),b={x0:1e9,y0:1e9,x1:-1e9,y1:-1e9};l.forEach((m,i)=>{m.sk=i+1;lines.addPath(m.path);b.x0=Math.min(b.x0,m.b.x0);b.y0=Math.min(b.y0,m.b.y0);b.x1=Math.max(b.x1,m.b.x1);b.y1=Math.max(b.y1,m.b.y1)});states[u]={n:l.length,b,lines}});
   fundo=new Path2D();t.fundo.forEach(a=>trace(fundo,dec(a)));
   viz=area(t.vizinhos);agua=area(t.agua);land=area(t.terra);
-  G.ids=G.ids.filter(i=>byId.has(i));has=new Set(G.ids);
+  alias=t.alias;G.ids=fix(G.ids);has=new Set(G.ids);
   say(G.ids.length?'Bem-vindo de volta. Qual é a próxima?':'Qual é a primeira?');ui();size();draw();connect();
   if(matchMedia('(hover:hover)').matches)$('guess').focus({preventScroll:true});
 }
