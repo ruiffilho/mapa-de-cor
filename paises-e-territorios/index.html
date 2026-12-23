@@ -366,7 +366,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*(e.ct
 $('zin').onclick=()=>zoom(1.7);$('zout').onclick=()=>zoom(1/1.7);$('zfit').onclick=()=>fly(home());
 
 /* ---------- painel ---------- */
-const ART='os',UM="lugar",UNS="lugares",NOTA=["Seu mapa está em branco. Comece pelo que você já sabe.", "São 197 países e 46 territórios habitados, como a Groenlândia e Porto Rico, cada um com o seu nome.", " Valem os nomes em português e em inglês, com ou sem acento."];
+const ART='os',UM="lugar",UNS="lugares",NOTA=["Seu mapa está em branco. Comece pelo que você já sabe.", "São 197 países e 46 territórios habitados, cada um com o seu nome.", " Valem os nomes em português e em inglês, com ou sem acento."];
 const puxa=v=>{const a=document.querySelector('aside');a.classList.toggle('aberto',v);a.scrollTop=0;$('puxa').setAttribute('aria-expanded',a.classList.contains('aberto'))};
 $('puxa').onclick=()=>puxa();$('body').addEventListener('click',e=>{if(e.target.closest('[data-go]'))puxa(false)});
 

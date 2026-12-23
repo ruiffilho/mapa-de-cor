@@ -418,7 +418,7 @@ $('body').onclick=e=>{
 
 const pick=$('scope');
 pick.insertAdjacentHTML('beforeend',ORD.map(u=>`<option value="${u}">${UF[u]}</option>`).join(''));
-const hint=()=>{pick.value=scope;$('sc').dataset.s=(scope?UF[scope]:CFG.todo).replace(/^(América do |Zona |Ano |Parques |Avenida )/,x=>x==='América do '?'A. ':'').replace(/^Mundo todo$/,'Mundo').replace(/^Cidade toda$/,'Tudo').replace(/^Mares e oceanos$/,'Mares').replace('Centro-Oeste','C.-Oeste').replace('Centro e porto','Centro').replace('Cassino e Barra','Cassino').replace('Ilhas e distritos','Distritos')};hint();
+const hint=()=>{pick.value=scope;$('sc').dataset.s=(scope?UF[scope]:CFG.todo).replace(/^(América do |Zona |Ano |Parques |Avenida )/,x=>x==='América do '?'A. ':'').replace(/^Mundo todo$/,'Mundo').replace(/^Cidade toda$/,'Tudo').replace(/^Mares e oceanos$/,'Mares').replace('Centro-Oeste','C.-Oeste').replace('Entre o centro e o oeste','Meio').replace('Ilhas e distritos','Distritos')};hint();
 function setScope(u){
   scope=u;try{localStorage.setItem(KEY+'-area',u)}catch{}
   hint();if(!M.length)return;

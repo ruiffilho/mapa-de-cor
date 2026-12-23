@@ -384,7 +384,7 @@ function ui(){
   const cor=m=>m.t?tint(m.id):corE(m);
   let h='';
   if(tab==='list'){
-    if(!got.length)h=`<p class="note">${LN.has(scope)?'Esta linha está sem cor. Qual é o nome dela, e quais são as estações?':'A rede está sem cor. Comece por uma linha, como “azul”, ou pela estação que você mais usa.'}</p><p class="note">O nome da linha colore o trajeto inteiro. O nome da estação acende a parada em todas as linhas que passam por ela.</p><p class="note">Vale o nome curto, como “Tietê” ou “Barra Funda”, e o nome de patrocinador é opcional.</p>`;
+    if(!got.length)h=`<p class="note">${LN.has(scope)?'Esta linha está sem cor. Qual é o nome dela, e quais são as estações?':'A rede está sem cor. Comece por uma linha ou pela estação que você mais usa.'}</p><p class="note">O nome da linha colore o trajeto inteiro. O nome da estação acende a parada em todas as linhas que passam por ela.</p><p class="note">Vale o nome curto, e o nome de patrocinador é opcional.</p>`;
     else{
       const l=sort==='rec'?[...got].reverse():sort==='pop'?[...got].sort(ord):[...got].sort((a,b)=>a.n.localeCompare(b.n,'pt'));
       h='<div class="bar">'+[['rec','Recentes'],['pop','Por linha'],['az','A a Z']].map(([k,t])=>`<button class="btn ${sort===k?'on':''}" data-sort="${k}">${t}</button>`).join('')+'</div>'+l.map(m=>row(m.id,1,m.t?`<b>${esc(nome(m))}</b>`:esc(m.n),curto(m),'',cor(m))).join('');

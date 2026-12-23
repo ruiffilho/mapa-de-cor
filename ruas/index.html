@@ -369,7 +369,7 @@ function ui(){
   for(const t of ['list','uf','miss'])$('t-'+t).setAttribute('aria-selected',t===tab);
   let h='';
   if(tab==='list'){
-    if(!got.length)h=`<p class="note">${scope!==''?R[scope][0]+' está em branco. Qual rua você conhece por lá?':'A cidade está apagada. Comece pela rua onde você mora.'}</p><p class="note">“Rua” e “Avenida” são opcionais, e abreviações como “Mal. Floriano” valem. Se o nome se repete, vale a mais comprida; para a outra, inclua a região, como “Garibaldi, Cassino”.</p><p class="note">Ruas que só têm número ou letra, como “Rua 11”, não entram na conta.</p>`;
+    if(!got.length)h=`<p class="note">${scope!==''?R[scope][0]+' está em branco. Qual rua você conhece por lá?':'A cidade está apagada. Comece pela rua onde você mora.'}</p><p class="note">“Rua” e “Avenida” são opcionais, e abreviações como “Mal.” e “Gen.” valem. Se o nome se repete, vale a mais comprida; para a outra, inclua a região.</p><p class="note">Ruas que só têm número ou letra, como “Rua 11”, não entram na conta.</p>`;
     else{
       const l=sort==='rec'?[...got].reverse():sort==='pop'?[...got].sort(by):[...got].sort((a,b)=>a.n.localeCompare(b.n,'pt',{numeric:true}));
       h='<div class="bar">'+[['rec','Recentes'],['pop','Tamanho'],['az','A a Z']].map(([k,t])=>`<button class="btn ${sort===k?'on':''}" data-sort="${k}">${t}</button>`).join('')+'</div>'+l.map(m=>row(m.id,m.u,1,esc(m.n),len(m.p))).join('');

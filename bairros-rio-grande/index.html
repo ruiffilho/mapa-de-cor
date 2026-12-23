@@ -171,7 +171,7 @@ dialog[data-busy]{opacity:.6;pointer-events:none}
 {
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString('pt-BR'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const MODO="bairros-rio-grande",CFG={"todo":"Cidade toda","stat":[["n","dos bairros"]],"ordem":"Tamanho","falta":"do maior ao menor","borda":1,"pin":0,"pergunta":0,"ufs":0,"mundo":0,"topo":0,"zmax":60,"esc":100};
-const UF={__proto__:null,"C":"Centro e porto","L":"Lagoa","O":"Oeste","I":"Avenida Itália","T":"Trevo","B":"Cassino e Barra","D":"Ilhas e distritos"},ORD=["C","L","O","I","T","B","D"]; // recortes do seletor
+const UF={__proto__:null,"C":"Zona Leste","L":"Entre o centro e o oeste","O":"Oeste","I":"Avenida Itália","T":"Zona Sul","B":"Litoral","D":"Ilhas e distritos"},ORD=["C","L","O","I","T","B","D"]; // recortes do seletor
 const HE={"C":[13,76],"L":[334,68],"O":[146,45],"I":[266,52],"T":[24,80],"B":[41,86],"D":[178,52]};
 const cor=m=>m.v||(m.v=`hsl(${m.h[0]} ${m.h[1]}% ${m.h[2]}%)`);
 const tint=c=>HE[c][1]<9?col.ink:`hsl(${HE[c][0]} ${HE[c][1]}% 56%)`;
@@ -416,7 +416,7 @@ $('body').onclick=e=>{
 
 const pick=$('scope');
 pick.insertAdjacentHTML('beforeend',ORD.map(u=>`<option value="${u}">${UF[u]}</option>`).join(''));
-const hint=()=>{pick.value=scope;$('sc').dataset.s=(scope?UF[scope]:CFG.todo).replace(/^(América do |Zona |Ano |Parques |Avenida )/,x=>x==='América do '?'A. ':'').replace(/^Mundo todo$/,'Mundo').replace(/^Cidade toda$/,'Tudo').replace(/^Mares e oceanos$/,'Mares').replace('Centro-Oeste','C.-Oeste').replace('Centro e porto','Centro').replace('Cassino e Barra','Cassino').replace('Ilhas e distritos','Distritos')};hint();
+const hint=()=>{pick.value=scope;$('sc').dataset.s=(scope?UF[scope]:CFG.todo).replace(/^(América do |Zona |Ano |Parques |Avenida )/,x=>x==='América do '?'A. ':'').replace(/^Mundo todo$/,'Mundo').replace(/^Cidade toda$/,'Tudo').replace(/^Mares e oceanos$/,'Mares').replace('Centro-Oeste','C.-Oeste').replace('Entre o centro e o oeste','Meio').replace('Ilhas e distritos','Distritos')};hint();
 function setScope(u){
   scope=u;try{localStorage.setItem(KEY+'-area',u)}catch{}
   hint();if(!M.length)return;
@@ -523,7 +523,7 @@ $('k-copy').onclick=async()=>{if(!shot)return;try{await navigator.clipboard.writ
 
 /* ---------- carga ---------- */
 async function load(){
-  const r=await fetch('dados.json?v=8a56cafb');if(!r.ok)throw 0;
+  const r=await fetch('dados.json?v=aeca1191');if(!r.ok)throw 0;
   const d=await r.json(),t=d.t;AV=d.avisos||{};
   for(const x of d.M)M.push({...x,id:x.i,l:[]});
   const ext=f=>{const q={x0:1e9,y0:1e9,x1:-1e9,y1:-1e9},v=c=>{if(typeof c[0]==='number'){q.x0=Math.min(q.x0,X(c[0]));q.x1=Math.max(q.x1,X(c[0]));q.y0=Math.min(q.y0,Y(c[1]));q.y1=Math.max(q.y1,Y(c[1]))}else c.forEach(v)};v(f.coordinates);return q};

@@ -375,7 +375,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*(e.ct
 $('zin').onclick=()=>zoom(1.7);$('zout').onclick=()=>zoom(1/1.7);$('zfit').onclick=()=>fly(home());
 
 /* ---------- painel ---------- */
-const ART='os',UM="nome",UNS="nomes",NOTA=["Seu mapa está em branco. Comece pelo rio mais perto de você.","São 105 rios, 81 mares, golfos e estreitos, 30 lagos e 27 desertos, os mais conhecidos de cada tipo.","Se um rio e um mar têm o mesmo nome, escreva qual dos dois é: “Mar Negro”, “Rio Negro”.","Valem os nomes em português e em inglês, com ou sem acento."];
+const ART='os',UM="nome",UNS="nomes",NOTA=["Seu mapa está em branco. Comece pelo rio mais perto de você.","São 105 rios, 81 mares, golfos e estreitos, 30 lagos e 27 desertos, os mais conhecidos de cada tipo.","Se um rio e um mar têm o mesmo nome, escreva qual dos dois é.","Valem os nomes em português e em inglês, com ou sem acento."];
 const puxa=v=>{const a=document.querySelector('aside');a.classList.toggle('aberto',v);a.scrollTop=0;$('puxa').setAttribute('aria-expanded',a.classList.contains('aberto'))};
 $('puxa').onclick=()=>puxa();$('body').addEventListener('click',e=>{if(e.target.closest('[data-go]'))puxa(false)});
 
@@ -416,7 +416,7 @@ $('body').onclick=e=>{
 
 const pick=$('scope');
 pick.insertAdjacentHTML('beforeend',ORD.map(u=>`<option value="${u}">${UF[u]}</option>`).join(''));
-const hint=()=>{pick.value=scope;$('sc').dataset.s=(scope?UF[scope]:CFG.todo).replace(/^(América do |Zona |Ano |Parques |Avenida )/,x=>x==='América do '?'A. ':'').replace(/^Mundo todo$/,'Mundo').replace(/^Cidade toda$/,'Tudo').replace(/^Mares e oceanos$/,'Mares').replace('Centro-Oeste','C.-Oeste').replace('Centro e porto','Centro').replace('Cassino e Barra','Cassino').replace('Ilhas e distritos','Distritos')};hint();
+const hint=()=>{pick.value=scope;$('sc').dataset.s=(scope?UF[scope]:CFG.todo).replace(/^(América do |Zona |Ano |Parques |Avenida )/,x=>x==='América do '?'A. ':'').replace(/^Mundo todo$/,'Mundo').replace(/^Cidade toda$/,'Tudo').replace(/^Mares e oceanos$/,'Mares').replace('Centro-Oeste','C.-Oeste').replace('Entre o centro e o oeste','Meio').replace('Ilhas e distritos','Distritos')};hint();
 function setScope(u){
   scope=u;try{localStorage.setItem(KEY+'-area',u)}catch{}
   hint();if(!M.length)return;

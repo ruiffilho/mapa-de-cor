@@ -353,7 +353,7 @@ function ui(){
   for(const t of ['list','uf','miss'])$('t-'+t).setAttribute('aria-selected',t===tab);
   let h='';
   if(tab==='list'){
-    if(!got.length)h=`<p class="note">${scope?UF[scope][0]+' está em branco. Qual você conhece por lá?':'Seu mapa está em branco. Comece pela cidade onde você nasceu.'}</p>`+'<p class="note">Acentos e hífens são opcionais. Se o nome se repete, vale o município mais populoso; para os outros, inclua o estado, como “Bom Jesus PI” ou “Bom Jesus, Piauí”.</p>';
+    if(!got.length)h=`<p class="note">${scope?UF[scope][0]+' está em branco. Qual você conhece por lá?':'Seu mapa está em branco. Comece pela cidade onde você nasceu.'}</p>`+'<p class="note">Acentos e hífens são opcionais. Se o nome se repete, vale o município mais populoso; para os outros, escreva também o estado, pela sigla ou pelo nome.</p>';
     else{
       const l=sort==='rec'?[...got].reverse():sort==='pop'?[...got].sort(by):[...got].sort((a,b)=>a.n.localeCompare(b.n,'pt'));
       h='<div class="bar">'+[['rec','Recentes'],['pop','População'],['az','A a Z']].map(([k,t])=>`<button class="btn ${sort===k?'on':''}" data-sort="${k}">${t}</button>`).join('')+'</div>'+l.map(m=>row(m.id,1,esc(m.n)+', '+m.u,hab(m.p))).join('');
