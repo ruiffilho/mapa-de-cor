@@ -90,7 +90,7 @@ const conta={
   descarrega:()=>timer?Promise.race([push(),new Promise(r=>setTimeout(r,4000))]):busy,
   solta(){conta.para();G={ids:[],epoch:0,gone:[]};has.clear();local();ui();draw()}
 };
-function connect(){saved("Progreso guardado en este navegador.");import('../conta.es.js?v=35681a5e').then(m=>m.iniciar(conta)).catch(()=>{})}
+function connect(){saved("Progreso guardado en este navegador.");import('../conta.es.js?v=fbcee86b').then(m=>m.iniciar(conta)).catch(()=>{})}
 
 /* ---------- mapa ---------- */
 const cv=$('map'),cx=cv.getContext('2d');
@@ -269,7 +269,7 @@ function setScope(u){
 pick.onchange=()=>{setScope(pick.value);$('guess').focus({preventScroll:true})};
 
 /* ---------- curiosidades ---------- */
-function tell(m){const t=(`${hab(m.p).replace(" M hab.",m.p<2e6?" millón de habitantes":" millones de habitantes").replace('hab.','habitantes')}. ${m.f||''}`).trim();$('fact').textContent=t;$('fact').hidden=!t}
+function tell(m){const t=(`${hab(m.p).replace(" M hab.",m.p<2e6?" millones de habitantes":" millones de habitantes").replace('hab.','habitantes')}. ${m.f||''}`).trim();$('fact').textContent=t;$('fact').hidden=!t}
 
 /* ---------- palpites ---------- */
 function say(t,bad){const m=$('msg');m.textContent=t;m.className=bad?'bad':''}
