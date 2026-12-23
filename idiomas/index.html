@@ -179,7 +179,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ---------- nomes ---------- */
 const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 const ABBR={s:'sao',sta:'santa',st:'saint',rep:'republica',i:'ilha',is:'ilhas',us:'us',eua:'eua'};
-const words=s=>fold(s).replace(/&/g,' e ').replace(/['’ʻ.]/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean).map(w=>ABBR[w]||w);
+const words=s=>fold(s).replace(/&/g,' e ').replace(/['’ʻ.]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(' ').filter(Boolean).map(w=>ABBR[w]||w);
 const norm=s=>words(s).join('');
 // sem o artigo ou a palavra genérica da frente: "a China", "língua portuguesa" não, "idioma russo" sim
 const limpa=s=>s.replace(/^\s*(o|a|os|as|the)\s+(?=\S{3})/i,'').replace(/^\s*(pa[ií]s|idioma|l[ií]ngua|moeda|religi[aã]o|igreja)\s+(d[aeo]s?\s+)?(?=\S{2})/i,'').replace(/\s+(language|currency|religion)\s*$/i,'');
@@ -366,7 +366,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*(e.ct
 $('zin').onclick=()=>zoom(1.7);$('zout').onclick=()=>zoom(1/1.7);$('zfit').onclick=()=>fly(home());
 
 /* ---------- painel ---------- */
-const ART='os',UM="idioma",UNS="idiomas",NOTA=["Seu mapa está em branco. Comece pelo idioma que você está lendo.", "Cada idioma pinta todos os lugares onde é oficial. Se um lugar tem vários, ele fica listrado com as cores dos que você acertou.", "Em países com dezenas de línguas oficiais, entram só as principais.", " Valem os nomes em português e em inglês, com ou sem acento."];
+const ART='os',UM="idioma",UNS="idiomas",NOTA=["Seu mapa está em branco. Comece pelo idioma que você está lendo.", "Cada idioma pinta todos os lugares onde é oficial. Se um lugar tem vários, ele fica listrado com as cores dos que você acertou.", "Em países com dezenas de línguas oficiais, entram só as principais.", " Valem os nomes em português, inglês, espanhol e na língua do lugar, com ou sem acento."];
 const puxa=v=>{const a=document.querySelector('aside');a.classList.toggle('aberto',v);a.scrollTop=0;$('puxa').setAttribute('aria-expanded',a.classList.contains('aberto'))};
 $('puxa').onclick=()=>puxa();$('body').addEventListener('click',e=>{if(e.target.closest('[data-go]'))puxa(false)});
 

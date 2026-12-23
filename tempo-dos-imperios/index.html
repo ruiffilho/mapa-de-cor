@@ -180,7 +180,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ---------- nomes ---------- */
 const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 const ABBR={s:'sao',sta:'santa',st:'saint'};
-const words=s=>fold(s).replace(/&/g,' e ').replace(/['’ʻ.]/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean).map(w=>ABBR[w]||w);
+const words=s=>fold(s).replace(/&/g,' e ').replace(/['’ʻ.]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(' ').filter(Boolean).map(w=>ABBR[w]||w);
 const norm=s=>words(s).join('');
 // sem o artigo ou a palavra genérica da frente
 const limpa=s=>s.replace(/^\s*(o|a|os|as|the)\s+(?=\S{2})/i,'').replace(/^\s*(imp[eé]rio|reinos?|califado|emirado|sultanato|canato|ducados?|gr[aã]o-ducado|principado|confedera[cç][aã]o|cultura|dinastia|cidades?-estado|povos?|rep[uú]blica|empire|kingdom|dynasty|caliphate|sultanate|khanate)\s+(d[aeo]s?\s+|of\s+)?(?=\S)/i,'');
@@ -375,7 +375,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*(e.ct
 $('zin').onclick=()=>zoom(1.7);$('zout').onclick=()=>zoom(1/1.7);$('zfit').onclick=()=>fly(home());
 
 /* ---------- painel ---------- */
-const ART='os',UM="nome",UNS="nomes",NOTA=["O mapa está em branco. Quem mandava no mundo nesta época?","Cada ano tem o seu mapa e o seu progresso. Troque de ano no seletor.","As colônias ganham cor junto com o império a que pertenciam. Boa parte dos povos indígenas não entra na lista, mas existia.","Valem os nomes em português e em inglês, com ou sem acento."];
+const ART='os',UM="nome",UNS="nomes",NOTA=["O mapa está em branco. Quem mandava no mundo nesta época?","Cada ano tem o seu mapa e o seu progresso. Troque de ano no seletor.","As colônias ganham cor junto com o império a que pertenciam. Boa parte dos povos indígenas não entra na lista, mas existia.","Valem os nomes em português, inglês, espanhol e na língua do lugar, com ou sem acento."];
 const puxa=v=>{const a=document.querySelector('aside');a.classList.toggle('aberto',v);a.scrollTop=0;$('puxa').setAttribute('aria-expanded',a.classList.contains('aberto'))};
 $('puxa').onclick=()=>puxa();$('body').addEventListener('click',e=>{if(e.target.closest('[data-go]'))puxa(false)});
 
@@ -523,7 +523,7 @@ $('k-copy').onclick=async()=>{if(!shot)return;try{await navigator.clipboard.writ
 
 /* ---------- carga ---------- */
 async function load(){
-  const r=await fetch('dados.json?v=36f6e8d1');if(!r.ok)throw 0;
+  const r=await fetch('dados.json?v=e98eee27');if(!r.ok)throw 0;
   const d=await r.json(),t=d.t;AV=d.avisos||{};
   for(const x of d.M)M.push({...x,id:x.i,l:[]});
   const ext=f=>{const q={x0:1e9,y0:1e9,x1:-1e9,y1:-1e9},v=c=>{if(typeof c[0]==='number'){q.x0=Math.min(q.x0,X(c[0]));q.x1=Math.max(q.x1,X(c[0]));q.y0=Math.min(q.y0,Y(c[1]));q.y1=Math.max(q.y1,Y(c[1]))}else c.forEach(v)};v(f.coordinates);return q};

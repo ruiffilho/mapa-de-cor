@@ -180,7 +180,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ---------- nomes ---------- */
 const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 const ABBR={s:'sao',sta:'santa',sto:'santo',jd:'jardim',jdim:'jardim',vl:'vila',v:'vila',pq:'parque',pque:'parque',eng:'eng',engenho:'eng',engenheiro:'eng',sen:'senador',mal:'marechal',cel:'coronel',pca:'praca',pc:'praca',osvaldo:'oswaldo'};
-const words=s=>fold(s).replace(/&/g,' e ').replace(/['’ʻ.]/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean).map(w=>ABBR[w]||w);
+const words=s=>fold(s).replace(/&/g,' e ').replace(/['’ʻ.]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(' ').filter(Boolean).map(w=>ABBR[w]||w);
 const norm=s=>words(s).join('');
 // sem o artigo ou a palavra genérica da frente
 const limpa=s=>s.replace(/^\s*(o|a|os|as|the)\s+(?=\S{2})/i,'').replace(/^\s*(bairro)\s+(d[aeo]s?\s+|of\s+)?(?=\S)/i,'');
