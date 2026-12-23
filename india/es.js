@@ -9,7 +9,7 @@ q('e-form').onsubmit=async e=>{e.preventDefault();const t=q('e-txt').value.trim(
 try{ok=(await fetch('https://firestore.googleapis.com/v1/projects/municipios-brasil-e2570/databases/(default)/documents/avisos?key=AIzaSyDew5wbEOIm-qdV-CQdy3Tfa2UruZ2jq0s',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fields:{jogo:S('india'),idioma:S('es'),texto:S(t.slice(0,1000)),contexto:S(cx)}})})).ok}catch{}
 q('e-ok').disabled=false;m.textContent=T[ok?0:1];if(ok){q('e-txt').value='';q('e-ok').hidden=true}}}
 const TR={"4360347":[0,0,"Sur"],"93201662":[0,"Capital: Bombay."],"129291369":[0,0,"Sur"],"153712538":["Bengala Occidental","Capital: Calcuta.","Este"],"165119656":["Jammu y Cachemira","Capitales: Srinagar y Jammu."],"206423394":[0,0,"Sur"],"219049113":["Rajastán"],"241691034":[0,0,"Sur"],"339796152":[0,0,"Este"],"458201932":[0,0,"Sur"],"515396813":[0,0,"Sur"],"589956969":["Andamán y Nicobar",0,"Sur"],"621631938":[0,"Capitales: Leh y Kargil."],"810918336":[0,0,"Este"],"850197450":[0,"Capital: Panaji."],"935220780":["Dadra y Nagar Haveli y Damán y Diu","Capital: Damán."],"941920961":["Delhi","Capital: Nueva Delhi."],"974443990":[0,0,"Este"],"993623797":[0,0,"Este"],"1021732844":[0,0,"Sur"]};
-const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2]}};
+const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2];if(t[3])m.g=t[3]}};
 
 {
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString("es-AR"),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -90,7 +90,7 @@ const conta={
   descarrega:()=>timer?Promise.race([push(),new Promise(r=>setTimeout(r,4000))]):busy,
   solta(){conta.para();G={ids:[],epoch:0,gone:[]};has.clear();local();ui();draw()}
 };
-function connect(){saved("Progreso guardado en este navegador.");import('../conta.es.js?v=400a2ac1').then(m=>m.iniciar(conta)).catch(()=>{})}
+function connect(){saved("Progreso guardado en este navegador.");import('../conta.es.js?v=2487fcc3').then(m=>m.iniciar(conta)).catch(()=>{})}
 
 /* ---------- mapa ---------- */
 const cv=$('map'),cx=cv.getContext('2d');

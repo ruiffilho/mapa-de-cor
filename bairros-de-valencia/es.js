@@ -9,7 +9,7 @@ q('e-form').onsubmit=async e=>{e.preventDefault();const t=q('e-txt').value.trim(
 try{ok=(await fetch('https://firestore.googleapis.com/v1/projects/municipios-brasil-e2570/databases/(default)/documents/avisos?key=AIzaSyDew5wbEOIm-qdV-CQdy3Tfa2UruZ2jq0s',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fields:{jogo:S('bairros-de-valencia'),idioma:S('es'),texto:S(t.slice(0,1000)),contexto:S(cx)}})})).ok}catch{}
 q('e-ok').disabled=false;m.textContent=T[ok?0:1];if(ok){q('e-txt').value='';q('e-ok').hidden=true}}}
 const TR={"10550745":[0,"El estadio del Levante está aquí."],"93295183":[0,"Era el barrio de los tejedores de seda, y mucha gente lo llama Velluters."],"120895334":[0,"La catedral guarda un cáliz venerado como el Santo Grial."],"132128484":[0,"El conjunto que le da nombre empezó a abrir en 1998."],"151857352":[0,"El estadio del Valencia CF está aquí."],"194625583":[0,"La Lonja de la Seda, Patrimonio Mundial de la Unesco, está aquí."],"258952919":[0,"El Museo de Bellas Artes está aquí."],"308993849":[0,"Está dentro de la Albufera y es famoso por sus arroces y su paella."],"385969793":[0,"La marina de aquí recibió la America's Cup de vela en 2007."],"446700268":[0,"Es conocido por sus cafés, sus bares y su vida nocturna."],"460599420":[0,"Es el barrio con menos habitantes: 60."],"514134851":[0,"Creció entre dos murallas, la árabe y la cristiana."],"527981463":[0,"Fue una de las zonas de la ciudad más golpeadas por la dana de octubre de 2024."],"603391348":[0,"Las dunas y la playa de aquí forman parte del parque natural de la Albufera."],"664748881":[0,"Es un antiguo barrio de pescadores, conocido por sus fachadas de azulejo."],"743136539":[0,"El jardín botánico de la universidad está aquí."],"812666878":[0,"Recibió la exposición regional de 1909, que le dio el nombre."],"899097710":[0,"Sorolla pintó muchas escenas en esta playa."],"927430602":[0,"Las mascletàs de las Fallas estallan aquí, en la plaza del Ayuntamiento."],"939016511":[0,"Era un pueblo aparte hasta el siglo XIX y todavía limita con la huerta."],"995136854":[0,"Muchos artistas falleros construyen sus monumentos en los talleres de aquí."],"1008157746":[0,"Era un pueblo aparte hasta el siglo XIX."]};
-const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2]}};
+const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2];if(t[3])m.g=t[3]}};
 
 {
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString("es-AR"),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -90,7 +90,7 @@ const conta={
   descarrega:()=>timer?Promise.race([push(),new Promise(r=>setTimeout(r,4000))]):busy,
   solta(){conta.para();G={ids:[],epoch:0,gone:[]};has.clear();local();ui();draw()}
 };
-function connect(){saved("Progreso guardado en este navegador.");import('../conta.es.js?v=400a2ac1').then(m=>m.iniciar(conta)).catch(()=>{})}
+function connect(){saved("Progreso guardado en este navegador.");import('../conta.es.js?v=2487fcc3').then(m=>m.iniciar(conta)).catch(()=>{})}
 
 /* ---------- mapa ---------- */
 const cv=$('map'),cx=cv.getContext('2d');

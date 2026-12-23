@@ -9,7 +9,7 @@ q('e-form').onsubmit=async e=>{e.preventDefault();const t=q('e-txt').value.trim(
 try{ok=(await fetch('https://firestore.googleapis.com/v1/projects/municipios-brasil-e2570/databases/(default)/documents/avisos?key=AIzaSyDew5wbEOIm-qdV-CQdy3Tfa2UruZ2jq0s',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fields:{jogo:S('equador'),idioma:S('es'),texto:S(t.slice(0,1000)),contexto:S(cx)}})})).ok}catch{}
 q('e-ok').disabled=false;m.textContent=T[ok?0:1];if(ok){q('e-txt').value='';q('e-ok').hidden=true}}}
 const TR={"7656023":[0,0,"Sierra"],"18884337":[0,0,"Amazonía"],"54035979":[0,0,"Amazonía"],"180262125":[0,0,"Sierra"],"213934585":[0,0,"Sierra"],"274009727":[0,0,"Sierra"],"292985663":[0,0,"Sierra"],"482214528":[0,0,"Amazonía"],"540128379":[0,0,"Sierra"],"633614637":[0,0,"Amazonía"],"652469164":[0,0,"Sierra"],"669425051":[0,0,"Amazonía"],"826961713":[0,0,"Sierra"],"861221611":[0,0,"Sierra"],"876262486":[0,0,"Sierra"],"967834484":[0,0,"Amazonía"],"991132056":[0,0,"Islas"]};
-const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2]}};
+const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2];if(t[3])m.g=t[3]}};
 
 {
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString("es-AR"),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -90,7 +90,7 @@ const conta={
   descarrega:()=>timer?Promise.race([push(),new Promise(r=>setTimeout(r,4000))]):busy,
   solta(){conta.para();G={ids:[],epoch:0,gone:[]};has.clear();local();ui();draw()}
 };
-function connect(){saved("Progreso guardado en este navegador.");import('../conta.es.js?v=400a2ac1').then(m=>m.iniciar(conta)).catch(()=>{})}
+function connect(){saved("Progreso guardado en este navegador.");import('../conta.es.js?v=2487fcc3').then(m=>m.iniciar(conta)).catch(()=>{})}
 
 /* ---------- mapa ---------- */
 const cv=$('map'),cx=cv.getContext('2d');

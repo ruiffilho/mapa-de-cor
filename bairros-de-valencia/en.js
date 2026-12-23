@@ -9,7 +9,7 @@ q('e-form').onsubmit=async e=>{e.preventDefault();const t=q('e-txt').value.trim(
 try{ok=(await fetch('https://firestore.googleapis.com/v1/projects/municipios-brasil-e2570/databases/(default)/documents/avisos?key=AIzaSyDew5wbEOIm-qdV-CQdy3Tfa2UruZ2jq0s',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fields:{jogo:S('bairros-de-valencia'),idioma:S('en'),texto:S(t.slice(0,1000)),contexto:S(cx)}})})).ok}catch{}
 q('e-ok').disabled=false;m.textContent=T[ok?0:1];if(ok){q('e-txt').value='';q('e-ok').hidden=true}}}
 const TR={"10550745":[0,"Levante's stadium is here."],"93295183":[0,"It was the silk weavers' quarter, and many call it Velluters."],"120895334":[0,"The cathedral keeps a chalice venerated as the Holy Grail."],"132128484":[0,"The complex it is named after began to open in 1998."],"151857352":[0,"Valencia CF's stadium is here."],"194625583":[0,"The Silk Exchange, a Unesco World Heritage Site, is here."],"258952919":[0,"The Museum of Fine Arts is here."],"308993849":[0,"It lies within the Albufera and is famous for its rice dishes and paella."],"385969793":[0,"The marina here hosted the America's Cup sailing race in 2007."],"446700268":[0,"It is known for its cafés, bars and nightlife."],"460599420":[0,"It is the neighborhood with the fewest residents: 60."],"514134851":[0,"It grew between two walls, the Arab one and the Christian one."],"527981463":[0,"It was one of the areas of the city hit hardest by the October 2024 floods."],"603391348":[0,"The dunes and beach here are part of the Albufera natural park."],"664748881":[0,"It is an old fishing quarter known for its tiled facades."],"743136539":[0,"The university's botanical garden is here."],"812666878":[0,"It hosted the 1909 regional exhibition, which gave it its name."],"899097710":[0,"Sorolla painted many scenes on this beach."],"927430602":[0,"The Fallas mascletàs go off here, in the city hall square."],"939016511":[0,"It was a separate village until the 19th century and still borders the farmland."],"995136854":[0,"Many Fallas artists build their monuments in the workshops here."],"1008157746":[0,"It was a separate village until the 19th century."]};
-const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2]}};
+const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2];if(t[3])m.g=t[3]}};
 
 {
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString("en-US"),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -90,7 +90,7 @@ const conta={
   descarrega:()=>timer?Promise.race([push(),new Promise(r=>setTimeout(r,4000))]):busy,
   solta(){conta.para();G={ids:[],epoch:0,gone:[]};has.clear();local();ui();draw()}
 };
-function connect(){saved("Progress saved in this browser.");import('../conta.en.js?v=9ab99151').then(m=>m.iniciar(conta)).catch(()=>{})}
+function connect(){saved("Progress saved in this browser.");import('../conta.en.js?v=beb76c6e').then(m=>m.iniciar(conta)).catch(()=>{})}
 
 /* ---------- mapa ---------- */
 const cv=$('map'),cx=cv.getContext('2d');

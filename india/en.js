@@ -9,7 +9,7 @@ q('e-form').onsubmit=async e=>{e.preventDefault();const t=q('e-txt').value.trim(
 try{ok=(await fetch('https://firestore.googleapis.com/v1/projects/municipios-brasil-e2570/databases/(default)/documents/avisos?key=AIzaSyDew5wbEOIm-qdV-CQdy3Tfa2UruZ2jq0s',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fields:{jogo:S('india'),idioma:S('en'),texto:S(t.slice(0,1000)),contexto:S(cx)}})})).ok}catch{}
 q('e-ok').disabled=false;m.textContent=T[ok?0:1];if(ok){q('e-txt').value='';q('e-ok').hidden=true}}}
 const TR={"4360347":[0,0,"South"],"22454312":[0,0,"Northeast"],"93201662":[0,0,"West"],"111734451":[0,0,"North"],"129291369":[0,0,"South"],"142019479":[0,0,"North"],"153712538":["West Bengal","Capital: Kolkata.","East"],"165119656":["Jammu and Kashmir","Capitals: Srinagar and Jammu.","North"],"206423394":[0,0,"South"],"219049113":["Rajasthan",0,"West"],"228195705":[0,0,"North"],"229965539":[0,0,"Northeast"],"241691034":[0,0,"South"],"339796152":[0,0,"East"],"392199629":[0,0,"West"],"458201932":["Lakshadweep",0,"South"],"515396813":[0,0,"South"],"522865199":[0,0,"Northeast"],"527128985":[0,0,"Northeast"],"570434313":[0,0,"Center"],"589956969":["Andaman and Nicobar",0,"South"],"592488466":[0,0,"Northeast"],"621631938":[0,"Capitals: Leh and Kargil.","North"],"810918336":[0,0,"East"],"850197450":[0,"Capital: Panaji.","West"],"852585350":[0,0,"Center"],"890865019":[0,0,"North"],"905702853":[0,0,"Northeast"],"935220780":["Dadra and Nagar Haveli and Daman and Diu","Capital: Daman.","West"],"941920961":["Delhi","Capital: New Delhi.","North"],"974443990":[0,0,"East"],"975909616":[0,0,"Northeast"],"993623797":[0,0,"East"],"1021732844":[0,0,"South"],"1034658929":[0,0,"North"],"1047908905":[0,0,"North"]};
-const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2]}};
+const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2];if(t[3])m.g=t[3]}};
 
 {
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString("en-US"),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -90,7 +90,7 @@ const conta={
   descarrega:()=>timer?Promise.race([push(),new Promise(r=>setTimeout(r,4000))]):busy,
   solta(){conta.para();G={ids:[],epoch:0,gone:[]};has.clear();local();ui();draw()}
 };
-function connect(){saved("Progress saved in this browser.");import('../conta.en.js?v=9ab99151').then(m=>m.iniciar(conta)).catch(()=>{})}
+function connect(){saved("Progress saved in this browser.");import('../conta.en.js?v=beb76c6e').then(m=>m.iniciar(conta)).catch(()=>{})}
 
 /* ---------- mapa ---------- */
 const cv=$('map'),cx=cv.getContext('2d');

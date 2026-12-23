@@ -9,7 +9,7 @@ q('e-form').onsubmit=async e=>{e.preventDefault();const t=q('e-txt').value.trim(
 try{ok=(await fetch('https://firestore.googleapis.com/v1/projects/municipios-brasil-e2570/databases/(default)/documents/avisos?key=AIzaSyDew5wbEOIm-qdV-CQdy3Tfa2UruZ2jq0s',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fields:{jogo:S('japao'),idioma:S('en'),texto:S(t.slice(0,1000)),contexto:S(cx)}})})).ok}catch{}
 q('e-ok').disabled=false;m.textContent=T[ok?0:1];if(ok){q('e-txt').value='';q('e-ok').hidden=true}}}
 const TR={"9928208":[0,0,"Central West"],"10395809":["Kyoto","Capital: Kyoto.","Central West"],"59868912":[0,0,"North"],"70484038":[0,0,"West"],"125802197":[0,0,"West"],"131537695":[0,0,"North"],"133718794":[0,0,"Center"],"138386023":[0,0,"Center"],"179374379":[0,0,"Central West"],"193375536":[0,0,"East"],"226242670":[0,0,"South"],"240367419":[0,0,"Central West"],"241362037":[0,0,"West"],"263824300":[0,0,"South"],"266596281":[0,0,"West"],"292000995":[0,0,"West"],"310834587":[0,0,"South"],"317891703":[0,0,"West"],"346999728":["Tokyo",0,"East"],"352838626":[0,0,"Central West"],"357635910":[0,0,"South"],"370265847":[0,0,"Central West"],"374678223":[0,0,"Center"],"381647454":[0,0,"Central West"],"404235014":[0,0,"West"],"423868669":[0,0,"North"],"441130932":[0,0,"Center"],"446987475":[0,0,"South"],"473710779":[0,0,"Center"],"480956974":[0,0,"North"],"513969912":[0,0,"East"],"528628518":[0,0,"West"],"543354699":[0,0,"South"],"555596601":[0,0,"East"],"556770145":[0,0,"North"],"668051778":[0,0,"South"],"700264894":[0,0,"East"],"701068744":[0,0,"Center"],"708999038":[0,0,"West"],"775261250":[0,0,"East"],"811170907":[0,"Capital: Nagoya.","Center"],"816714172":[0,0,"Center"],"906872393":[0,0,"South"],"1011396550":[0,0,"East"],"1024622927":[0,0,"Center"],"1024629625":[0,0,"North"],"1064035433":[0,0,"North"]};
-const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2]}};
+const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2];if(t[3])m.g=t[3]}};
 
 {
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString("en-US"),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -90,7 +90,7 @@ const conta={
   descarrega:()=>timer?Promise.race([push(),new Promise(r=>setTimeout(r,4000))]):busy,
   solta(){conta.para();G={ids:[],epoch:0,gone:[]};has.clear();local();ui();draw()}
 };
-function connect(){saved("Progress saved in this browser.");import('../conta.en.js?v=9ab99151').then(m=>m.iniciar(conta)).catch(()=>{})}
+function connect(){saved("Progress saved in this browser.");import('../conta.en.js?v=beb76c6e').then(m=>m.iniciar(conta)).catch(()=>{})}
 
 /* ---------- mapa ---------- */
 const cv=$('map'),cx=cv.getContext('2d');

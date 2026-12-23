@@ -9,7 +9,7 @@ q('e-form').onsubmit=async e=>{e.preventDefault();const t=q('e-txt').value.trim(
 try{ok=(await fetch('https://firestore.googleapis.com/v1/projects/municipios-brasil-e2570/databases/(default)/documents/avisos?key=AIzaSyDew5wbEOIm-qdV-CQdy3Tfa2UruZ2jq0s',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fields:{jogo:S('provincias-da-espanha'),idioma:S('en'),texto:S(t.slice(0,1000)),contexto:S(cx)}})})).ok}catch{}
 q('e-ok').disabled=false;m.textContent=T[ok?0:1];if(ok){q('e-txt').value='';q('e-ok').hidden=true}}}
 const TR={"26255223":["Lleida","Capital: Lleida.","East"],"34735333":[0,0,"East"],"40893909":[0,0,"South"],"54943950":[0,0,"Center"],"113720951":["A Coruña","Capital: A Coruña.","North"],"121231108":["Navarre",0,"North"],"144769766":[0,0,"North"],"145268205":[0,0,"South"],"158816712":[0,0,"Center"],"193736838":[0,0,"Center"],"199372906":[0,0,"East"],"204732419":["Madrid","Capital: Madrid.","Center"],"240392705":[0,0,"East"],"242905941":[0,0,"North"],"251254638":[0,0,"Center"],"318500727":["Cantabria",0,"North"],"321129800":["Valencia","Capital: Valencia.","East"],"394369905":[0,0,"South"],"455726974":[0,0,"Center"],"459126056":[0,0,"North"],"508775617":[0,0,"Center"],"512550529":[0,0,"South"],"523821184":[0,0,"Center"],"532156888":[0,0,"South"],"532607966":["Zaragoza","Capital: Zaragoza.","East"],"547195346":["Gipuzkoa",0,"North"],"557601850":[0,0,"North"],"609288035":[0,0,"Center"],"615433732":[0,0,"East"],"619775337":[0,0,"Center"],"670006362":[0,0,"South"],"686319644":[0,0,"South"],"705186230":[0,0,"Center"],"723435833":["Cádiz","Capital: Cádiz.","South"],"731010350":[0,0,"North"],"771144108":[0,0,"South"],"780369581":[0,0,"Center"],"794909201":[0,0,"Center"],"927897896":[0,0,"East"],"949912074":["Murcia","Capital: Murcia.","South"],"950162343":[0,0,"East"],"964013653":["Biscay",0,"North"],"964703314":["Seville","Capital: Seville.","South"],"969601596":["Soria","Capital: Soria.","Center"],"1007069094":[0,0,"Center"],"1032138410":[0,0,"Center"],"1039320892":["Asturias",0,"North"],"1043594094":[0,0,"East"],"1069347801":["Balearic Islands",0,"East"],"1071707419":["Segovia","Capital: Segovia.","Center"]};
-const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2]}};
+const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2];if(t[3])m.g=t[3]}};
 
 {
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString("en-US"),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -90,7 +90,7 @@ const conta={
   descarrega:()=>timer?Promise.race([push(),new Promise(r=>setTimeout(r,4000))]):busy,
   solta(){conta.para();G={ids:[],epoch:0,gone:[]};has.clear();local();ui();draw()}
 };
-function connect(){saved("Progress saved in this browser.");import('../conta.en.js?v=9ab99151').then(m=>m.iniciar(conta)).catch(()=>{})}
+function connect(){saved("Progress saved in this browser.");import('../conta.en.js?v=beb76c6e').then(m=>m.iniciar(conta)).catch(()=>{})}
 
 /* ---------- mapa ---------- */
 const cv=$('map'),cx=cv.getContext('2d');

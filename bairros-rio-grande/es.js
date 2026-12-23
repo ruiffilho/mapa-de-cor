@@ -9,7 +9,7 @@ q('e-form').onsubmit=async e=>{e.preventDefault();const t=q('e-txt').value.trim(
 try{ok=(await fetch('https://firestore.googleapis.com/v1/projects/municipios-brasil-e2570/databases/(default)/documents/avisos?key=AIzaSyDew5wbEOIm-qdV-CQdy3Tfa2UruZ2jq0s',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fields:{jogo:S('bairros-rio-grande'),idioma:S('es'),texto:S(t.slice(0,1000)),contexto:S(cx)}})})).ok}catch{}
 q('e-ok').disabled=false;m.textContent=T[ok?0:1];if(ok){q('e-txt').value='';q('e-ok').hidden=true}}}
 const TR={"46420054":[0,0,"Islas y distritos"],"48679033":[0,0,"Zona Sur"],"86827214":[0,0,"Entre el centro y el oeste"],"88889550":[0,"El balneario se inauguró en 1890. Su playa suele citarse como la más larga del mundo."],"96674420":[0,0,"Zona Este"],"105005771":[0,0,"Islas y distritos"],"122001050":[0,0,"Entre el centro y el oeste"],"133248483":[0,0,"Entre el centro y el oeste"],"200174741":[0,0,"Zona Sur"],"220380786":[0,"Es conocida por sus huertas y por la jurupiga, una bebida de herencia portuguesa.","Islas y distritos"],"231370468":[0,0,"Islas y distritos"],"241608646":[0,0,"Entre el centro y el oeste"],"317749878":[0,0,"Zona Este"],"349639712":[0,"De aquí salen las escolleras, con las vagonetas que andan sobre rieles."],"377961652":[0,0,"Zona Este"],"440962269":[0,0,"Entre el centro y el oeste"],"476597782":[0,0,"Zona Sur"],"482279923":[0,0,"Zona Sur"],"496533445":[0,0,"Entre el centro y el oeste"],"502484102":[0,0,"Zona Sur"],"593941381":[0,0,"Zona Sur"],"642157887":[0,0,"Entre el centro y el oeste"],"654206070":[0,0,"Islas y distritos"],"718898393":[0,0,"Zona Este"],"751521164":[0,0,"Zona Este"],"755571426":[0,"Alberga una estación ecológica llena de carpinchos, yacarés y aves, cruzada por la ruta BR-471.","Islas y distritos"],"762324027":[0,"Fue el primer barrio de la ciudad fuera del núcleo original.","Entre el centro y el oeste"],"809125192":[0,0,"Entre el centro y el oeste"],"829009084":[0,0,"Zona Este"],"862707844":[0,0,"Zona Este"],"897893626":[0,0,"Zona Este"],"912046952":[0,"Alberga un ecomuseo de la universidad.","Islas y distritos"],"924959123":[0,"Es el mayor campus de la universidad."],"972284807":[0,0,"Zona Este"],"1038129501":[0,0,"Entre el centro y el oeste"],"1046765474":[0,0,"Zona Este"]};
-const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2]}};
+const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2];if(t[3])m.g=t[3]}};
 
 {
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString("es-AR"),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -90,7 +90,7 @@ const conta={
   descarrega:()=>timer?Promise.race([push(),new Promise(r=>setTimeout(r,4000))]):busy,
   solta(){conta.para();G={ids:[],epoch:0,gone:[]};has.clear();local();ui();draw()}
 };
-function connect(){saved("Progreso guardado en este navegador.");import('../conta.es.js?v=400a2ac1').then(m=>m.iniciar(conta)).catch(()=>{})}
+function connect(){saved("Progreso guardado en este navegador.");import('../conta.es.js?v=2487fcc3').then(m=>m.iniciar(conta)).catch(()=>{})}
 
 /* ---------- mapa ---------- */
 const cv=$('map'),cx=cv.getContext('2d');

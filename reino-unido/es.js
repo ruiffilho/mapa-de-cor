@@ -9,7 +9,7 @@ q('e-form').onsubmit=async e=>{e.preventDefault();const t=q('e-txt').value.trim(
 try{ok=(await fetch('https://firestore.googleapis.com/v1/projects/municipios-brasil-e2570/databases/(default)/documents/avisos?key=AIzaSyDew5wbEOIm-qdV-CQdy3Tfa2UruZ2jq0s',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fields:{jogo:S('reino-unido'),idioma:S('es'),texto:S(t.slice(0,1000)),contexto:S(cx)}})})).ok}catch{}
 q('e-ok').disabled=false;m.textContent=T[ok?0:1];if(ok){q('e-txt').value='';q('e-ok').hidden=true}}}
 const TR={"40438250":[0,0,"Gales"],"57854425":[0,0,"Gales"],"85129872":[0,0,"Irlanda del Norte"],"109328559":[0,0,"Escocia"],"121913883":["Cornualles"],"130811784":[0,0,"Gales"],"138030606":[0,0,"Escocia"],"142878358":[0,0,"Escocia"],"148550781":[0,0,"Escocia"],"190911730":[0,0,"Escocia"],"200872894":["Cumbria"],"206501278":[0,0,"Irlanda del Norte"],"251410330":[0,0,"Escocia"],"279152221":[0,0,"Escocia"],"291091826":[0,0,"Gales"],"312216347":[0,0,"Escocia"],"372539656":[0,0,"Escocia"],"397579174":[0,0,"Irlanda del Norte"],"411946534":[0,0,"Escocia"],"413393898":[0,0,"Escocia"],"463148051":[0,0,"Escocia"],"469850641":[0,0,"Escocia"],"481856868":[0,0,"Escocia"],"555253534":[0,0,"Irlanda del Norte"],"568392634":[0,0,"Escocia"],"570194555":["Gran Mánchester"],"581143162":[0,0,"Irlanda del Norte"],"600763533":[0,0,"Escocia"],"617272833":[0,0,"Escocia"],"618318955":[0,0,"Escocia"],"620394404":[0,0,"Escocia"],"701553156":[0,0,"Escocia"],"740157005":[0,0,"Gales"],"747508483":["Órcadas",0,"Escocia"],"798013481":[0,0,"Escocia"],"828025269":[0,0,"Escocia"],"839136569":[0,0,"Escocia"],"848829013":[0,0,"Escocia"],"877645457":[0,0,"Gales"],"894695022":[0,0,"Escocia"],"903892900":[0,0,"Escocia"],"908036783":[0,0,"Escocia"],"915243413":["Isla de Wight"],"925089525":["Gran Londres"],"929537112":[0,0,"Gales"],"963127516":[0,0,"Escocia"],"968414605":[0,0,"Gales"],"1027464455":[0,0,"Escocia"],"1033526318":[0,0,"Irlanda del Norte"],"1038284378":[0,0,"Escocia"],"1057408009":[0,0,"Escocia"]};
-const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2]}};
+const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2];if(t[3])m.g=t[3]}};
 
 {
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString("es-AR"),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -90,7 +90,7 @@ const conta={
   descarrega:()=>timer?Promise.race([push(),new Promise(r=>setTimeout(r,4000))]):busy,
   solta(){conta.para();G={ids:[],epoch:0,gone:[]};has.clear();local();ui();draw()}
 };
-function connect(){saved("Progreso guardado en este navegador.");import('../conta.es.js?v=400a2ac1').then(m=>m.iniciar(conta)).catch(()=>{})}
+function connect(){saved("Progreso guardado en este navegador.");import('../conta.es.js?v=2487fcc3').then(m=>m.iniciar(conta)).catch(()=>{})}
 
 /* ---------- mapa ---------- */
 const cv=$('map'),cx=cv.getContext('2d');

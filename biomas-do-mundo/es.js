@@ -9,7 +9,7 @@ q('e-form').onsubmit=async e=>{e.preventDefault();const t=q('e-txt').value.trim(
 try{ok=(await fetch('https://firestore.googleapis.com/v1/projects/municipios-brasil-e2570/databases/(default)/documents/avisos?key=AIzaSyDew5wbEOIm-qdV-CQdy3Tfa2UruZ2jq0s',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fields:{jogo:S('biomas-do-mundo'),idioma:S('es'),texto:S(t.slice(0,1000)),contexto:S(cx)}})})).ok}catch{}
 q('e-ok').disabled=false;m.textContent=T[ok?0:1];if(ok){q('e-txt').value='';q('e-ok').hidden=true}}}
 const TR={"11635068":["Selva tropical húmeda","Cubre menos de un décimo de las tierras y alberga más de la mitad de las especies conocidas."],"52436928":["Pastizales inundados","Los Everglades, en Florida, son un ejemplo famoso."],"83609409":["Pastizales de montaña","Está por encima del límite de los árboles, en mesetas como la del Tíbet."],"128926554":[0,"El suelo pasa el año congelado a pocos palmos de la superficie."],"212162173":["Pradera","Tiene varios nombres: estepa en Eurasia, pampa en América del Sur."],"271249277":["Mediterráneo","Es la tierra de los olivos, la lavanda y el corcho, con veranos secos."],"333209666":["Bosque templado","Es el de las hojas que se ponen rojas y doradas en otoño."],"563591373":["Manglar","Las raíces aguantan el agua salada y sirven de criadero para peces y cangrejos."],"775915641":["Bosque templado de coníferas","Es la casa de las secuoyas, los árboles más altos del mundo."],"935839994":["Desierto","Incluye también regiones semiáridas de arbustos."],"944437011":[0,"Es el mayor bioma terrestre y cubre buena parte de Rusia y Canadá."],"987472486":["Sabana","Es el escenario de los leones y las cebras."],"1000074563":["Bosque tropical seco","Los árboles pierden las hojas en la estación sin lluvia."],"1044642173":["Bosque tropical de coníferas","Aparece sobre todo en las montañas de México y América Central."]};
-const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2]}};
+const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2];if(t[3])m.g=t[3]}};
 
 {
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString("es-AR"),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -90,7 +90,7 @@ const conta={
   descarrega:()=>timer?Promise.race([push(),new Promise(r=>setTimeout(r,4000))]):busy,
   solta(){conta.para();G={ids:[],epoch:0,gone:[]};has.clear();local();ui();draw()}
 };
-function connect(){saved("Progreso guardado en este navegador.");import('../conta.es.js?v=400a2ac1').then(m=>m.iniciar(conta)).catch(()=>{})}
+function connect(){saved("Progreso guardado en este navegador.");import('../conta.es.js?v=2487fcc3').then(m=>m.iniciar(conta)).catch(()=>{})}
 
 /* ---------- mapa ---------- */
 const cv=$('map'),cx=cv.getContext('2d');

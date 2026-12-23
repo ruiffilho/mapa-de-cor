@@ -9,7 +9,7 @@ q('e-form').onsubmit=async e=>{e.preventDefault();const t=q('e-txt').value.trim(
 try{ok=(await fetch('https://firestore.googleapis.com/v1/projects/municipios-brasil-e2570/databases/(default)/documents/avisos?key=AIzaSyDew5wbEOIm-qdV-CQdy3Tfa2UruZ2jq0s',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fields:{jogo:S('biomas-do-mundo'),idioma:S('en'),texto:S(t.slice(0,1000)),contexto:S(cx)}})})).ok}catch{}
 q('e-ok').disabled=false;m.textContent=T[ok?0:1];if(ok){q('e-txt').value='';q('e-ok').hidden=true}}}
 const TR={"11635068":["Tropical rainforest","It covers less than a tenth of the land and holds more than half of known species."],"52436928":["Flooded grassland","The Everglades, in Florida, are a famous example."],"83609409":["Montane grassland","It lies above the tree line, on plateaus such as Tibet's."],"128926554":[0,"The ground stays frozen all year just below the surface."],"212162173":["Grassland","It has several names: steppe in Eurasia, pampa in South America."],"271249277":["Mediterranean","It is the land of olive trees, lavender and cork, with dry summers."],"333209666":["Temperate forest","It is the one whose leaves turn red and gold in the fall."],"563591373":["Mangrove","Its roots withstand salt water and serve as a nursery for fish and crabs."],"775915641":["Temperate coniferous forest","It is home to the redwoods, the tallest trees in the world."],"935839994":["Desert","It also includes semiarid shrublands."],"944437011":[0,"It is the largest land biome and covers much of Russia and Canada."],"987472486":["Savanna","It is the setting of lions and zebras."],"1000074563":["Tropical dry forest","The trees lose their leaves in the rainless season."],"1044642173":["Tropical coniferous forest","It appears mostly in the mountains of Mexico and Central America."]};
-const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2]}};
+const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2];if(t[3])m.g=t[3]}};
 
 {
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString("en-US"),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -90,7 +90,7 @@ const conta={
   descarrega:()=>timer?Promise.race([push(),new Promise(r=>setTimeout(r,4000))]):busy,
   solta(){conta.para();G={ids:[],epoch:0,gone:[]};has.clear();local();ui();draw()}
 };
-function connect(){saved("Progress saved in this browser.");import('../conta.en.js?v=9ab99151').then(m=>m.iniciar(conta)).catch(()=>{})}
+function connect(){saved("Progress saved in this browser.");import('../conta.en.js?v=beb76c6e').then(m=>m.iniciar(conta)).catch(()=>{})}
 
 /* ---------- mapa ---------- */
 const cv=$('map'),cx=cv.getContext('2d');

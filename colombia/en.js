@@ -9,7 +9,7 @@ q('e-form').onsubmit=async e=>{e.preventDefault();const t=q('e-txt').value.trim(
 try{ok=(await fetch('https://firestore.googleapis.com/v1/projects/municipios-brasil-e2570/databases/(default)/documents/avisos?key=AIzaSyDew5wbEOIm-qdV-CQdy3Tfa2UruZ2jq0s',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fields:{jogo:S('colombia'),idioma:S('en'),texto:S(t.slice(0,1000)),contexto:S(cx)}})})).ok}catch{}
 q('e-ok').disabled=false;m.textContent=T[ok?0:1];if(ok){q('e-txt').value='';q('e-ok').hidden=true}}}
 const TR={"19097777":[0,0,"Amazon"],"177254190":["Atlántico",0,"Caribbean"],"210752784":["San Andrés and Providencia",0,"Caribbean"],"312389406":[0,0,"Caribbean"],"401673773":[0,0,"Orinoquía"],"434185386":[0,0,"Caribbean"],"511017735":[0,0,"Pacific"],"538534813":[0,0,"Orinoquía"],"559328743":[0,0,"Amazon"],"588401598":[0,0,"Caribbean"],"593682862":[0,0,"Amazon"],"628475036":[0,0,"Amazon"],"698576818":[0,0,"Orinoquía"],"735613015":[0,0,"Orinoquía"],"738640630":[0,0,"Caribbean"],"739277065":[0,0,"Pacific"],"749615390":[0,0,"Caribbean"],"763474620":[0,0,"Amazon"],"770829446":[0,0,"Caribbean"],"799350521":[0,0,"Amazon"],"815130234":[0,0,"Pacific"],"1011646301":[0,0,"Pacific"]};
-const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2]}};
+const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2];if(t[3])m.g=t[3]}};
 
 {
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString("en-US"),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -90,7 +90,7 @@ const conta={
   descarrega:()=>timer?Promise.race([push(),new Promise(r=>setTimeout(r,4000))]):busy,
   solta(){conta.para();G={ids:[],epoch:0,gone:[]};has.clear();local();ui();draw()}
 };
-function connect(){saved("Progress saved in this browser.");import('../conta.en.js?v=9ab99151').then(m=>m.iniciar(conta)).catch(()=>{})}
+function connect(){saved("Progress saved in this browser.");import('../conta.en.js?v=beb76c6e').then(m=>m.iniciar(conta)).catch(()=>{})}
 
 /* ---------- mapa ---------- */
 const cv=$('map'),cx=cv.getContext('2d');

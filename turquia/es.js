@@ -9,7 +9,7 @@ q('e-form').onsubmit=async e=>{e.preventDefault();const t=q('e-txt').value.trim(
 try{ok=(await fetch('https://firestore.googleapis.com/v1/projects/municipios-brasil-e2570/databases/(default)/documents/avisos?key=AIzaSyDew5wbEOIm-qdV-CQdy3Tfa2UruZ2jq0s',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fields:{jogo:S('turquia'),idioma:S('es'),texto:S(t.slice(0,1000)),contexto:S(cx)}})})).ok}catch{}
 q('e-ok').disabled=false;m.textContent=T[ok?0:1];if(ok){q('e-txt').value='';q('e-ok').hidden=true}}}
 const TR={"6250818":[0,0,"Anatolia Oriental"],"27913322":["Estambul"],"28821765":[0,0,"Mediterráneo"],"36130447":[0,0,"Anatolia Oriental"],"44483598":[0,0,"Egeo"],"78974280":[0,0,"Anatolia Central"],"151195089":[0,0,"Egeo"],"176079165":[0,0,"Anatolia Central"],"207763041":[0,0,"Anatolia Central"],"241025899":[0,0,"Anatolia Oriental"],"256566114":[0,0,"Anatolia Oriental"],"282403838":[0,0,"Anatolia Oriental"],"290878731":[0,0,"Anatolia Oriental"],"307637120":["Ankara",0,"Anatolia Central"],"316249358":[0,0,"Anatolia Central"],"424623916":[0,0,"Mediterráneo"],"436245888":[0,0,"Anatolia Central"],"483019525":[0,0,"Mediterráneo"],"580561905":[0,0,"Egeo"],"587671875":[0,0,"Egeo"],"590918803":[0,0,"Anatolia Central"],"602966932":[0,0,"Anatolia Central"],"622674712":[0,0,"Anatolia Central"],"624118765":[0,0,"Anatolia Central"],"628998400":[0,0,"Anatolia Oriental"],"643626287":[0,0,"Anatolia Central"],"644078261":[0,0,"Mediterráneo"],"680919321":[0,0,"Mediterráneo"],"695166409":[0,0,"Anatolia Oriental"],"702327680":[0,0,"Anatolia Oriental"],"720998410":[0,0,"Anatolia Central"],"735471986":[0,0,"Mediterráneo"],"757774167":[0,0,"Anatolia Oriental"],"809131178":[0,0,"Anatolia Oriental"],"811703155":["Antalya",0,"Mediterráneo"],"848977468":[0,0,"Egeo"],"856085599":[0,0,"Egeo"],"895532612":[0,"Capital: Antioquía.","Mediterráneo"],"899743669":[0,0,"Egeo"],"908520113":[0,0,"Anatolia Central"],"925745363":[0,0,"Anatolia Oriental"],"952541228":[0,0,"Anatolia Oriental"],"957820204":[0,0,"Egeo"],"964412313":[0,0,"Anatolia Oriental"],"1067452854":["Trebisonda"]};
-const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2]}};
+const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2];if(t[3])m.g=t[3]}};
 
 {
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString("es-AR"),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -90,7 +90,7 @@ const conta={
   descarrega:()=>timer?Promise.race([push(),new Promise(r=>setTimeout(r,4000))]):busy,
   solta(){conta.para();G={ids:[],epoch:0,gone:[]};has.clear();local();ui();draw()}
 };
-function connect(){saved("Progreso guardado en este navegador.");import('../conta.es.js?v=400a2ac1').then(m=>m.iniciar(conta)).catch(()=>{})}
+function connect(){saved("Progreso guardado en este navegador.");import('../conta.es.js?v=2487fcc3').then(m=>m.iniciar(conta)).catch(()=>{})}
 
 /* ---------- mapa ---------- */
 const cv=$('map'),cx=cv.getContext('2d');

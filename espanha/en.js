@@ -9,7 +9,7 @@ q('e-form').onsubmit=async e=>{e.preventDefault();const t=q('e-txt').value.trim(
 try{ok=(await fetch('https://firestore.googleapis.com/v1/projects/municipios-brasil-e2570/databases/(default)/documents/avisos?key=AIzaSyDew5wbEOIm-qdV-CQdy3Tfa2UruZ2jq0s',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fields:{jogo:S('espanha'),idioma:S('en'),texto:S(t.slice(0,1000)),contexto:S(cx)}})})).ok}catch{}
 q('e-ok').disabled=false;m.textContent=T[ok?0:1];if(ok){q('e-txt').value='';q('e-ok').hidden=true}}}
 const TR={"15109891":["Navarre",0,"North"],"112196886":["Madrid","Capital: Madrid.","Center"],"123461649":["Extremadura",0,"Center"],"126009825":[0,0,"South"],"178939028":["Castile and León",0,"Center"],"334869537":["Canary Islands","Capitals: Santa Cruz de Tenerife and Las Palmas.","South"],"386125794":["Asturias",0,"North"],"396414913":["Balearic Islands",0,"East"],"651493382":["Valencian Community","Capital: Valencia.","East"],"764483030":["Galicia",0,"North"],"803802899":["Catalonia",0,"East"],"865612499":[0,0,"South"],"867885484":["Cantabria",0,"North"],"1010075932":["Castilla-La Mancha",0,"Center"],"1037407002":["Andalusia","Capital: Seville.","South"],"1040349100":["Basque Country",0,"North"],"1059004097":[0,0,"North"],"1061213935":["Aragon","Capital: Zaragoza.","East"],"1061280269":["Murcia","Capital: Murcia.","South"]};
-const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2]}};
+const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2];if(t[3])m.g=t[3]}};
 
 {
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString("en-US"),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -90,7 +90,7 @@ const conta={
   descarrega:()=>timer?Promise.race([push(),new Promise(r=>setTimeout(r,4000))]):busy,
   solta(){conta.para();G={ids:[],epoch:0,gone:[]};has.clear();local();ui();draw()}
 };
-function connect(){saved("Progress saved in this browser.");import('../conta.en.js?v=9ab99151').then(m=>m.iniciar(conta)).catch(()=>{})}
+function connect(){saved("Progress saved in this browser.");import('../conta.en.js?v=beb76c6e').then(m=>m.iniciar(conta)).catch(()=>{})}
 
 /* ---------- mapa ---------- */
 const cv=$('map'),cx=cv.getContext('2d');

@@ -9,7 +9,7 @@ q('e-form').onsubmit=async e=>{e.preventDefault();const t=q('e-txt').value.trim(
 try{ok=(await fetch('https://firestore.googleapis.com/v1/projects/municipios-brasil-e2570/databases/(default)/documents/avisos?key=AIzaSyDew5wbEOIm-qdV-CQdy3Tfa2UruZ2jq0s',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fields:{jogo:S('china'),idioma:S('en'),texto:S(t.slice(0,1000)),contexto:S(cx)}})})).ok}catch{}
 q('e-ok').disabled=false;m.textContent=T[ok?0:1];if(ok){q('e-txt').value='';q('e-ok').hidden=true}}}
 const TR={"22350907":[0,0,"North"],"23473414":[0,0,"Northwest"],"48444460":[0,0,"Northeast"],"64568483":["Inner Mongolia",0,"North"],"69487564":[0,"Capital: Nanjing.","East"],"83513420":[0,0,"Southwest"],"93201921":[0,0,"Northeast"],"117888277":[0,0,"Southwest"],"121310672":[0,0,"South Central"],"143628766":["Shanghai",0,"East"],"154190773":["Beijing",0,"North"],"232209788":[0,0,"North"],"278089611":[0,0,"East"],"331839877":[0,0,"Southwest"],"403904194":[0,0,"South Central"],"494530345":[0,0,"Northwest"],"500067043":[0,0,"South Central"],"540228436":[0,0,"Southwest"],"602573229":[0,0,"North"],"638741864":[0,0,"South Central"],"689237728":[0,"Capital: Guangzhou.","South Central"],"759313191":[0,0,"Northeast"],"786219808":[0,0,"South Central"],"827630680":[0,0,"East"],"851344751":[0,0,"Northwest"],"869387848":[0,0,"East"],"946656141":["Tibet",0,"Southwest"],"956214898":[0,0,"East"],"957100034":[0,0,"Northwest"],"1006294567":[0,0,"South Central"],"1053136063":[0,0,"South Central"],"1068229769":[0,0,"East"],"1069635666":[0,0,"Northwest"]};
-const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2]}};
+const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2];if(t[3])m.g=t[3]}};
 
 {
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString("en-US"),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -90,7 +90,7 @@ const conta={
   descarrega:()=>timer?Promise.race([push(),new Promise(r=>setTimeout(r,4000))]):busy,
   solta(){conta.para();G={ids:[],epoch:0,gone:[]};has.clear();local();ui();draw()}
 };
-function connect(){saved("Progress saved in this browser.");import('../conta.en.js?v=9ab99151').then(m=>m.iniciar(conta)).catch(()=>{})}
+function connect(){saved("Progress saved in this browser.");import('../conta.en.js?v=beb76c6e').then(m=>m.iniciar(conta)).catch(()=>{})}
 
 /* ---------- mapa ---------- */
 const cv=$('map'),cx=cv.getContext('2d');

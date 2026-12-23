@@ -9,7 +9,7 @@ q('e-form').onsubmit=async e=>{e.preventDefault();const t=q('e-txt').value.trim(
 try{ok=(await fetch('https://firestore.googleapis.com/v1/projects/municipios-brasil-e2570/databases/(default)/documents/avisos?key=AIzaSyDew5wbEOIm-qdV-CQdy3Tfa2UruZ2jq0s',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fields:{jogo:S('franca'),idioma:S('en'),texto:S(t.slice(0,1000)),contexto:S(cx)}})})).ok}catch{}
 q('e-ok').disabled=false;m.textContent=T[ok?0:1];if(ok){q('e-txt').value='';q('e-ok').hidden=true}}}
 const TR={"26906307":["Auvergne-Rhône-Alpes",0,"South"],"137263132":["Guadeloupe",0,"Overseas"],"189265828":[0,0,"Overseas"],"191435801":["Hauts-de-France",0,"North"],"304074558":["French Guiana","Capital: Cayenne.","Overseas"],"323967218":["Normandy",0,"North"],"372085135":["Brittany",0,"North"],"390614017":["Provence-Alpes-Côte d'Azur","Capital: Marseille.","South"],"433460558":["Martinique",0,"Overseas"],"461194378":["Île-de-France",0,"North"],"645903277":["Corsica",0,"South"],"680434362":["Grand Est","Capital: Strasbourg.","North"],"711713209":["Nouvelle-Aquitaine","Capital: Bordeaux.","South"],"862128895":["Occitanie",0,"South"],"921941070":["Bourgogne-Franche-Comté",0,"North"],"936026770":["Centre-Val de Loire",0,"North"],"986401282":["Réunion",0,"Overseas"],"1022052738":["Pays de la Loire",0,"North"]};
-const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2]}};
+const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2];if(t[3])m.g=t[3]}};
 
 {
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString("en-US"),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -90,7 +90,7 @@ const conta={
   descarrega:()=>timer?Promise.race([push(),new Promise(r=>setTimeout(r,4000))]):busy,
   solta(){conta.para();G={ids:[],epoch:0,gone:[]};has.clear();local();ui();draw()}
 };
-function connect(){saved("Progress saved in this browser.");import('../conta.en.js?v=9ab99151').then(m=>m.iniciar(conta)).catch(()=>{})}
+function connect(){saved("Progress saved in this browser.");import('../conta.en.js?v=beb76c6e').then(m=>m.iniciar(conta)).catch(()=>{})}
 
 /* ---------- mapa ---------- */
 const cv=$('map'),cx=cv.getContext('2d');

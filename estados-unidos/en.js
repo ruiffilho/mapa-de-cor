@@ -9,7 +9,7 @@ q('e-form').onsubmit=async e=>{e.preventDefault();const t=q('e-txt').value.trim(
 try{ok=(await fetch('https://firestore.googleapis.com/v1/projects/municipios-brasil-e2570/databases/(default)/documents/avisos?key=AIzaSyDew5wbEOIm-qdV-CQdy3Tfa2UruZ2jq0s',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fields:{jogo:S('estados-unidos'),idioma:S('en'),texto:S(t.slice(0,1000)),contexto:S(cx)}})})).ok}catch{}
 q('e-ok').disabled=false;m.textContent=T[ok?0:1];if(ok){q('e-txt').value='';q('e-ok').hidden=true}}}
 const TR={"19026491":[0,0,"South"],"25546696":[0,0,"South"],"79455684":[0,0,"Midwest"],"80092192":[0,0,"West"],"85092522":[0,0,"South"],"150286106":[0,0,"Midwest"],"165081612":["Hawaii",0,"West"],"228082409":["New Hampshire",0,"Northeast"],"242827053":["North Dakota",0,"Midwest"],"252717875":[0,0,"West"],"258092313":[0,0,"South"],"266591900":[0,0,"Northeast"],"276867249":[0,0,"South"],"294010857":[0,0,"Midwest"],"320240757":[0,"Capital: Indianapolis.","Midwest"],"352743422":[0,0,"South"],"392248901":[0,0,"Midwest"],"398894319":[0,0,"West"],"429593444":[0,0,"West"],"429962591":[0,0,"Midwest"],"436062379":[0,0,"South"],"472204012":["Pennsylvania",0,"Northeast"],"480864453":["West Virginia",0,"South"],"503211036":["Georgia",0,"South"],"514945890":[0,0,"South"],"557772608":[0,0,"South"],"578638586":[0,0,"Midwest"],"609214776":[0,0,"West"],"635894542":[0,0,"West"],"643036787":["Virginia",0,"South"],"643967660":[0,0,"South"],"726764195":["South Dakota",0,"Midwest"],"755297597":[0,0,"Northeast"],"791801160":[0,0,"Midwest"],"801528837":[0,0,"Northeast"],"843241666":["New Mexico","Capital: Santa Fe.","West"],"869861889":[0,0,"Midwest"],"881709993":["New Jersey",0,"Northeast"],"896388042":[0,0,"West"],"897368443":[0,0,"Northeast"],"941074804":[0,0,"Midwest"],"941356610":["North Carolina",0,"South"],"942478740":["California",0,"West"],"949589888":[0,0,"West"],"955272511":["Alaska",0,"West"],"973866044":["Louisiana",0,"South"],"996388063":["New York",0,"Northeast"],"1006400022":["Florida",0,"South"],"1046322007":[0,0,"West"],"1052020893":[0,0,"Northeast"],"1068272009":["South Carolina",0,"South"]};
-const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2]}};
+const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2];if(t[3])m.g=t[3]}};
 
 {
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString("en-US"),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -90,7 +90,7 @@ const conta={
   descarrega:()=>timer?Promise.race([push(),new Promise(r=>setTimeout(r,4000))]):busy,
   solta(){conta.para();G={ids:[],epoch:0,gone:[]};has.clear();local();ui();draw()}
 };
-function connect(){saved("Progress saved in this browser.");import('../conta.en.js?v=9ab99151').then(m=>m.iniciar(conta)).catch(()=>{})}
+function connect(){saved("Progress saved in this browser.");import('../conta.en.js?v=beb76c6e').then(m=>m.iniciar(conta)).catch(()=>{})}
 
 /* ---------- mapa ---------- */
 const cv=$('map'),cx=cv.getContext('2d');

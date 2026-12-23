@@ -9,7 +9,7 @@ q('e-form').onsubmit=async e=>{e.preventDefault();const t=q('e-txt').value.trim(
 try{ok=(await fetch('https://firestore.googleapis.com/v1/projects/municipios-brasil-e2570/databases/(default)/documents/avisos?key=AIzaSyDew5wbEOIm-qdV-CQdy3Tfa2UruZ2jq0s',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fields:{jogo:S('china'),idioma:S('es'),texto:S(t.slice(0,1000)),contexto:S(cx)}})})).ok}catch{}
 q('e-ok').disabled=false;m.textContent=T[ok?0:1];if(ok){q('e-txt').value='';q('e-ok').hidden=true}}}
 const TR={"64568483":["Mongolia Interior"],"69487564":[0,"Capital: Nankín.","Este"],"83513420":[0,0,"Suroeste"],"117888277":[0,0,"Suroeste"],"121310672":[0,0,"Centro-Sur"],"143628766":["Shanghái",0,"Este"],"154190773":["Pekín"],"278089611":[0,0,"Este"],"331839877":[0,0,"Suroeste"],"403904194":[0,0,"Centro-Sur"],"500067043":[0,0,"Centro-Sur"],"540228436":[0,0,"Suroeste"],"638741864":[0,0,"Centro-Sur"],"689237728":["Cantón","Capital: Cantón.","Centro-Sur"],"786219808":[0,0,"Centro-Sur"],"827630680":[0,0,"Este"],"869387848":[0,0,"Este"],"946656141":["Tíbet",0,"Suroeste"],"956214898":[0,0,"Este"],"1006294567":["Macao",0,"Centro-Sur"],"1053136063":[0,0,"Centro-Sur"],"1068229769":[0,0,"Este"]};
-const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2]}};
+const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2];if(t[3])m.g=t[3]}};
 
 {
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString("es-AR"),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -90,7 +90,7 @@ const conta={
   descarrega:()=>timer?Promise.race([push(),new Promise(r=>setTimeout(r,4000))]):busy,
   solta(){conta.para();G={ids:[],epoch:0,gone:[]};has.clear();local();ui();draw()}
 };
-function connect(){saved("Progreso guardado en este navegador.");import('../conta.es.js?v=400a2ac1').then(m=>m.iniciar(conta)).catch(()=>{})}
+function connect(){saved("Progreso guardado en este navegador.");import('../conta.es.js?v=2487fcc3').then(m=>m.iniciar(conta)).catch(()=>{})}
 
 /* ---------- mapa ---------- */
 const cv=$('map'),cx=cv.getContext('2d');

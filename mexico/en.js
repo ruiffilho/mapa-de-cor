@@ -9,7 +9,7 @@ q('e-form').onsubmit=async e=>{e.preventDefault();const t=q('e-txt').value.trim(
 try{ok=(await fetch('https://firestore.googleapis.com/v1/projects/municipios-brasil-e2570/databases/(default)/documents/avisos?key=AIzaSyDew5wbEOIm-qdV-CQdy3Tfa2UruZ2jq0s',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fields:{jogo:S('mexico'),idioma:S('en'),texto:S(t.slice(0,1000)),contexto:S(cx)}})})).ok}catch{}
 q('e-ok').disabled=false;m.textContent=T[ok?0:1];if(ok){q('e-txt').value='';q('e-ok').hidden=true}}}
 const TR={"28958947":[0,0,"North"],"54434623":[0,0,"South"],"57882599":[0,0,"Center"],"67694153":[0,0,"Center"],"69687771":[0,0,"Center"],"151966165":[0,0,"South"],"154149842":["Mexico City",0,"Center"],"210745946":["Baja California",0,"North"],"216647961":[0,0,"South"],"237257738":[0,0,"South"],"284379569":[0,0,"Center"],"301840046":[0,0,"South"],"314926918":["State of Mexico",0,"Center"],"362182426":[0,0,"Center"],"404685471":[0,0,"North"],"418579975":[0,0,"South"],"483561993":["Baja California Sur",0,"North"],"501628812":[0,0,"North"],"586492176":[0,0,"North"],"607117799":[0,0,"North"],"648043885":[0,0,"Center"],"679530915":[0,0,"North"],"680044089":[0,0,"Center"],"715447817":[0,0,"North"],"775216607":[0,0,"Center"],"779322053":[0,0,"Center"],"872568060":[0,0,"South"],"879782183":[0,0,"Center"],"883565767":[0,0,"South"],"924367073":[0,0,"North"],"994853326":[0,0,"Center"],"1025845317":[0,0,"Center"]};
-const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2]}};
+const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2];if(t[3])m.g=t[3]}};
 
 {
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString("en-US"),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -90,7 +90,7 @@ const conta={
   descarrega:()=>timer?Promise.race([push(),new Promise(r=>setTimeout(r,4000))]):busy,
   solta(){conta.para();G={ids:[],epoch:0,gone:[]};has.clear();local();ui();draw()}
 };
-function connect(){saved("Progress saved in this browser.");import('../conta.en.js?v=9ab99151').then(m=>m.iniciar(conta)).catch(()=>{})}
+function connect(){saved("Progress saved in this browser.");import('../conta.en.js?v=beb76c6e').then(m=>m.iniciar(conta)).catch(()=>{})}
 
 /* ---------- mapa ---------- */
 const cv=$('map'),cx=cv.getContext('2d');

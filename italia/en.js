@@ -9,7 +9,7 @@ q('e-form').onsubmit=async e=>{e.preventDefault();const t=q('e-txt').value.trim(
 try{ok=(await fetch('https://firestore.googleapis.com/v1/projects/municipios-brasil-e2570/databases/(default)/documents/avisos?key=AIzaSyDew5wbEOIm-qdV-CQdy3Tfa2UruZ2jq0s',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fields:{jogo:S('italia'),idioma:S('en'),texto:S(t.slice(0,1000)),contexto:S(cx)}})})).ok}catch{}
 q('e-ok').disabled=false;m.textContent=T[ok?0:1];if(ok){q('e-txt').value='';q('e-ok').hidden=true}}}
 const TR={"58800729":["Piedmont","Capital: Turin.","North"],"79996553":["Campania","Capital: Naples.","South and islands"],"90082605":["Trentino-Alto Adige",0,"North"],"124944215":["Marche",0,"Center"],"145592291":["Veneto","Capital: Venice.","North"],"154378702":[0,0,"South and islands"],"243462362":["Umbria","Capital: Perugia.","Center"],"385688955":["Liguria","Capital: Genoa.","North"],"402650538":["Tuscany","Capital: Florence.","Center"],"479923486":["Apulia",0,"South and islands"],"567093315":["Lombardy","Capital: Milan.","North"],"595942063":["Sardinia",0,"South and islands"],"664617704":["Friuli-Venezia Giulia",0,"North"],"742684790":["Abruzzo",0,"South and islands"],"766477064":["Emilia-Romagna","Capital: Bologna.","North"],"787521588":["Lazio","Capital: Rome.","Center"],"864134582":["Sicily",0,"South and islands"],"891405787":[0,0,"South and islands"],"1036869165":["Aosta Valley",0,"North"],"1047420121":["Calabria",0,"South and islands"]};
-const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2]}};
+const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2];if(t[3])m.g=t[3]}};
 
 {
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString("en-US"),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -90,7 +90,7 @@ const conta={
   descarrega:()=>timer?Promise.race([push(),new Promise(r=>setTimeout(r,4000))]):busy,
   solta(){conta.para();G={ids:[],epoch:0,gone:[]};has.clear();local();ui();draw()}
 };
-function connect(){saved("Progress saved in this browser.");import('../conta.en.js?v=9ab99151').then(m=>m.iniciar(conta)).catch(()=>{})}
+function connect(){saved("Progress saved in this browser.");import('../conta.en.js?v=beb76c6e').then(m=>m.iniciar(conta)).catch(()=>{})}
 
 /* ---------- mapa ---------- */
 const cv=$('map'),cx=cv.getContext('2d');

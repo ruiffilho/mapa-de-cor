@@ -9,7 +9,7 @@ q('e-form').onsubmit=async e=>{e.preventDefault();const t=q('e-txt').value.trim(
 try{ok=(await fetch('https://firestore.googleapis.com/v1/projects/municipios-brasil-e2570/databases/(default)/documents/avisos?key=AIzaSyDew5wbEOIm-qdV-CQdy3Tfa2UruZ2jq0s',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fields:{jogo:S('distritos-de-londres'),idioma:S('es'),texto:S(t.slice(0,1000)),contexto:S(cx)}})})).ok}catch{}
 q('e-ok').disabled=false;m.textContent=T[ok?0:1];if(ok){q('e-txt').value='';q('e-ok').hidden=true}}}
 const TR={"6390121":[0,0,"Este"],"24078137":[0,"El estadio de Wembley está aquí."],"66750114":[0,0,"Este"],"78770900":[0,"La Red House, casa de William Morris, está aquí.","Este"],"107938856":[0,"Es el único con tierras a ambos lados del Támesis."],"141631814":[0,"El estadio del Arsenal está aquí."],"186699433":[0,"El estadio del Tottenham está aquí."],"218403925":[0,0,"Sur"],"274712595":[0,"Según la tradición, siete reyes sajones fueron coronados aquí.","Sur"],"275444835":[0,"El Museo Británico está aquí."],"313498460":[0,"Recibió buena parte de los Juegos Olímpicos de 2012.","Este"],"485179451":[0,0,"Este"],"490167970":[0,"El teatro Globe, de Shakespeare, fue reconstruido aquí."],"498774711":[0,"Es el núcleo fundado por los romanos y el centro financiero del país."],"599334051":[0,"Alberga un museo de la fuerza aérea británica."],"614256184":[0,"El aeropuerto de Heathrow está aquí."],"623452374":[0,"El Parlamento y el Palacio de Buckingham están aquí."],"633712868":[0,0,"Este"],"646875423":[0,"El London Eye está aquí."],"669579564":[0,"Es el más grande en superficie.","Sur"],"701173413":[0,"Fue el más poblado en el Censo de 2021.","Sur"],"719106771":[0,"La central de Battersea, con sus cuatro chimeneas, está aquí."],"740608563":[0,"El estadio Stamford Bridge, de un club con el nombre del distrito vecino, está aquí."],"746553895":[0,"Tiene uno de los estudios de cine más antiguos del mundo."],"780878036":[0,"La Torre de Londres está aquí.","Este"],"796062311":[0,"El observatorio de aquí definió el meridiano cero.","Este"],"827539424":[0,"El torneo de tenis de Wimbledon se juega aquí.","Sur"],"888724705":[0,"Winston Churchill estudió en el colegio que lleva el nombre del distrito."],"905281772":[0,"El carnaval de Notting Hill toma las calles de aquí en agosto."],"986406536":[0,"Las costureras de la fábrica de Ford de aquí hicieron en 1968 una huelga histórica por la igualdad salarial.","Este"],"1014082805":[0,0,"Este"]};
-const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2]}};
+const trad=(l,k='i')=>{for(const m of l){const t=TR[m[k]];if(!t)continue;if(t[0]){m.al=[m.n,...m.al||[]];m.n=t[0]}if(t[1])m.f=t[1];if(t[2])m.e=t[2];if(t[3])m.g=t[3]}};
 
 {
 const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString("es-AR"),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -90,7 +90,7 @@ const conta={
   descarrega:()=>timer?Promise.race([push(),new Promise(r=>setTimeout(r,4000))]):busy,
   solta(){conta.para();G={ids:[],epoch:0,gone:[]};has.clear();local();ui();draw()}
 };
-function connect(){saved("Progreso guardado en este navegador.");import('../conta.es.js?v=400a2ac1').then(m=>m.iniciar(conta)).catch(()=>{})}
+function connect(){saved("Progreso guardado en este navegador.");import('../conta.es.js?v=2487fcc3').then(m=>m.iniciar(conta)).catch(()=>{})}
 
 /* ---------- mapa ---------- */
 const cv=$('map'),cx=cv.getContext('2d');
