@@ -4,9 +4,12 @@ document.getElementById('lang').onchange=e=>{try{localStorage.setItem('idioma',e
 
 const PG={};
 const JG=[['p','mundo-paises-v1',197,"countries"],['q','mundo-tudo-v1',243,"places"],['l','mundo-idiomas-v1',135,"languages"],['c','mundo-moedas-v1',153,"currencies"],['g','mundo-religioes-v1',13,"religions"],['m','municipios-br-v1',5570,"municipalities"],['s','distritos-sp-v1',96,"districts"],['t','trilhos-sp-v1',201,"names"],['r','ruas-rio-grande-v1',882,"streets"],['cap','capitais-v1',197,"capitals"],['nat','natureza-v1',243,"names"],['bm','biomas-do-mundo-v1',14,"biomes"],['ant','antiguidade-v1',105,"names"],['med','idade-media-v1',151,"names"],['imp','tempo-dos-imperios-v1',241,"names"],['sec','seculo-20-v1',242,"names"],['ddd','ddds-v1',67,"area codes"],['bb','biomas-do-brasil-v1',83,"names"],['uni','universidades-v1',112,"universities"],['rio','rio-de-janeiro-v1',162,"neighborhoods"],['poa','porto-alegre-v1',94,"neighborhoods"],['brg','bairros-rio-grande-v1',61,"neighborhoods"],['lim','distritos-de-lima-v1',50,"districts"],['ban','bandeiras-v1',197,"flags"],['ilh','ilhas-v1',151,"islands"],['mon','montanhas-v1',133,"names"],['cid','maiores-cidades-v1',200,"cities"],['une','unesco-v1',332,"places"],['nbr','natureza-do-brasil-v1',225,"names"],['pra','pratos-tipicos-v1',62,"dishes"],['clu','clubes-e-estadios-v1',64,"clubs"],['mlo','metro-de-londres-v1',438,"names"],['mva','metro-de-valencia-v1',143,"stations"],['dlo','distritos-de-londres-v1',33,"districts"],['bva','bairros-de-valencia-v1',87,"neighborhoods"],['p-brasil','brasil-v1',27,"states"],['p-estados-unidos','estados-unidos-v1',51,"states"],['p-canada','canada-v1',13,"provinces"],['p-mexico','mexico-v1',32,"states"],['p-peru','peru-v1',25,"departments"],['p-argentina','argentina-v1',24,"provinces"],['p-uruguai','uruguai-v1',19,"departments"],['p-espanha','espanha-v1',19,"communities"],['p-provincias-da-espanha','provincias-da-espanha-v1',50,"provinces"],['p-portugal','portugal-v1',20,"districts"],['p-franca','franca-v1',18,"regions"],['p-reino-unido','reino-unido-v1',93,"counties"],['p-italia','italia-v1',20,"regions"],['p-alemanha','alemanha-v1',16,"states"],['p-grecia','grecia-v1',75,"units"],['p-russia','russia-v1',83,"regions"],['p-china','china-v1',33,"provinces"],['p-japao','japao-v1',47,"prefectures"],['p-india','india-v1',36,"states"],['p-australia','australia-v1',8,"states"],['p-colombia','colombia-v1',33,"departments"],['p-chile','chile-v1',16,"regions"],['p-bolivia','bolivia-v1',9,"departments"],['p-equador','equador-v1',24,"provinces"],['p-paraguai','paraguai-v1',18,"departments"],['p-turquia','turquia-v1',81,"provinces"],['p-coreia-do-sul','coreia-do-sul-v1',16,"divisions"],['p-indonesia','indonesia-v1',38,"provinces"]];
-function barras(){for(const [id,key,total,un] of JG){
+// melhor tempo de cada jogo, em décimos de segundo
+const tempo=d=>{const h=Math.floor(d/36e3),m=Math.floor(d/600)%60;return(h?h+' h ':'')+(h||m?m+' min ':'')+(d%600/10).toLocaleString("en-US",{minimumFractionDigits:1})+' s'};
+function barras(){let R={};try{R=JSON.parse(localStorage.getItem('tempos')).t||{}}catch{}
+for(const [id,key,total,un] of JG){
   let n=0;try{n=Math.min(total,JSON.parse(localStorage.getItem(key)).ids.length)}catch{}
-  document.getElementById(id).innerHTML=`<div class="n"><span>${n>=total?"Complete":n?"Continue":"Start"}</span><span>${n.toLocaleString("en-US")} of ${total.toLocaleString("en-US")}<em> ${un}</em></span></div><div class="b"><i style="width:${100*n/total}%"></i></div>`;
+  document.getElementById(id).innerHTML=`<div class="n"><span>${n>=total?"Complete":n?"Continue":"Start"}</span><span>${n.toLocaleString("en-US")} of ${total.toLocaleString("en-US")}<em> ${un}</em></span></div><div class="b"><i style="width:${100*n/total}%"></i></div>${(x=>x?`<p class="tm">Best time: <b>${tempo(x)}</b></p>`:'')(R[document.getElementById(id).parentNode.getAttribute('href').slice(0,-1)])}`;
   PG[id]=n/total;
 }}
 barras();
@@ -50,9 +53,9 @@ const conta={
   solta(tudo){ // ao sair, some daqui o que já está salvo na conta
     for(const{key}of LJ){const g=ler(key,null);if(g?.uid&&(tudo||[...g.ids].sort().join()===[...g.base||[]].sort().join()&&!(g.gone||[]).length))localStorage.removeItem(key)}
     localStorage.removeItem('nuvem');redesenha()}};
-let pronta;const liga=()=>pronta??=import('./conta.en.js?v=d85ed89a').then(m=>m.iniciar(conta));
+let pronta;const liga=()=>pronta??=import('./conta.en.js?v=590e86e9').then(m=>m.iniciar(conta));
 $('c-in').onclick=async()=>{$('c-in').disabled=true;try{await liga();$('c-in').onclick()}catch{pronta=undefined}finally{$('c-in').disabled=false}};
 if(ler('logado',0)||LJ.some(({key})=>ler(key,null)?.uid))liga().catch(()=>{pronta=undefined});
 document.addEventListener('click',e=>{const u=$('c-user');if(u.open&&(!u.contains(e.target)||e.target.tagName==='BUTTON'))u.open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('c-user').open=false});
-procura();addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+procura();addEventListener('tempos',redesenha);addEventListener('pageshow',e=>{if(e.persisted)location.reload()});

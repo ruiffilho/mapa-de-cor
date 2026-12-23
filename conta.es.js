@@ -19,16 +19,35 @@ export async function iniciar(jogo){
   $('l-google').onclick=()=>tenta(()=>F.signInWithPopup(auth,new F.GoogleAuthProvider()));
   $('l-form').onsubmit=e=>{e.preventDefault();const m=$('l-mail').value.trim(),p=$('l-pass').value;tenta(()=>(novo?F.createUserWithEmailAndPassword:F.signInWithEmailAndPassword)(auth,m,p))};
   $('l-forgot').onclick=async()=>{const m=$('l-mail').value.trim();if(!m)return err("Escribe primero tu correo arriba.");if(await tenta(()=>F.sendPasswordResetEmail(auth,m)))err("Si hay una cuenta con ese correo, el enlace para cambiar la contraseña llegará en instantes.")};
-  $('c-out').onclick=async()=>{await jogo.descarrega();jogo.solta();await F.signOut(auth)};
+  $('c-out').onclick=async()=>{await jogo.descarrega();await Promise.race([recordes(),new Promise(r=>setTimeout(r,4000))]);jogo.solta();await F.signOut(auth)};
   $('c-del').onclick=()=>{$('d-err').textContent='';$('apaga').showModal()};
   $('d-no').onclick=()=>$('apaga').close();
   $('d-yes').onclick=async()=>{
     const u=auth.currentUser;
     if(Date.now()-new Date(u.metadata.lastSignInTime)>4*60e3){$('d-err').textContent="Por seguridad, sal, entra de nuevo y repite.";return}
-    try{jogo.solta(true);for(const n of ['progresso','progresso-ruas','progresso-sp',...['trilhos-sp','paises','paises-e-territorios','idiomas','moedas','religioes','capitais','natureza','biomas-do-mundo','antiguidade','idade-media','tempo-dos-imperios','seculo-20','biomas-do-brasil','universidades','ddds','porto-alegre','rio-de-janeiro','bairros-rio-grande','distritos-de-lima','brasil','estados-unidos','canada','mexico','peru','argentina','uruguai','espanha','provincias-da-espanha','portugal','franca','reino-unido','italia','alemanha','grecia','russia','china','japao','india','australia','colombia','chile','bolivia','equador','paraguai','turquia','coreia-do-sul','indonesia','bandeiras','ilhas','montanhas','maiores-cidades','unesco','natureza-do-brasil','pratos-tipicos','clubes-e-estadios','metro-de-londres','metro-de-valencia','distritos-de-londres','bairros-de-valencia'].map(j=>'jogos/'+j+'/pessoas')])await F.deleteDoc(F.doc(db,n,u.uid));await F.deleteUser(u);$('apaga').close()}
+    try{jogo.solta(true);for(const n of ['progresso','progresso-ruas','progresso-sp','jogos/recordes/pessoas',...['trilhos-sp','paises','paises-e-territorios','idiomas','moedas','religioes','capitais','natureza','biomas-do-mundo','antiguidade','idade-media','tempo-dos-imperios','seculo-20','biomas-do-brasil','universidades','ddds','porto-alegre','rio-de-janeiro','bairros-rio-grande','distritos-de-lima','brasil','estados-unidos','canada','mexico','peru','argentina','uruguai','espanha','provincias-da-espanha','portugal','franca','reino-unido','italia','alemanha','grecia','russia','china','japao','india','australia','colombia','chile','bolivia','equador','paraguai','turquia','coreia-do-sul','indonesia','bandeiras','ilhas','montanhas','maiores-cidades','unesco','natureza-do-brasil','pratos-tipicos','clubes-e-estadios','metro-de-londres','metro-de-valencia','distritos-de-londres','bairros-de-valencia'].map(j=>'jogos/'+j+'/pessoas')])await F.deleteDoc(F.doc(db,n,u.uid));await F.deleteUser(u);$('apaga').close()}
     catch{$('d-err').textContent="No pude eliminarla ahora. Inténtalo de nuevo."}
   };
+  // melhores tempos: junta os deste navegador aos da conta, ficando com o menor de cada jogo
+  let quem=null;
+  const guarda=v=>{try{localStorage.setItem('tempos',JSON.stringify(v))}catch{}dispatchEvent(new Event('tempos'))};
+  async function recordes(){
+    const uid=quem;if(!uid)return;
+    try{
+      const ref=F.doc(db,'jogos/recordes/pessoas',uid),d=await new Promise((ok,no)=>{const f=F.onSnapshot(ref,s=>{if(s.metadata.fromCache)return;f();ok(s.exists()?s.data():null)},no)});
+      if(quem!==uid)return;
+      let l;try{l=JSON.parse(localStorage.getItem('tempos'))}catch{}
+      const t=l&&(!l.uid||l.uid===uid)?{...l.t}:{},la={};
+      for(const x of d?.ids||[]){const[j,v]=String(x).split(':');if(+v>0)la[j]=+v}
+      for(const j in la)if(!(t[j]<=la[j]))t[j]=la[j];
+      guarda({uid,t});
+      if(Object.keys(t).some(j=>t[j]!==la[j]))await F.setDoc(ref,{ids:Object.entries(t).map(([j,v])=>j+':'+v),epoch:0});
+    }catch{}
+  }
+  addEventListener('tempo-novo',recordes);
   F.onAuthStateChanged(auth,u=>{
+    quem=u?u.uid:null;
+    if(u)recordes();else{let l;try{l=JSON.parse(localStorage.getItem('tempos'))}catch{}if(l?.uid)guarda({t:{}})}
     $('c-in').hidden=!!u;$('c-user').hidden=!u;
     try{u?localStorage.setItem('logado','1'):localStorage.removeItem('logado')}catch{}
     if(!u){jogo.para();return}
