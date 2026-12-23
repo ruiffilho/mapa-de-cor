@@ -523,7 +523,7 @@ $('k-copy').onclick=async()=>{if(!shot)return;try{await navigator.clipboard.writ
 
 /* ---------- carga ---------- */
 async function load(){
-  const r=await fetch('dados.json?v=aeca1191');if(!r.ok)throw 0;
+  const r=await fetch('dados.json?v=872d06c3');if(!r.ok)throw 0;
   const d=await r.json(),t=d.t;AV=d.avisos||{};
   for(const x of d.M)M.push({...x,id:x.i,l:[]});
   const ext=f=>{const q={x0:1e9,y0:1e9,x1:-1e9,y1:-1e9},v=c=>{if(typeof c[0]==='number'){q.x0=Math.min(q.x0,X(c[0]));q.x1=Math.max(q.x1,X(c[0]));q.y0=Math.min(q.y0,Y(c[1]));q.y1=Math.max(q.y1,Y(c[1]))}else c.forEach(v)};v(f.coordinates);return q};
