@@ -373,8 +373,8 @@ async function load(){
     if(n==='viz'||n==='b'){const p=new Path2D();for(const g of gs)p.addPath(poly(topojson.feature(t,g).geometry));CAM.push({t:n==='b'?'base':'viz',p});if(n==='b'&&CFG.ufs)CAM.push({t:'estados',p:lines(topojson.mesh(t,O))});continue}
     for(const g of gs){const f=topojson.feature(t,g).geometry,j=g.properties.j;
       if(j<0){CAM.push({t:'neutro',s:g.properties.s,p:poly(f)});continue}
-      const li=/Line/.test(f.type),q=ext(f),b=li?{...q,cx:(q.x0+q.x1)/2,cy:(q.y0+q.y1)/2}:box(f),p={t:g.properties.t||'a',s:g.properties.s,x:g.properties.x,path:li?lines(f):poly(f),b,q,R:[M[j]]};
-      if(p.x)M[j].l.push(p);else M[j].l.unshift(p);P.push(p)}
+      const li=/Line/.test(f.type),q=ext(f),b=li?{...q,cx:(q.x0+q.x1)/2,cy:(q.y0+q.y1)/2}:box(f),p={t:g.properties.t||'a',s:g.properties.s,x:g.properties.x,path:li?lines(f):poly(f),b,q,R:g.properties.js?g.properties.js.split(',').map(i=>M[i]):[M[j]]};
+      for(const m of p.R)if(p.x)m.l.push(p);else m.l.unshift(p);P.push(p)}
     if(!['r','a','p'].includes(n))CAM.push({t:'malha',s,p:lines(topojson.mesh(t,O))});
   }
   for(const m of M)if(!m.l.length){const x=X(m.d[0]),y=Y(m.d[1]),q={x0:x,x1:x,y0:y,y1:y},p={t:'o',path:null,b:{...q,cx:x,cy:y},q,R:[m]};m.l.push(p);P.push(p)}
