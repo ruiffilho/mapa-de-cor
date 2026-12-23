@@ -106,7 +106,7 @@ aside:not(.aberto)>:not(#score):not(#puxa),aside:not(.aberto) #share{display:non
 </style>
 <aside class="glass">
   <button id="puxa" aria-label="Abrir ou fechar a lista" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 13 6-6 6 6"/></svg></button>
-  <div id="score"><div class="num"><span id="cnt">0</span> <small id="tot">de 62 bairros</small></div><p id="pct"></p>
+  <div id="score"><div class="num"><span id="cnt">0</span> <small id="tot">de 61 bairros</small></div><p id="pct"></p>
   <button id="share"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3M6 6.5 10 2.5l4 4M4 11v6h12v-6"/></svg>Compartilhar meu mapa</button></div>
   <div id="conta" hidden><button class="btn" id="c-in">Entrar para salvar na conta</button>
   <div id="c-user" hidden><span id="c-mail"></span><button class="lk" id="c-out">Sair</button><button class="lk" id="c-del">Excluir conta</button></div></div>
@@ -375,7 +375,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*(e.ct
 $('zin').onclick=()=>zoom(1.7);$('zout').onclick=()=>zoom(1/1.7);$('zfit').onclick=()=>fly(home());
 
 /* ---------- painel ---------- */
-const ART='os',UM="bairro",UNS="bairros",NOTA=["Seu mapa está em branco. Comece pelo bairro que você mais conhece.","São 62 nomes, entre bairros, balneários, ilhas e distritos. Alguns ficam longe da cidade: afaste o mapa para ver.","Quando um lugar tem dois nomes, vale qualquer um deles."];
+const ART='os',UM="bairro",UNS="bairros",NOTA=["Seu mapa está em branco. Comece pelo bairro que você mais conhece.","São 61 nomes, entre bairros, balneários, ilhas e distritos. Alguns ficam longe da cidade: afaste o mapa para ver.","Quando um lugar tem dois nomes, vale qualquer um deles."];
 const puxa=v=>{const a=document.querySelector('aside');a.classList.toggle('aberto',v);a.scrollTop=0;$('puxa').setAttribute('aria-expanded',a.classList.contains('aberto'))};
 $('puxa').onclick=()=>puxa();$('body').addEventListener('click',e=>{if(e.target.closest('[data-go]'))puxa(false)});
 
@@ -523,7 +523,7 @@ $('k-copy').onclick=async()=>{if(!shot)return;try{await navigator.clipboard.writ
 
 /* ---------- carga ---------- */
 async function load(){
-  const r=await fetch('dados.json?v=872d06c3');if(!r.ok)throw 0;
+  const r=await fetch('dados.json?v=4e323158');if(!r.ok)throw 0;
   const d=await r.json(),t=d.t;AV=d.avisos||{};
   for(const x of d.M)M.push({...x,id:x.i,l:[]});
   const ext=f=>{const q={x0:1e9,y0:1e9,x1:-1e9,y1:-1e9},v=c=>{if(typeof c[0]==='number'){q.x0=Math.min(q.x0,X(c[0]));q.x1=Math.max(q.x1,X(c[0]));q.y0=Math.min(q.y0,Y(c[1]));q.y1=Math.max(q.y1,Y(c[1]))}else c.forEach(v)};v(f.coordinates);return q};
