@@ -138,14 +138,14 @@ function mapa(c,k,s,vis,f=1){
   for(const x of CAM){if(some(x,s))continue;
     if(x.t==='viz'){c.globalAlpha=.55;c.fillStyle=col.viz;c.fill(x.p,'evenodd')}
     if(x.t==='neutro'){c.globalAlpha=CFG.borda?.45:.55;c.fillStyle=col.land;c.fill(x.p,'evenodd')}
-    if(x.t==='base'){c.globalAlpha=1;c.fillStyle=col.land;c.fill(x.p,'evenodd')}
+    if(x.t==='base'){c.globalAlpha=.6;c.fillStyle=col.land;c.fill(x.p,'evenodd')}
   }
   const fora=p=>s&&!p.s&&!inP(p,s);
   for(const p of P1){if(p.t==='l'||p.t==='o'||p.t==='p')continue;
     const l=certas(p,s);c.globalAlpha=fora(p)?.3:1;
     if(p.t==='g'&&!l.length){if(fora(p))continue;c.globalAlpha=.8;c.fillStyle=col.viz;c.fill(p.path,'evenodd');c.globalAlpha=.7;c.strokeStyle=col.line;c.lineWidth=.7*fio;c.stroke(p.path);continue}
     if(p.t==='d'&&!l.length){if(fora(p))continue;c.globalAlpha=.7;c.fillStyle=col.viz;c.fill(p.path,'evenodd');c.globalAlpha=1;c.strokeStyle=col.line;c.lineWidth=.8*fio;c.stroke(p.path);continue}
-    c.fillStyle=l.length?cor(l[0]):col.land;c.fill(p.path,'evenodd');
+    c.fillStyle=l.length?cor(l[0]):col.flash;c.fill(p.path,'evenodd');
   }
   if(CFG.topo)for(const x of CAM)if(x.t==='base'){c.globalAlpha=.8;c.strokeStyle=col.line;c.lineWidth=fio*.8;c.stroke(x.p)}
   for(const x of CAM){if(some(x,s)||x.t!=='malha'&&x.t!=='estados')continue;c.globalAlpha=x.t==='estados'&&CFG.borda?.9:s&&!x.s?.6:1;c.strokeStyle=x.t==='estados'?col.flash:col.line;c.lineWidth=fio*(x.t==='estados'?(CFG.borda?1.5:1):1);c.stroke(x.p)}
@@ -155,7 +155,7 @@ function mapa(c,k,s,vis,f=1){
   for(const t of [0,1])for(const p of P1){
     if(!pinta(p,k/f))continue;const l=certas(p,s);if(!!l.length!==!!t||!t&&fora(p))continue;
     const r=f*(p.t==='o'?raioO(k/f):p.t==='p'?raioO(k/f)*.85:raio(k/f))/k,[dx,dy]=leque(p,k/f),x=p.b.cx+dx,y=p.b.cy+dy;
-    c.globalAlpha=fora(p)?.25:1;c.beginPath();c.arc(x,y,t?r:r*.8,0,7);c.fillStyle=t?cor(l[0]):col.land;c.fill();c.strokeStyle=t?(p.t==='a'?col.sea:'#fff'):p.t==='a'?col.line:col.flash;c.lineWidth=(t&&p.t!=='a'?1.4:1)*f/k;c.stroke();
+    c.globalAlpha=fora(p)?.25:1;c.beginPath();c.arc(x,y,t?r:r*.8,0,7);c.fillStyle=t?cor(l[0]):col.flash;c.fill();c.strokeStyle=t?(p.t==='a'?col.sea:'#fff'):col.sea;c.lineWidth=(t&&p.t!=='a'?1.4:1)*f/k;c.stroke();
   }
   if(CFG.pin)for(const p of P1){const l=certas(p,s);if(!l.length||p.x||k/f<.55)continue;const d=l[0].d;c.globalAlpha=fora(p)?.25:1;c.beginPath();c.arc(X(d[0]),Y(d[1]),Math.min(3.4,1+k/f)*f/k,0,7);c.fillStyle='#111';c.fill();c.strokeStyle='#fff';c.lineWidth=1.2*f/k;c.stroke()}
   c.globalAlpha=1;
@@ -218,7 +218,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*(e.ct
 $('zin').onclick=()=>zoom(1.7);$('zout').onclick=()=>zoom(1/1.7);$('zfit').onclick=()=>fly(home());
 
 /* ---------- painel ---------- */
-const ART='las',UM="isla",UNS="islas",NOTA=["Tu mapa está en blanco. Empieza por la isla que más quieres conocer.","Son 151, de las gigantes a las que caben en una tarde. Las muy pequeñas aparecen como puntos.","Valen los nombres en español, inglés, portugués y en la lengua del lugar, con o sin acento."];
+const ART='las',UM="isla",UNS="islas",NOTA=["Tu mapa está en blanco. Empieza por la isla que más quieres conocer.","Son 151, de las gigantes a las que caben en una tarde. Las muy pequeñas aparecen como puntos.","Las islas en gris más fuerte son las que faltan.","Valen los nombres en español, inglés, portugués y en la lengua del lugar, con o sin acento."];
 const puxa=v=>{const a=document.querySelector('aside');a.classList.toggle('aberto',v);a.scrollTop=0;$('puxa').setAttribute('aria-expanded',a.classList.contains('aberto'))};
 $('puxa').onclick=()=>puxa();$('body').addEventListener('click',e=>{if(e.target.closest('[data-go]'))puxa(false)});
 
