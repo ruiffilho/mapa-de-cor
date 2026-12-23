@@ -109,7 +109,7 @@ const conta={
   descarrega:()=>timer?Promise.race([push(),new Promise(r=>setTimeout(r,4000))]):busy,
   solta(){conta.para();G={ids:[],epoch:0,gone:[]};has.clear();local();ui();draw()}
 };
-function connect(){saved("Progress saved in this browser.");import('../conta.en.js?v=c9fe3a19').then(m=>m.iniciar(conta)).catch(()=>{})}
+function connect(){saved("Progress saved in this browser.");import('../conta.en.js?v=1e231ebc').then(m=>m.iniciar(conta)).catch(()=>{})}
 
 /* ---------- mapa ---------- */
 const cv=$('map'),cx=cv.getContext('2d');

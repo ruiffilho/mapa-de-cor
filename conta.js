@@ -25,13 +25,16 @@ export async function iniciar(jogo){
   $('d-yes').onclick=async()=>{
     const u=auth.currentUser;
     if(Date.now()-new Date(u.metadata.lastSignInTime)>4*60e3){$('d-err').textContent='Por segurança, saia, entre de novo e repita.';return}
-    try{jogo.solta();for(const n of ['progresso','progresso-ruas','progresso-sp',...['trilhos-sp','paises','paises-e-territorios','idiomas','moedas','religioes','capitais','natureza','biomas-do-mundo','antiguidade','idade-media','tempo-dos-imperios','seculo-20','biomas-do-brasil','universidades','ddds','porto-alegre','rio-de-janeiro','bairros-rio-grande','distritos-de-lima','brasil','estados-unidos','canada','mexico','peru','argentina','uruguai','espanha','provincias-da-espanha','portugal','franca','reino-unido','italia','alemanha','grecia','russia','china','japao','india','australia'].map(j=>'jogos/'+j+'/pessoas')])await F.deleteDoc(F.doc(db,n,u.uid));await F.deleteUser(u);$('apaga').close()}
+    try{jogo.solta(true);for(const n of ['progresso','progresso-ruas','progresso-sp',...['trilhos-sp','paises','paises-e-territorios','idiomas','moedas','religioes','capitais','natureza','biomas-do-mundo','antiguidade','idade-media','tempo-dos-imperios','seculo-20','biomas-do-brasil','universidades','ddds','porto-alegre','rio-de-janeiro','bairros-rio-grande','distritos-de-lima','brasil','estados-unidos','canada','mexico','peru','argentina','uruguai','espanha','provincias-da-espanha','portugal','franca','reino-unido','italia','alemanha','grecia','russia','china','japao','india','australia'].map(j=>'jogos/'+j+'/pessoas')])await F.deleteDoc(F.doc(db,n,u.uid));await F.deleteUser(u);$('apaga').close()}
     catch{$('d-err').textContent='Não consegui excluir agora. Tente de novo.'}
   };
   F.onAuthStateChanged(auth,u=>{
     $('c-in').hidden=!!u;$('c-user').hidden=!u;
+    try{u?localStorage.setItem('logado','1'):localStorage.removeItem('logado')}catch{}
     if(!u){jogo.para();return}
     $('c-mail').textContent=u.displayName||u.email;$('l-pass').value='';if(dlg.open)dlg.close();
+    // a tela inicial lê todos os jogos uma vez só
+    if(jogo.todos){jogo.todos(u.uid,c=>new Promise((ok,no)=>{const f=F.onSnapshot(F.doc(db,c,u.uid),s=>{if(s.metadata.fromCache)return;f();ok(s.exists()?s.data():null)},no)}));return}
     const ref=F.doc(db,jogo.colecao,u.uid);
     jogo.liga(u.uid,{set:d=>F.setDoc(ref,d),onSnapshot:(f,e)=>F.onSnapshot(ref,f,e)});
   });
