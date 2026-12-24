@@ -42,7 +42,7 @@ const KEY='distritos-sp-v1';
 let scope='';
 try{const u=localStorage.getItem(KEY+'-area');if(UF[u]||ZN[u])scope=u}catch{}
 const em=(u,s)=>!s||u===s||UF[u][1]===s,inn=m=>em(m.u,scope);
-let G={ids:[],epoch:0,gone:[]},has=new Set(),tab='list',sort='rec',spoil=false,store=null,synced=false,timer=0;
+let G={ids:[],epoch:0,gone:[]},has=new Set(),tab='list',sort='rec',sortUF='pct',spoil=false,store=null,synced=false,timer=0;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.ids))G={ids:s.ids,epoch:s.epoch|0,gone:s.gone||[],uid:s.uid,base:s.base}}catch{}
 has=new Set(G.ids);
 function save(){
@@ -202,7 +202,7 @@ function ui(){
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b&&M.length){tab=b.id.slice(2);spoil=false;ui();$('body').scrollTop=0}};
 $('body').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;if(b.dataset.tira)return tira(+b.dataset.tira);
-  if(b.id==='spoil'){spoil=!spoil;ui()}else if(b.dataset.sort){sort=b.dataset.sort;ui()}
+  if(b.id==='spoil'){spoil=!spoil;ui()}else if(b.dataset.sort){sort=b.dataset.sort;ui()}else if(b.dataset.sortuf){sortUF=b.dataset.sortuf;ui();$('body').scrollTop=0}
   else if(UF[b.dataset.go]||ZN[b.dataset.go])setScope(b.dataset.go);else{const m=byId.get(+b.dataset.go);go(m);if(has.has(m.id)||spoil){say(m.n);tell(m)}}
 };
 

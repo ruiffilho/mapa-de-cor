@@ -49,7 +49,7 @@ const KEY='metro-de-londres-v1';
 const GR={"u":"Underground","o":"Overground","x":"Outros trens"};let scope='';
 try{const u=localStorage.getItem(KEY+'-area');if(u)scope=/^\d+$/.test(u)?+u:u}catch{}
 const inn=m=>scope===''||(m.t?scope===m.id||scope===m.g:GR[scope]?m.l.some(n=>LN.get(n).g===scope):m.l.includes(scope));
-let G={ids:[],epoch:0,gone:[]},has=new Set(),tab='list',sort='rec',spoil=false,store=null,synced=false,timer=0;
+let G={ids:[],epoch:0,gone:[]},has=new Set(),tab='list',sort='rec',sortUF='pct',spoil=false,store=null,synced=false,timer=0;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.ids))G={ids:s.ids,epoch:s.epoch|0,gone:s.gone||[],uid:s.uid,base:s.base}}catch{}
 has=new Set(G.ids);
 function save(){

@@ -53,7 +53,7 @@ const KEY='municipios-br-v1';
 let scope='';
 try{const u=localStorage.getItem(KEY+'-estado');if(UF[u])scope=u}catch{}
 const inn=m=>!scope||m.u===scope;
-let G={ids:[],epoch:0,gone:[]},has=new Set(),tab='list',sort='rec',spoil=false,store=null,synced=false,timer=0;
+let G={ids:[],epoch:0,gone:[]},has=new Set(),tab='list',sort='rec',sortUF='pct',spoil=false,store=null,synced=false,timer=0;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.ids))G={ids:s.ids,epoch:s.epoch|0,gone:s.gone||[],uid:s.uid,base:s.base}}catch{}
 has=new Set(G.ids);
 function save(){
@@ -203,7 +203,8 @@ function ui(){
     }
   }else if(tab==='uf'){
     const n={};all.forEach(m=>n[m.u]=(n[m.u]||0)+1);
-    h=Object.keys(UF).sort((a,b)=>(n[b]||0)/states[b].n-(n[a]||0)/states[a].n||UF[a][0].localeCompare(UF[b][0],'pt')).map(u=>row(u,n[u]===states[u].n,UF[u][0],`${n[u]||0} de ${states[u].n}`,`<u><s style="width:${100*(n[u]||0)/states[u].n}%"></s></u>`)).join('');
+    const pct=(a,b)=>(n[b]||0)/states[b].n-(n[a]||0)/states[a].n,qtd=(a,b)=>(n[b]||0)-(n[a]||0);
+    h='<div class="bar">'+[['pct','%'],['qtd','Quantidade'],['az','A a Z']].map(([k,t])=>`<button class="btn ${sortUF===k?'on':''}" data-sortuf="${k}">${t}</button>`).join('')+'</div>'+Object.keys(UF).sort((a,b)=>(sortUF==='pct'?pct(a,b)||qtd(a,b):sortUF==='qtd'?qtd(a,b)||pct(a,b):0)||UF[a][0].localeCompare(UF[b][0],'pt')).map(u=>row(u,n[u]===states[u].n,UF[u][0],`${n[u]||0} de ${states[u].n}`,`<u><s style="width:${100*(n[u]||0)/states[u].n}%"></s></u>`)).join('');
   }else{
     const l=pool.filter(m=>!has.has(m.id)).sort(by).slice(0,40);
     h=l.length?`<p class="note">Os maiores que ainda faltam, com a primeira letra.</p><div class="bar"><button class="btn ${spoil?'on':''}" id="spoil">${spoil?'Esconder nomes':'Mostrar nomes'}</button></div>`+l.map(m=>row(m.id,0,(spoil?esc(m.n):esc(m.n[0])+'…')+', '+m.u,hab(m.p))).join(''):'<p class="note">Não falta nenhum. Você completou o mapa.</p>';
@@ -213,7 +214,7 @@ function ui(){
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b&&M.length){tab=b.id.slice(2);spoil=false;ui();$('body').scrollTop=0}};
 $('body').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;if(b.dataset.tira)return tira(+b.dataset.tira);
-  if(b.id==='spoil'){spoil=!spoil;ui()}else if(b.dataset.sort){sort=b.dataset.sort;ui()}
+  if(b.id==='spoil'){spoil=!spoil;ui()}else if(b.dataset.sort){sort=b.dataset.sort;ui()}else if(b.dataset.sortuf){sortUF=b.dataset.sortuf;ui();$('body').scrollTop=0}
   else if(UF[b.dataset.go])setScope(b.dataset.go);else{const m=byId.get(+b.dataset.go);go(m);if(has.has(m.id)||spoil){say(`${m.n}, ${m.u}`);tell(m)}}
 };
 

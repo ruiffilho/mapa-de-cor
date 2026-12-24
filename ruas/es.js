@@ -70,7 +70,7 @@ const KEY='ruas-rio-grande-v1';
 let scope='';
 try{const u=localStorage.getItem(KEY+'-area');if(u&&R[+u])scope=+u}catch{}
 const inn=m=>scope===''||m.u===scope;
-let G={ids:[],epoch:0,gone:[]},has=new Set(),tab='list',sort='rec',spoil=false,store=null,synced=false,timer=0;
+let G={ids:[],epoch:0,gone:[]},has=new Set(),tab='list',sort='rec',sortUF='pct',spoil=false,store=null,synced=false,timer=0;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.ids))G={ids:s.ids,epoch:s.epoch|0,gone:s.gone||[],uid:s.uid,base:s.base}}catch{}
 has=new Set(G.ids);
 function save(){
