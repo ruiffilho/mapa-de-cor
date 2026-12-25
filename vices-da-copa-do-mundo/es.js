@@ -218,7 +218,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*(e.ct
 $('zin').onclick=()=>zoom(1.7);$('zout').onclick=()=>zoom(1/1.7);$('zfit').onclick=()=>fly(home());
 
 /* ---------- painel ---------- */
-const ART='las',UM="Mundial",UNS="Mundiales",NOTA=["Di el subcampeón del Mundial que aparece, y el país toma color en el mapa.","¿No sabes? Salta. En la pestaña “Faltan” eliges cuál quieres intentar.","Los resultados de Alemania Occidental cuentan para Alemania.","Valen los nombres en español, inglés, portugués y en la lengua del lugar, con o sin acento."];
+const ART='las',UM="Mundial",UNS="Mundiales",NOTA=["Di el subcampeón del Mundial que aparece, y el país toma color en el mapa.","¿No sabes? Salta. En la pestaña “Faltan” eliges cuál quieres intentar.","Los países que se dividieron o se unieron cuentan para el actual.","Valen los nombres en español, inglés, portugués y en la lengua del lugar, con o sin acento."];
 const puxa=v=>{const a=document.querySelector('aside');a.classList.toggle('aberto',v);a.scrollTop=0;$('puxa').setAttribute('aria-expanded',a.classList.contains('aberto'))};
 $('puxa').onclick=()=>puxa();$('body').addEventListener('click',e=>{if(e.target.closest('[data-go]'))puxa(false)});
 

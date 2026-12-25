@@ -216,7 +216,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*(e.ct
 $('zin').onclick=()=>zoom(1.7);$('zout').onclick=()=>zoom(1/1.7);$('zfit').onclick=()=>fly(home());
 
 /* ---------- painel ---------- */
-const ART='as',UM="Copa",UNS="Copas",NOTA=["Diga o campeão da Copa que aparece, e o país ganha cor no mapa.","Não sabe? Pule. Na aba “Faltam” você escolhe qual quer tentar.","Os títulos e vices da Alemanha Ocidental contam para a Alemanha.","Valem os nomes em português, inglês, espanhol e na língua do lugar, com ou sem acento."];
+const ART='as',UM="Copa",UNS="Copas",NOTA=["Diga o campeão da Copa que aparece, e o país ganha cor no mapa.","Não sabe? Pule. Na aba “Faltam” você escolhe qual quer tentar.","Países que se dividiram ou se uniram contam para o atual.","Valem os nomes em português, inglês, espanhol e na língua do lugar, com ou sem acento."];
 const puxa=v=>{const a=document.querySelector('aside');a.classList.toggle('aberto',v);a.scrollTop=0;$('puxa').setAttribute('aria-expanded',a.classList.contains('aberto'))};
 $('puxa').onclick=()=>puxa();$('body').addEventListener('click',e=>{if(e.target.closest('[data-go]'))puxa(false)});
 

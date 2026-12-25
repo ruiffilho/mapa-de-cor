@@ -218,7 +218,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*(e.ct
 $('zin').onclick=()=>zoom(1.7);$('zout').onclick=()=>zoom(1/1.7);$('zfit').onclick=()=>fly(home());
 
 /* ---------- painel ---------- */
-const ART='the',UM="club",UNS="clubs",NOTA=["Your map is blank. Start with your team.","These are the 12 first-division clubs of 2027. Each one lights up its city in the club’s color.","Club, nickname or stadium all count. Monsoon are from Porto Alegre but play in Bento Gonçalves."];
+const ART='the',UM="club",UNS="clubs",NOTA=["Your map is blank. Start with your team.","These are the 12 first-division clubs of 2027. Each one lights up its city in the club’s color.","Club, nickname or stadium all count. One of them plays away from home, and the dot stays in the club’s own city."];
 const puxa=v=>{const a=document.querySelector('aside');a.classList.toggle('aberto',v);a.scrollTop=0;$('puxa').setAttribute('aria-expanded',a.classList.contains('aberto'))};
 $('puxa').onclick=()=>puxa();$('body').addEventListener('click',e=>{if(e.target.closest('[data-go]'))puxa(false)});
 

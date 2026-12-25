@@ -218,7 +218,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*(e.ct
 $('zin').onclick=()=>zoom(1.7);$('zout').onclick=()=>zoom(1/1.7);$('zfit').onclick=()=>fly(home());
 
 /* ---------- painel ---------- */
-const ART='las',UM="selección",UNS="selecciones",NOTA=["Tu mapa está en blanco. Empieza por quien juega todos.","Son 83 selecciones en 23 Mundiales. En el selector eliges una sola edición, y cada acierto vale para todas.","La Unión Soviética, Yugoslavia y Checoslovaquia cuentan para Rusia, Serbia y Chequia, como en la FIFA. Alemania Oriental, de 1974, no aparece en el mapa.","Valen los nombres en español, inglés, portugués y en la lengua del lugar, con o sin acento."];
+const ART='las',UM="selección",UNS="selecciones",NOTA=["Tu mapa está en blanco. Empieza por quien juega todos.","Son 83 selecciones en 23 Mundiales. En el selector eliges una sola edición, y cada acierto vale para todas.","Los países que dejaron de existir cuentan para sus sucesores, como en la FIFA. Solo una selección, de 1974, no tiene lugar propio en el mapa.","Valen los nombres en español, inglés, portugués y en la lengua del lugar, con o sin acento."];
 const puxa=v=>{const a=document.querySelector('aside');a.classList.toggle('aberto',v);a.scrollTop=0;$('puxa').setAttribute('aria-expanded',a.classList.contains('aberto'))};
 $('puxa').onclick=()=>puxa();$('body').addEventListener('click',e=>{if(e.target.closest('[data-go]'))puxa(false)});
 

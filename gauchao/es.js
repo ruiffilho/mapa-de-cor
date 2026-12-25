@@ -218,7 +218,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*(e.ct
 $('zin').onclick=()=>zoom(1.7);$('zout').onclick=()=>zoom(1/1.7);$('zfit').onclick=()=>fly(home());
 
 /* ---------- painel ---------- */
-const ART='los',UM="club",UNS="clubes",NOTA=["Tu mapa está en blanco. Empieza por tu equipo.","Son los 12 clubes de la primera división de 2027. Cada uno enciende su ciudad con el color del club.","Vale el club, el apodo o el estadio. El Monsoon es de Porto Alegre, pero juega en Bento Gonçalves."];
+const ART='los',UM="club",UNS="clubes",NOTA=["Tu mapa está en blanco. Empieza por tu equipo.","Son los 12 clubes de la primera división de 2027. Cada uno enciende su ciudad con el color del club.","Vale el club, el apodo o el estadio. Uno de ellos juega fuera de su ciudad, y el punto queda en la ciudad del club."];
 const puxa=v=>{const a=document.querySelector('aside');a.classList.toggle('aberto',v);a.scrollTop=0;$('puxa').setAttribute('aria-expanded',a.classList.contains('aberto'))};
 $('puxa').onclick=()=>puxa();$('body').addEventListener('click',e=>{if(e.target.closest('[data-go]'))puxa(false)});
 

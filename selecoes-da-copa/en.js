@@ -218,7 +218,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*(e.ct
 $('zin').onclick=()=>zoom(1.7);$('zout').onclick=()=>zoom(1/1.7);$('zfit').onclick=()=>fly(home());
 
 /* ---------- painel ---------- */
-const ART='the',UM="team",UNS="teams",NOTA=["Your map is blank. Start with the one that never misses it.","83 teams in 23 World Cups. The selector shows a single edition, and each hit counts for all of them.","The Soviet Union, Yugoslavia and Czechoslovakia count for Russia, Serbia and Czechia, as FIFA does. East Germany, from 1974, isn’t on the map.","Names in English, Spanish, Portuguese and the local language all count, with or without accents."];
+const ART='the',UM="team",UNS="teams",NOTA=["Your map is blank. Start with the one that never misses it.","83 teams in 23 World Cups. The selector shows a single edition, and each hit counts for all of them.","Countries that no longer exist count for their successors, as FIFA does. Only one team, from 1974, has no place of its own on the map.","Names in English, Spanish, Portuguese and the local language all count, with or without accents."];
 const puxa=v=>{const a=document.querySelector('aside');a.classList.toggle('aberto',v);a.scrollTop=0;$('puxa').setAttribute('aria-expanded',a.classList.contains('aberto'))};
 $('puxa').onclick=()=>puxa();$('body').addEventListener('click',e=>{if(e.target.closest('[data-go]'))puxa(false)});
 

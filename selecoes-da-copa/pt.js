@@ -216,7 +216,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*(e.ct
 $('zin').onclick=()=>zoom(1.7);$('zout').onclick=()=>zoom(1/1.7);$('zfit').onclick=()=>fly(home());
 
 /* ---------- painel ---------- */
-const ART='as',UM="seleção",UNS="seleções",NOTA=["Seu mapa está em branco. Comece por quem joga todas.","São 83 seleções em 23 Copas. No seletor você escolhe uma edição só, e cada acerto vale para todas.","União Soviética, Iugoslávia e Tchecoslováquia contam para Rússia, Sérvia e Tchéquia, como na Fifa. A Alemanha Oriental, de 1974, não aparece no mapa.","Valem os nomes em português, inglês, espanhol e na língua do lugar, com ou sem acento."];
+const ART='as',UM="seleção",UNS="seleções",NOTA=["Seu mapa está em branco. Comece por quem joga todas.","São 83 seleções em 23 Copas. No seletor você escolhe uma edição só, e cada acerto vale para todas.","Países que deixaram de existir contam para os sucessores, como na Fifa. Só uma seleção, de 1974, não tem lugar próprio no mapa.","Valem os nomes em português, inglês, espanhol e na língua do lugar, com ou sem acento."];
 const puxa=v=>{const a=document.querySelector('aside');a.classList.toggle('aberto',v);a.scrollTop=0;$('puxa').setAttribute('aria-expanded',a.classList.contains('aberto'))};
 $('puxa').onclick=()=>puxa();$('body').addEventListener('click',e=>{if(e.target.closest('[data-go]'))puxa(false)});
 
